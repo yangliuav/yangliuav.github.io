@@ -2750,7 +2750,7 @@ hr {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #f7ec1d;
+  background: #c3e24a;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
