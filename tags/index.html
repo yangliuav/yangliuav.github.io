@@ -90,9 +90,124 @@
   </style>
 </noscript>
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-<!-- hexo injector head_end end --></head>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -196,7 +311,7 @@
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-count">33</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -272,10 +387,10 @@
       <div class="post-body">
           <div class="tag-cloud">
   <div class="tag-cloud-title">
-    32 tags in total
+    33 tags in total
   </div>
   <div class="tag-cloud-tags">
-    <a href="/tags/Fast-R-CNN/" style="font-size: 12px;" class="tag-cloud-0">Fast R-CNN</a> <a href="/tags/Faster-R-CNN/" style="font-size: 12px;" class="tag-cloud-0">Faster R-CNN</a> <a href="/tags/GAN-WGAN-WGAN-GP/" style="font-size: 12px;" class="tag-cloud-0">GAN, WGAN, WGAN-GP</a> <a href="/tags/Google-cloud/" style="font-size: 16.5px;" class="tag-cloud-3">Google cloud</a> <a href="/tags/Interview/" style="font-size: 12px;" class="tag-cloud-0">Interview</a> <a href="/tags/JPDAF/" style="font-size: 12px;" class="tag-cloud-0">JPDAF</a> <a href="/tags/MHT/" style="font-size: 12px;" class="tag-cloud-0">MHT</a> <a href="/tags/PFPF/" style="font-size: 12px;" class="tag-cloud-0">PFPF</a> <a href="/tags/PHD/" style="font-size: 12px;" class="tag-cloud-0">PHD</a> <a href="/tags/PHD-filter/" style="font-size: 12px;" class="tag-cloud-0">PHD filter</a> <a href="/tags/PyTorch/" style="font-size: 12px;" class="tag-cloud-0">PyTorch</a> <a href="/tags/Pytorch/" style="font-size: 12px;" class="tag-cloud-0">Pytorch</a> <a href="/tags/R-CNN/" style="font-size: 12px;" class="tag-cloud-0">R-CNN</a> <a href="/tags/RFS/" style="font-size: 12px;" class="tag-cloud-0">RFS</a> <a href="/tags/YOLO/" style="font-size: 12px;" class="tag-cloud-0">YOLO</a> <a href="/tags/hexo/" style="font-size: 21px;" class="tag-cloud-5">hexo</a> <a href="/tags/interview/" style="font-size: 12px;" class="tag-cloud-0">interview</a> <a href="/tags/leetcode/" style="font-size: 12px;" class="tag-cloud-0">leetcode</a> <a href="/tags/likelihood/" style="font-size: 12px;" class="tag-cloud-0">likelihood</a> <a href="/tags/math/" style="font-size: 12px;" class="tag-cloud-0">math</a> <a href="/tags/particle-filter/" style="font-size: 12px;" class="tag-cloud-0">particle filter</a> <a href="/tags/particle-flow/" style="font-size: 21px;" class="tag-cloud-5">particle flow</a> <a href="/tags/transform/" style="font-size: 12px;" class="tag-cloud-0">transform</a> <a href="/tags/%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E6%94%BE%E5%BC%83/" style="font-size: 16.5px;" class="tag-cloud-3">从入门到放弃</a> <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" style="font-size: 25.5px;" class="tag-cloud-8">伯努利</a> <a href="/tags/%E5%A4%9A%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/" style="font-size: 12px;" class="tag-cloud-0">多目标跟踪</a> <a href="/tags/%E5%AE%9A%E4%BD%8D/" style="font-size: 12px;" class="tag-cloud-0">定位</a> <a href="/tags/%E6%A3%80%E6%B5%8B/" style="font-size: 12px;" class="tag-cloud-0">检测</a> <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" style="font-size: 30px;" class="tag-cloud-10">滤波器</a> <a href="/tags/%E8%AE%BA%E6%96%87%E9%9B%86/" style="font-size: 12px;" class="tag-cloud-0">论文集</a> <a href="/tags/%E8%B7%9F%E8%B8%AA/" style="font-size: 16.5px;" class="tag-cloud-3">跟踪</a> <a href="/tags/%E9%9F%B3%E9%A2%91/" style="font-size: 12px;" class="tag-cloud-0">音频</a>
+    <a href="/tags/Fast-R-CNN/" style="font-size: 12px;" class="tag-cloud-0">Fast R-CNN</a> <a href="/tags/Faster-R-CNN/" style="font-size: 12px;" class="tag-cloud-0">Faster R-CNN</a> <a href="/tags/GAN/" style="font-size: 12px;" class="tag-cloud-0">GAN</a> <a href="/tags/GAN-WGAN-WGAN-GP/" style="font-size: 12px;" class="tag-cloud-0">GAN, WGAN, WGAN-GP</a> <a href="/tags/Google-cloud/" style="font-size: 16.5px;" class="tag-cloud-3">Google cloud</a> <a href="/tags/Interview/" style="font-size: 12px;" class="tag-cloud-0">Interview</a> <a href="/tags/JPDAF/" style="font-size: 12px;" class="tag-cloud-0">JPDAF</a> <a href="/tags/MHT/" style="font-size: 12px;" class="tag-cloud-0">MHT</a> <a href="/tags/PFPF/" style="font-size: 12px;" class="tag-cloud-0">PFPF</a> <a href="/tags/PHD/" style="font-size: 12px;" class="tag-cloud-0">PHD</a> <a href="/tags/PHD-filter/" style="font-size: 12px;" class="tag-cloud-0">PHD filter</a> <a href="/tags/PyTorch/" style="font-size: 12px;" class="tag-cloud-0">PyTorch</a> <a href="/tags/Pytorch/" style="font-size: 12px;" class="tag-cloud-0">Pytorch</a> <a href="/tags/R-CNN/" style="font-size: 12px;" class="tag-cloud-0">R-CNN</a> <a href="/tags/RFS/" style="font-size: 12px;" class="tag-cloud-0">RFS</a> <a href="/tags/YOLO/" style="font-size: 12px;" class="tag-cloud-0">YOLO</a> <a href="/tags/hexo/" style="font-size: 21px;" class="tag-cloud-5">hexo</a> <a href="/tags/interview/" style="font-size: 12px;" class="tag-cloud-0">interview</a> <a href="/tags/leetcode/" style="font-size: 12px;" class="tag-cloud-0">leetcode</a> <a href="/tags/likelihood/" style="font-size: 12px;" class="tag-cloud-0">likelihood</a> <a href="/tags/math/" style="font-size: 12px;" class="tag-cloud-0">math</a> <a href="/tags/particle-filter/" style="font-size: 12px;" class="tag-cloud-0">particle filter</a> <a href="/tags/particle-flow/" style="font-size: 21px;" class="tag-cloud-5">particle flow</a> <a href="/tags/transform/" style="font-size: 12px;" class="tag-cloud-0">transform</a> <a href="/tags/%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E6%94%BE%E5%BC%83/" style="font-size: 16.5px;" class="tag-cloud-3">从入门到放弃</a> <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" style="font-size: 25.5px;" class="tag-cloud-8">伯努利</a> <a href="/tags/%E5%A4%9A%E7%9B%AE%E6%A0%87%E8%B7%9F%E8%B8%AA/" style="font-size: 12px;" class="tag-cloud-0">多目标跟踪</a> <a href="/tags/%E5%AE%9A%E4%BD%8D/" style="font-size: 12px;" class="tag-cloud-0">定位</a> <a href="/tags/%E6%A3%80%E6%B5%8B/" style="font-size: 12px;" class="tag-cloud-0">检测</a> <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" style="font-size: 30px;" class="tag-cloud-10">滤波器</a> <a href="/tags/%E8%AE%BA%E6%96%87%E9%9B%86/" style="font-size: 12px;" class="tag-cloud-0">论文集</a> <a href="/tags/%E8%B7%9F%E8%B8%AA/" style="font-size: 16.5px;" class="tag-cloud-3">跟踪</a> <a href="/tags/%E9%9F%B3%E9%A2%91/" style="font-size: 12px;" class="tag-cloud-0">音频</a>
   </div>
 </div>
 

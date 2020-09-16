@@ -36,7 +36,7 @@
 <meta property="og:image" content="http://p8x77a5rp.bkt.clouddn.com//7f4cc238eb1996198dc1e1e1e846539d.png">
 <meta property="og:image" content="http://p8x77a5rp.bkt.clouddn.com//bd7cc2ace89c5123f7e6684d3d61fc6b.png">
 <meta property="article:published_time" content="2018-05-17T20:36:17.000Z">
-<meta property="article:modified_time" content="2018-05-18T12:56:31.000Z">
+<meta property="article:modified_time" content="2020-09-16T16:57:13.511Z">
 <meta property="article:author" content="桑龙(Yang Liu）">
 <meta property="article:tag" content="伯努利">
 <meta property="article:tag" content="滤波器">
@@ -106,9 +106,124 @@
   </style>
 </noscript>
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-<!-- hexo injector head_end end --></head>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -213,7 +328,7 @@
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-count">33</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -303,7 +418,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2018-05-18 13:56:31" itemprop="dateModified" datetime="2018-05-18T13:56:31+01:00">2018-05-18</time>
+        <time title="Modified: 2020-09-16 17:57:13" itemprop="dateModified" datetime="2020-09-16T17:57:13+01:00">2020-09-16</time>
       </span>
 
   
@@ -317,6 +432,7 @@
     
     <div class="post-body" itemprop="articleBody">
         <p>Multitarget tracking (MTT) 多目标跟踪一直是一个热点话题，这个问题已经都50年了，但是一直得不到一个很好的解决，在图像跟踪上，大家可能比较熟悉相关滤波，我们今天从另一个角度去思考这个问题，<strong>多目标跟踪是单目标的复杂形式</strong>，但是问题就变成了如何处理，检测丢失，噪点，初始位置不清和target的增减等问题，注意这里讨论的问题不仅仅是图像领域而是一种很通用的MTT问题，比如传感器网络等。</p>
+<a id="more"></a>
 <p>现在主要的三类解决方式是：JPDAF (joint probabilistic data association filter, 联合概率数据互联滤波器), MHT (multiple hypothesis tracking, 多假设跟踪) 和 RFS (random finite set, 随机有限子集)。 这是从处理measurement 和 target 的关系的角度来说明的，我们在这总结一下。我会尽量用最少的语言和少量的公式讲明白。因为RFS是我的研究方向可能笔墨会多一点。现在很多的方法其实主要还是用的是JPDAF的思想来消除false alarm，减少了误检，但是如果要解决目标丢失和目标重叠等问题，我觉得还是要从MHT和RFS的角度来思考。</p>
 <h1 id="基本MTT问题"><a href="#基本MTT问题" class="headerlink" title="基本MTT问题"></a>基本MTT问题</h1><ul>
 <li>图中展现了一个典型的MTT问题，一个target没有被雷达检测到（missed detection），两个临近的目标叠加在了一起（unresolved），同时还有噪点（fasle alarm），这些统称为measurment的原始不确定性。<br><img src="http://p8x77a5rp.bkt.clouddn.com/95a122026efcc1d91b0896f47b1aa8a9.png"></li>
@@ -417,6 +533,25 @@
     
 
     <footer class="post-footer">
+          
+
+  <div class="followme">
+    <span>Welcome to my other publishing channels</span>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/images/wechat_channel.jpg">
+            <span class="icon">
+              <i class="fab fa-weixin"></i>
+            </span>
+
+            <span class="label">WeChat</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
           <div class="post-tags">
               <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" rel="tag"># 伯努利</a>
               <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" rel="tag"># 滤波器</a>

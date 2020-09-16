@@ -22,17 +22,17 @@
     var CONFIG = {"hostname":"yangliuav.github.io","root":"/","scheme":"Mist","version":"8.0.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":false,"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}};
   </script>
 
-  <meta name="description" content="我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。 我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。 空间中的“a">
+  <meta name="description" content="我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。 我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Joint Detction Localization of Multiple Audio Sources">
 <meta property="og:url" content="http://yangliuav.github.io/2018/08/21/Joint_Detection_Localization_of_Multiple_Audio_Sources/index.html">
 <meta property="og:site_name" content="桑龙的博客">
-<meta property="og:description" content="我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。 我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。 空间中的“a">
+<meta property="og:description" content="我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。 我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-01-24.png">
 <meta property="og:image" content="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-02-41.png">
 <meta property="article:published_time" content="2018-08-21T18:16:17.000Z">
-<meta property="article:modified_time" content="2018-09-04T12:07:53.000Z">
+<meta property="article:modified_time" content="2020-09-16T16:56:26.358Z">
 <meta property="article:author" content="桑龙(Yang Liu）">
 <meta property="article:tag" content="音频">
 <meta property="article:tag" content="跟踪">
@@ -98,9 +98,124 @@
   </style>
 </noscript>
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-<!-- hexo injector head_end end --></head>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -204,7 +319,7 @@
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-count">33</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -294,7 +409,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2018-09-04 13:07:53" itemprop="dateModified" datetime="2018-09-04T13:07:53+01:00">2018-09-04</time>
+        <time title="Modified: 2020-09-16 17:56:26" itemprop="dateModified" datetime="2020-09-16T17:56:26+01:00">2020-09-16</time>
       </span>
 
   
@@ -309,6 +424,7 @@
     <div class="post-body" itemprop="articleBody">
         <p>我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。</p>
 <p>我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。</p>
+<a id="more"></a>
 <p>空间中的“audio source”包括人和其他发声物体（笔记本等）。而“speech source”是有人。</p>
 <p>在实验过程中，我们采用18摄氏度标压下的声速，342m/s。并假设声波是个球面波（适用于近远场）而不是平面波（适用于远场）。我们考虑的模型是“free field”模型，就是假设声波没有遮挡。我们假设信号的时域表达式：<br><img src="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-01-24.png" alt="Snipaste_2018-08-24_17-01-24"><br>转成频域下，我们得到：<br><img src="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-02-41.png" alt="Snipaste_2018-08-24_17-02-41"><br>我们假设声音增益（能量）与距离成反比。</p>
 <p>对于麦克风阵列，主要由以下特性：</p>
@@ -325,6 +441,25 @@
     
 
     <footer class="post-footer">
+          
+
+  <div class="followme">
+    <span>Welcome to my other publishing channels</span>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/images/wechat_channel.jpg">
+            <span class="icon">
+              <i class="fab fa-weixin"></i>
+            </span>
+
+            <span class="label">WeChat</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
           <div class="post-tags">
               <a href="/tags/%E9%9F%B3%E9%A2%91/" rel="tag"># 音频</a>
               <a href="/tags/%E8%B7%9F%E8%B8%AA/" rel="tag"># 跟踪</a>

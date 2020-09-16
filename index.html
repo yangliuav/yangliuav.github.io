@@ -87,9 +87,124 @@
   </style>
 </noscript>
 
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
-<!-- hexo injector head_end end --></head>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -193,7 +308,7 @@
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-count">33</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -248,7 +363,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/04/17/GAN%20in%20one%20post/">
+    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/03/25/GAN%20in%20one%20post/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -265,7 +380,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2020/04/17/GAN%20in%20one%20post/" class="post-title-link" itemprop="url">Untitled</a>
+            <a href="/2020/03/25/GAN%20in%20one%20post/" class="post-title-link" itemprop="url">一文搞懂GAN</a>
         </h2>
 
         <div class="post-meta-container">
@@ -276,8 +391,15 @@
       </span>
       <span class="post-meta-item-text">Posted on</span>
 
-      <time title="Created: 2020-04-17 11:39:49" itemprop="dateCreated datePublished" datetime="2020-04-17T11:39:49+01:00">2020-04-17</time>
+      <time title="Created: 2020-03-25 15:33:29" itemprop="dateCreated datePublished" datetime="2020-03-25T15:33:29+00:00">2020-03-25</time>
     </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2020-09-16 17:41:50" itemprop="dateModified" datetime="2020-09-16T17:41:50+01:00">2020-09-16</time>
+      </span>
 
   
 </div>
@@ -290,119 +412,14 @@
     
     <div class="post-body" itemprop="articleBody">
           <p>GAN作为一个机器学习界得过气网红，已经开始大面积应用于现实生活，所以写一篇关于GAN的从入门到放弃是必要的。我希望任何一个人能通过这篇文章，弄清楚所有关于GAN的知识，然后放弃。。。（逃。。）</p>
-<!-- TOC -->
-
-<ul>
-<li><a href="#1-%E6%96%B0%E6%89%8B%E6%9D%91">1. 新手村</a><ul>
-<li><a href="#11-%E5%BA%94%E7%94%A8">1.1. 应用</a></li>
-<li><a href="#12-gan%E7%9A%84%E9%97%AE%E9%A2%98">1.2. GAN的问题</a><ul>
-<li><a href="#121-mode-collapse%E6%A8%A1%E5%BC%8F%E5%9D%8D%E5%A1%8Cgenerator-%E7%94%9F%E6%88%90%E7%9A%84%E5%9B%BE%E5%83%8F%E9%83%BD%E7%89%B9%E5%88%AB%E5%83%8F">1.2.1. Mode collapse（模式坍塌）：generator 生成的图像都特别像。</a></li>
-<li><a href="#122-diminished-gradient-%E6%A2%AF%E5%BA%A6%E8%A1%B0%E9%80%80%E5%9B%A0%E4%B8%BAdiscriminator%E5%A4%AA%E6%88%90%E5%8A%9F%E4%BA%86%E4%BB%A5%E8%87%B3%E4%BA%8Egradients-vanish%E6%A2%AF%E5%BA%A6%E6%B6%88%E5%A4%B1%E8%AE%A9-generator-%E5%AD%A6%E4%B8%8D%E5%88%B0%E6%96%B0%E4%B8%9C%E8%A5%BF%E5%90%8E%E9%9D%A2%E6%88%91%E4%BB%AC%E4%BC%9A%E6%8F%90%E5%88%B0wgan%E5%B0%B1%E6%98%AF%E4%B8%BA%E4%BA%86%E8%A7%A3%E5%86%B3%E8%BF%99%E4%BA%8B">1.2.2. Diminished gradient （梯度衰退）：因为discriminator太成功了，以至于gradients vanish（梯度消失）让 generator 学不到新东西。后面我们会提到WGAN，就是为了解决这事。</a></li>
-<li><a href="#123-non-convergence%E4%B8%8D%E6%94%B6%E6%95%9B%E6%A8%A1%E5%9E%8B%E5%8F%82%E6%95%B0%E6%8C%AF%E8%8D%A1%E4%B8%8D%E7%A8%B3%E5%AE%9A%E4%B8%94%E6%B0%B8%E4%B8%8D%E6%94%B6%E6%95%9B">1.2.3. Non-convergence（不收敛）：模型参数振荡、不稳定且永不收敛。</a></li>
-<li><a href="#124-%E7%BB%8F%E5%B8%B8%E8%BF%87%E6%8B%9F%E5%90%88">1.2.4. 经常过拟合。</a></li>
-<li><a href="#125-%E5%AF%B9hyperparameter%E8%B6%85%E6%95%8F%E6%84%9F">1.2.5. 对hyperparameter超敏感。</a></li>
-<li><a href="#126-%E6%B2%A1%E6%9C%89%E5%90%88%E7%90%86%E7%9A%84%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87%E4%BB%A5%E8%87%B3%E4%BA%8E%E8%AE%AD%E7%BB%83%E6%88%90%E4%BA%86%E7%BA%AF%E7%82%BC%E4%B8%B9">1.2.6. 没有合理的评价指标，以至于训练成了纯炼丹。</a></li>
-</ul>
-</li>
-<li><a href="#13-%E8%AF%84%E4%BB%B7%E6%8C%87%E6%A0%87is-%E5%92%8Cfid">1.3. 评价指标（IS 和FID）</a></li>
-</ul>
-</li>
-<li><a href="#2-%E5%90%84%E7%A7%8D%E5%90%84%E6%A0%B7%E7%9A%84gan">2. 各种各样的GAN</a><ul>
-<li><a href="#21-%E7%BD%91%E7%BB%9C%E8%AE%BE%E8%AE%A1">2.1. 网络设计</a><ul>
-<li><a href="#211-dcgan">2.1.1. DCGAN</a></li>
-<li><a href="#212-cgan">2.1.2. CGAN</a></li>
-<li><a href="#213-stacked-or-progressive-gan">2.1.3. Stacked or progressive GAN</a></li>
-</ul>
-</li>
-<li><a href="#22-cost-function">2.2. Cost function</a><ul>
-<li><a href="#221-%E6%B7%BB%E5%8A%A0%E6%96%B0%E7%9A%84%E6%88%90%E5%88%86penalty%E5%88%B0cost-function-%E6%9D%A5%E5%AF%B9%E7%89%B9%E5%AE%9A%E4%BF%A1%E6%81%AF%E8%BF%9B%E8%A1%8C%E6%83%A9%E7%BD%9A">2.2.1. 添加新的成分（penalty）到cost function 来对特定信息进行惩罚。</a></li>
-<li><a href="#222-%E4%BD%BF%E7%94%A8%E4%B8%80%E4%B8%AAtips-%E6%9D%A5%E9%98%B2%E6%AD%A2%E8%BF%87%E6%8B%9F%E5%90%88">2.2.2. 使用一个tips 来防止过拟合。</a></li>
-<li><a href="#223-%E9%87%8D%E6%96%B0%E8%AE%BE%E8%AE%A1cost-function-%E6%9D%A5%E4%BF%9D%E8%AF%81%E6%A2%AF%E5%BA%A6%E4%B8%8D%E6%B6%88%E5%A4%B1non-vanishing%E4%B8%8D%E7%88%86%E7%82%B8non-exploding">2.2.3. 重新设计cost function 来保证梯度不消失（non-vanishing）不爆炸（non-exploding）。</a><ul>
-<li><a href="#2231-feature-matching">2.2.3.1. Feature matching</a></li>
-<li><a href="#2232-lsgan">2.2.3.2. LSGAN</a></li>
-<li><a href="#2233-wgan--wgan-gp">2.2.3.3. WGAN &amp; WGAN-GP</a></li>
-<li><a href="#2234-energy-based-gan-ebgan--boundary-equilibrium-gan-began">2.2.3.4. Energy based GAN (EBGAN) &amp; Boundary Equilibrium GAN (BEGAN)</a></li>
-<li><a href="#2235-%E5%B0%8F%E6%80%BB%E7%BB%93%E4%B8%80%E4%B8%8Bloss-function">2.2.3.5. 小总结一下loss function</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#23-%E4%BC%98%E5%8C%96">2.3. 优化</a></li>
-<li><a href="#24-%E5%A4%9A%E5%94%A0%E5%8F%A8%E5%87%A0%E5%8F%A5">2.4. 多唠叨几句</a></li>
-</ul>
-</li>
-</ul>
-<!-- /TOC -->
-
-<h1 id="1-新手村"><a href="#1-新手村" class="headerlink" title="1. 新手村"></a>1. 新手村</h1><h2 id="1-1-应用"><a href="#1-1-应用" class="headerlink" title="1.1. 应用"></a>1.1. 应用</h2><p>从2016年底，GAN已经能生成非常清晰的人脸图像，不仅如此他还能任意调节人脸的年龄，性别等特征。比我下面我们看到的styleGAN，它可以轻易的生成1024*1024的人脸高清图。</p>
-<p><img src="https://i.imgur.com/UH4iK8o.png" alt="StyleGAN"></p>
-<p>是不是很NB，一定很难对不对，我们其实可以一步一步来，要不然怎么能带你入门，带你放弃（狗头。。）</p>
-<p>让我们从 generator（生成器）开始。<br><img src="https://i.imgur.com/VU2CC80.png" alt="generator"><br>generator 是一个Generative model$^1$。一个初始的generator（weight 为随机值）只能输出随机噪声。为了让这个模型收敛，我们需要一个loss function。如果选定了一个合适的loss function 而且 模型效果还不错，那恭喜你，你就不需要GAN了。为什么呢？这是因为通常来说，这个loss function 是很难选的。loss function 无论是 l1, l2 or others，都是认为设计的，这和现实生活中未知的loss有所不同，就好比，你能否设计一个loss来计算xbox和switch之间的相似度？我想这一定很难，且很复杂，于是我们在想能不能来让另一个模型来帮我们呢？于是我们引入了discriminator来自动学习loss function。</p>
-<p><img src="https://i.imgur.com/OV5Dn9l.png" alt="discriminator"></p>
-<p>于是我们就有了GAN的最基本的形式：generator + discriminator</p>
-<p><sup> <sup> Generative model: a model of the conditional probability of the observable X, given a target y, symbolically (from wikipedia). 通俗来说，就是在已知目标Y的前提下，观测为X的概率，再通俗来说，就是获得一个由Y到X（Y-&gt;X）的映射方程G，使得X=G(Y)。此概念，面试常考 :)。</sup></sup></p>
-<p>早期的GAN研究侧重于图像生成，但它已经扩展到其他领域，如动画人物、音乐视频等等。另一个流行的扩展是跨域GAN，它将数据从一类信息(比如音频)转换为另一类(图像)。</p>
-<p><img src="https://i.imgur.com/gkKHx2e.jpg" alt="speech2face"></p>
-<p>在上面的例子中，我们添加了一个 encoder 来提取音频的特征，然后是一个generator 来创建图像。真实和生成的图像被输入一个discriminator (又称编码器，后面跟着一个sigma函数)，以识别它是否是真实的。<br><img src="https://i.imgur.com/VSgC1Ao.png" alt="untitled"></p>
-<p>GAN也可以用 meta-data（元数据：就是关键的属性信息）来生成图像，例如通过轮廓来生成图像。</p>
-<p><img src="https://i.imgur.com/oEdC5Vl.png" alt="pix2pix"></p>
-<p>我们将meta-data输入到encoder以生成图像。我们还将原始图像（或有时是元数据）作为附加输入传递给 discriminator 以区分图像。<br><img src="https://i.imgur.com/alJdNwA.png" alt="untitled"></p>
-<p>好吧，到现在为止，你应该知道了这些GAN的常见应用场景，你也对GAN有了一个大体的理解。是不是很神奇？那我们来看一些GAN的缺点吧。</p>
-<h2 id="1-2-GAN的问题"><a href="#1-2-GAN的问题" class="headerlink" title="1.2. GAN的问题"></a>1.2. GAN的问题</h2><p>GAN就像它的发音，简单粗暴，但是现实不是你想gan， 想gan就能gan。<br>GAN网络因为很多的问题，所以没有大范围使用 （排列分先后，越前越长见）：</p>
-<h3 id="1-2-1-Mode-collapse（模式坍塌）：generator-生成的图像都特别像。"><a href="#1-2-1-Mode-collapse（模式坍塌）：generator-生成的图像都特别像。" class="headerlink" title="1.2.1. Mode collapse（模式坍塌）：generator 生成的图像都特别像。"></a>1.2.1. Mode collapse（模式坍塌）：generator 生成的图像都特别像。</h3><p><img src="https://i.imgur.com/GCvZyud.jpg" alt="Mode collapse"><br>其实，完全坍塌不常见，但是有一半的图像很像还是会经常遇到的。<br>我们对这个问题的研究时期还是有限的，总体来说可以缓解，但是治标不治本。</p>
-<h3 id="1-2-2-Diminished-gradient-（梯度衰退）：因为discriminator太成功了，以至于gradients-vanish（梯度消失）让-generator-学不到新东西。后面我们会提到WGAN，就是为了解决这事。"><a href="#1-2-2-Diminished-gradient-（梯度衰退）：因为discriminator太成功了，以至于gradients-vanish（梯度消失）让-generator-学不到新东西。后面我们会提到WGAN，就是为了解决这事。" class="headerlink" title="1.2.2. Diminished gradient （梯度衰退）：因为discriminator太成功了，以至于gradients vanish（梯度消失）让 generator 学不到新东西。后面我们会提到WGAN，就是为了解决这事。"></a>1.2.2. Diminished gradient （梯度衰退）：因为discriminator太成功了，以至于gradients vanish（梯度消失）让 generator 学不到新东西。后面我们会提到WGAN，就是为了解决这事。</h3><p>大家都知道deep learning 或者说CNN结构都是由梯度的反向传播来更新每层的权重值。就像你站在悬崖边，圆润的滚下去你就会达到山底，但是如果中间你被树挡住了，你就不能达到渴望的谷底，于是你就很失望，模型也就训练失败了。</p>
-<h3 id="1-2-3-Non-convergence（不收敛）：模型参数振荡、不稳定且永不收敛。"><a href="#1-2-3-Non-convergence（不收敛）：模型参数振荡、不稳定且永不收敛。" class="headerlink" title="1.2.3. Non-convergence（不收敛）：模型参数振荡、不稳定且永不收敛。"></a>1.2.3. Non-convergence（不收敛）：模型参数振荡、不稳定且永不收敛。</h3><h3 id="1-2-4-经常过拟合。"><a href="#1-2-4-经常过拟合。" class="headerlink" title="1.2.4. 经常过拟合。"></a>1.2.4. 经常过拟合。</h3><h3 id="1-2-5-对hyperparameter超敏感。"><a href="#1-2-5-对hyperparameter超敏感。" class="headerlink" title="1.2.5. 对hyperparameter超敏感。"></a>1.2.5. 对hyperparameter超敏感。</h3><p>下图为学习率（x轴）和FID（一种评价指标，值越高越好）关系，我们可以看到，不同参数差别较大，主要他还没规律，你说急不急。<br><img src="https://i.imgur.com/ZkgVHDW.png" alt="1_FNYqDHlsoYh7_J6ZvOsDwg"></p>
-<h3 id="1-2-6-没有合理的评价指标，以至于训练成了纯炼丹。"><a href="#1-2-6-没有合理的评价指标，以至于训练成了纯炼丹。" class="headerlink" title="1.2.6. 没有合理的评价指标，以至于训练成了纯炼丹。"></a>1.2.6. 没有合理的评价指标，以至于训练成了纯炼丹。</h3><h2 id="1-3-评价指标（IS-和FID）"><a href="#1-3-评价指标（IS-和FID）" class="headerlink" title="1.3. 评价指标（IS 和FID）"></a>1.3. 评价指标（IS 和FID）</h2><p>早期的评价指标比较原始，就是直接看图像生成的好坏，到后来这个指标就不再有用了，为什么？一是因为很多方法足够优秀，生成的图肉眼很难看出差别，另外一个原因就是这是炼丹，很多人的方法你复现不了，不是每次都成功，于是我急需一个指标。</p>
-<p>Inception Score (IS)： Inception network是一个常见的预训练好的分类模型，我们假设如果我们生成的图像骗过了这个分类器，让他给出了相应的分类，例如我们生成的人脸被分类模型也被分成了人脸，那么我们就认为我们生成的成功，这个人脸的信度正相关我们IS的分数。</p>
-<p>IS主要考虑两类信息：生成图片质量和图片多样性。<br><img src="https://i.imgur.com/CTZiqHK.png" alt="1_UJ--WcXSxMKciCmHPqKlrw"><br>其中P(y|x)体现的是图像质量，由Inception network的分类结果决定的，P(y|x)log(P(y|x))值越小越好，说明这个样本越清晰。P(y)体现的图片多样性，如果生成的图片多样，y的分布应是高熵的（例如均匀分布），P(y)log(P(y))值越大越好，说明生成的样本在各类上分布越平均。IS的主要问题是，没办法对小批次的样本进行准确的评判，除此以外，不能反应过拟合，对参数敏感，有时候数据很好，图片很差，所以，<em>IS指标很少用了</em>。</p>
-<p>Fréchet Inception Distance (FID): 也是通过Inception network 来测量真实图像和生成图像的特征差值，FID越小越好，为什么需要这个呢？因为IS不能包含所有的物体种类，可能真实图像通过Inception networks也不一定能得到较准确的分类。用差值更能体现GAN的性能。同时FID对小批次也有效。但是FID也有问题， 比如比较两个真实图片，理想的结果是为0，但是现实是非0的，这和理论相佐。</p>
-<h1 id="2-各种各样的GAN"><a href="#2-各种各样的GAN" class="headerlink" title="2. 各种各样的GAN"></a>2. 各种各样的GAN</h1><p>GAN的设计其实有很多很trick的事情，不过作为新手的我们，如果想水一篇论文，我们主要讨论一下三个方面创新</p>
-<h2 id="2-1-网络设计"><a href="#2-1-网络设计" class="headerlink" title="2.1. 网络设计"></a>2.1. 网络设计</h2><h3 id="2-1-1-DCGAN"><a href="#2-1-1-DCGAN" class="headerlink" title="2.1.1. DCGAN"></a>2.1.1. DCGAN</h3><p>DCGAN是最有名的GAN网络：<br><img src="https://i.imgur.com/iKJMGWR.png" alt="1_KvMnRfb76DponICrHIbSdg"><br>技术要点:</p>
-<ol>
-<li>将 max-pooling替换为卷积层，保住了spatial information，提升了image quality。</li>
-<li>用transposed convolution（逆卷积）来进行 upsampling 上采样。</li>
-<li>全面消除全连接层。</li>
-<li>全面采用batch normalization （BN）。<h3 id="2-1-2-CGAN"><a href="#2-1-2-CGAN" class="headerlink" title="2.1.2. CGAN"></a>2.1.2. CGAN</h3>原本GAN网络的输入时一个N*1 维的高斯噪声，每一维经过映射能控制生成的什么信息，只有玉皇大帝才知道。于是，有人就像把其中一个维度不在输入噪声，而是训练数据的label信息，这样通过这个label值我们就能生成不同种类的图像了，这就是 Conditional GAN (CGAN)。</li>
-</ol>
-<h3 id="2-1-3-Stacked-or-progressive-GAN"><a href="#2-1-3-Stacked-or-progressive-GAN" class="headerlink" title="2.1.3. Stacked or progressive GAN"></a>2.1.3. Stacked or progressive GAN</h3><p>如同传统boosting 检测器，你训练一个大而全的分类器很困难，但是你可以分别训练很多小的分类器，然后把他们组合在一起，就会得到一个更好的模型，训练难度也小很多。</p>
-<p>Stacked GAN就是这个思路，他把一个GAN分离成3个GAN</p>
-<p><img src="https://i.imgur.com/VFsMnau.jpg" alt="1_MTvB1M6YnArAPN8zHj1Xkw"></p>
-<p>progressive GAN 是另一个思路，并在超分辨率领域有很好的效果。我们先生成一个2<em>2的图片，然后4</em>4，然后越来越大。<br><img src="https://i.imgur.com/EuHCspP.png" alt="1_BZN4v-TBPUJUyArwW9zlCw"></p>
-<p>这个三个GAN非常适合起步，也能解决大多数问题，后边的GAN大多数实在这三个GAN上做修改。</p>
-<h2 id="2-2-Cost-function"><a href="#2-2-Cost-function" class="headerlink" title="2.2. Cost function"></a>2.2. Cost function</h2><p>cost function 是GAN主要的研究方向，也是魔改GAN的重灾区，可能有的工作性能有限，不过不乏好的GAN。总结起来，无非三个方向：</p>
-<h3 id="2-2-1-添加新的成分（penalty）到cost-function-来对特定信息进行惩罚。"><a href="#2-2-1-添加新的成分（penalty）到cost-function-来对特定信息进行惩罚。" class="headerlink" title="2.2.1. 添加新的成分（penalty）到cost function 来对特定信息进行惩罚。"></a>2.2.1. 添加新的成分（penalty）到cost function 来对特定信息进行惩罚。</h3><p>在深度学习中，我们会增加一个额外的cost来满足我们希望某一特性收敛的需求。对于GAN来说，更多的研究者想用这个方法来解决mode collapse的问题。</p>
-<p>Minibatch discrimination：由这种思想指导出来最有用的方法就是 Minibatch discrimination。我们将生成的图像和真实的图像划入到一个一个的batch中。对于同一batch下的不同sample（图像），我们会计算它和其他图像的似然度，并将这类信息添加到 discriminator 的 cost function 中。当mode collapse 发生时，图片的相似度上升，于是cost 也就增加了，从而惩罚generator。</p>
-<h3 id="2-2-2-使用一个tips-来防止过拟合。"><a href="#2-2-2-使用一个tips-来防止过拟合。" class="headerlink" title="2.2.2. 使用一个tips 来防止过拟合。"></a>2.2.2. 使用一个tips 来防止过拟合。</h3><p>毕竟GAN也是深度学习的结构，我们也能用深度学习的方法来进行改良。比如，One-sided label smoothing，通俗来说，原始GAN的训练过程中中，我们希望对于真实图像，discriminator能输出1。对于生成图像，discriminator能输出0。但是！discriminator 训练的太好，就会mode collapse 和 梯度消失，同时你也不能保证自己的真实图像一定不含误差（训练数据把屁股标成了脸）。所以，我们退而求其次，希望真实数据的discriminator输出不再是1，而是0.9，生成图像不再为0而是0.1。做人留一线，‘日后’好相见。</p>
-<p>这样做可以很好的缓解mode collapse，但是治标不治本，它经常只是将坍塌的时间往后延，该塌的时间长了还是会塌。</p>
-<h3 id="2-2-3-重新设计cost-function-来保证梯度不消失（non-vanishing）不爆炸（non-exploding）。"><a href="#2-2-3-重新设计cost-function-来保证梯度不消失（non-vanishing）不爆炸（non-exploding）。" class="headerlink" title="2.2.3. 重新设计cost function 来保证梯度不消失（non-vanishing）不爆炸（non-exploding）。"></a>2.2.3. 重新设计cost function 来保证梯度不消失（non-vanishing）不爆炸（non-exploding）。</h3><p>打南边来了一个generator，打北边来了一个discriminator。<br>generator 想骗过discriminator，但是discriminator不想被generator骗。于是，generator 没骗过，发生了gradient vanish。</p>
-<p>从新设计coss function 就是设计一个更好的cost，来协助generator 来骗过discriminator。那为什么在原始的GAN中，generator 这么劣势呢？我们来看一下原始cost。<br><img src="https://i.imgur.com/FHd4L9H.png" alt="untitled"></p>
-<p>在原始的GAN中，我们有两个cost，一个是Distriminator的cost， 另一个generator的cost。我们的目的是尽可能把真实图片标记为真，生成图片标记为假。为了衡量这个loss，我们选用cross-entropy。其实GAN的训练过程就是一个minimax的游戏，G希望尽可能的减小V，D希望尽可能的增大V。在训练过程中，实在交叉梯度下降完成的，首先经generator 的参数固定住，然后训练一次discriminator（输入一个batch）。 然后固定discriminator，训练一次generator。交替往复。直到generator能骗过discriminator。他的流程图为：</p>
-<p><img src="https://i.imgur.com/CgeLmup.png" alt="untitled"></p>
-<p>GAN的伪代码为：<br><img src="https://i.imgur.com/z5TaOpD.png" alt="untitled"></p>
-<p>原始的cost存在梯度消失的问题（注意所有的梯度消失问题都是指generator）。为什么会消失，我们后面会说。有一种简单解决办法：<br><img src="https://i.imgur.com/jkOKCKT.png" alt="untitled"></p>
-<p>我们这里主要先梳理一下历史。</p>
-<h4 id="2-2-3-1-Feature-matching"><a href="#2-2-3-1-Feature-matching" class="headerlink" title="2.2.3.1. Feature matching"></a>2.2.3.1. Feature matching</h4><p>这里主要改良generator的loss。希望生成的图像概率分布和真实图像重合（似乎是废话。。。）。例如，我们计算真实图像和生成图像在minibatch中的特征（feature）的均值。然后我们用l2 loss来计算这两个均值的差值。缩小这个差值，我们就能得到两个均值相同的分布（睁一眼闭一眼他就是一个两个一样的分布）。所以，cost就变成了<br><img src="https://i.imgur.com/KRxYAsV.png" alt="untitled"></p>
-<h4 id="2-2-3-2-LSGAN"><a href="#2-2-3-2-LSGAN" class="headerlink" title="2.2.3.2. LSGAN"></a>2.2.3.2. LSGAN</h4><p>原始的GAN采用的JS divergency，那我们就换成别的divergency，第一个就是f-divergency。<br><img src="https://i.imgur.com/tIZEEFe.png" alt="untitled"><br>于是loss就变成了<br><img src="https://i.imgur.com/xL0Gx57.png" alt="untitled"><br>一下把一个复杂的log问题拉成我们熟悉的$（A-B）^2$。</p>
-<h4 id="2-2-3-3-WGAN-amp-WGAN-GP"><a href="#2-2-3-3-WGAN-amp-WGAN-GP" class="headerlink" title="2.2.3.3. WGAN &amp; WGAN-GP"></a>2.2.3.3. WGAN &amp; WGAN-GP</h4><p>WGAN的思想就是应用Wasserstein distance 来代替JS divergency测量两个分布的区别（你可能想了，为什么测量两个分布区别的量度，这么多？没错就是这么多，别说两个分布，两个点的距离都不只有欧式距离这一个量度，所以有很多量度是很正常的，总有一款适合你）。 那wasserstein 距离又是代表什么呢？让我们来几个例子。<br><img src="https://i.imgur.com/koo0DP1.png" alt="untitled"></p>
-<p>我们的目的是将左边的分布（盒子）变成右边的分布（盒子）。Wasserstein distance的核心思想就是尽量少的搬运盒子。但是如何才是最少的方法呢？我们拿一个网络来学习一下吧，于是就有了critic， 其实就是一个加强版的discriminator。为了方便起见，我们还是用D表示吧。</p>
-<p>下面我们来看一下，在cost function 的体现。我们希望建立一个平滑的，处处可导的cost function。在下图中，蓝色为真实分布，绿色为生成数据的分布。红色为discriminator的cost function，我们发现虽然discriminator有效的区分了两个分布，但是当蓝绿两个分布没有交集时，在大量的点上的cost function为常数值，于是就猴子的哥哥狒狒（废废）了，梯度为0，generator 不能更新了。这是我们看一下wasserstein 距离，它体现为那个草绿色的线，它平滑，可导这就是我们要寻找的cost function。</p>
-<p><img src="https://i.imgur.com/nkatTkc.png" alt="untitled"></p>
-<p>它的数学定义式为：<br><img src="https://i.imgur.com/NwQPZo8.png" alt="untitled"></p>
-<p>我们来对比一下GAN 和 WGAN<br><img src="https://i.imgur.com/ufhXgtQ.png" alt="untitled"></p>
-<p>这里的D不再是输出0 和 1 了，而是输出一个评价指标，来评价生成的图片质量。虽然wgan看似完美，但是D必须是一个1-Lipschitz（如果不是的话，function就不再是凸函数了，你就不知道收敛到哪了）<br><img src="https://i.imgur.com/2W3Av4R.png" alt="untitled"><br>因为这个概念，wgan引入了另一个改良，<em>权重修剪</em>。通入来说，有时候呀weight更新来快了，高于正常值。怎么解决呢？weight变化值设一个阈值，变化太多砍了！就像老板规定，你加班加工资，但是工资有个上线，你休想通过春节加班来实现switch 自由。数学表达式为：<br><img src="https://i.imgur.com/G6yAs5Z.png" alt="untitled"><br>c就是这个阈值，通常为0.01，但是新的问题又来了，c的值很玄学。。。太小了，梯度消失，太大了，梯度爆照。为了让我们的炼丹更稳定一点，我们再cost function 加一个penalty （惩罚项），这就是wgan-GP。<br><img src="https://i.imgur.com/a53kis4.png" alt="untitled"><br>好了，具体的数学推到，我们在后边再仔细说一下。</p>
-<h4 id="2-2-3-4-Energy-based-GAN-EBGAN-amp-Boundary-Equilibrium-GAN-BEGAN"><a href="#2-2-3-4-Energy-based-GAN-EBGAN-amp-Boundary-Equilibrium-GAN-BEGAN" class="headerlink" title="2.2.3.4. Energy based GAN (EBGAN) &amp; Boundary Equilibrium GAN (BEGAN)"></a>2.2.3.4. Energy based GAN (EBGAN) &amp; Boundary Equilibrium GAN (BEGAN)</h4><p>许多GAN由 encoder 和decoder组成，并增加cost penalty 以让encoder捕获重要特性。</p>
-<p>EBGAN：就是将 discriminator 替换为一个autoencoder (encoder + decoder)。这个新的discriminator用 reconstruction cost (MSE) 来作为cost function。通俗来说我们不再区分真实图像和生成图像，我们只是单纯得认为如果生成图像能很好被decoder还原，那么我们就认为这个图像合格。</p>
-<p><img src="https://i.imgur.com/IewTGqR.png" alt="untitled"><br>于是我们得到cost function：<br><img src="https://i.imgur.com/GUfOqZt.png" alt="untitled"></p>
-<p>BEGAN: 和EBGAN类似，也是结合了autoencoder，但是cost function不同。它采用一个近似法来测量Wasserstein distance。<br><img src="https://i.imgur.com/JPJ6TJD.png" alt="untitled"><br>其中L为 autoencoder 的输出。</p>
-<h4 id="2-2-3-5-小总结一下loss-function"><a href="#2-2-3-5-小总结一下loss-function" class="headerlink" title="2.2.3.5. 小总结一下loss function"></a>2.2.3.5. 小总结一下loss function</h4><p>loss function 千千万，哪个是最好的？Google Brain的有位大佬说过，loss function的贡献不如调参，虽然大家都跨wgan，说实在的在我的使用过程中经常遇见它的performance 还不如DCGAN。所以很多时候，都是仁者见仁智者见智的。不过，cost function 还是有一些明显的发展趋势。</p>
-<ol>
-<li>discriminator 不再输出 0 和 1。而是，输出一个评价指标，这样我们就不用去考虑FID，省时省力。</li>
-<li>discriminator 的输入应为生成图片+真实图片。这样的结果，让discriminator 着重于区分两幅图片这个根本的问题。于是，就有了RGAN 和 RaGAN。好了还是不挖坑了。。。<br><img src="https://i.imgur.com/UmF7qUV.png" alt="1__sdL6_4IQcPLJNKolFiBXw"><br>最后，我们把常见GAN的loss function 列出来，大家自己选吧，我不背锅。。。<br><img src="https://i.imgur.com/6zrSxf6.jpg" alt="1_sE-ChIllxdrzIQBQhi33UQ"></li>
-</ol>
-<h2 id="2-3-优化"><a href="#2-3-优化" class="headerlink" title="2.3. 优化"></a>2.3. 优化</h2><p>除了改模型框架，改loss function外，优化是提高GAN性能的第三种方法。<br>Experience replay： 通过每隔一段时间向鉴别器显示旧的假样本。让discriminator不在只依据单次结果进行优化。<br>Historical averaging： 历史均值，我们通过记录每个参数的历史数据，用他的均值来更新weight，这样有利于避免梯度消失和梯度爆炸。<br>Unrolled GAN: 也是类似，多词迭代后更新一个discriminator。</p>
-<h2 id="2-4-多唠叨几句"><a href="#2-4-多唠叨几句" class="headerlink" title="2.4. 多唠叨几句"></a>2.4. 多唠叨几句</h2><p>其实，我们在GAN的论文中能发现很多矛盾的地方，A说XX方法好，B说XX方法不复现，这种事情很常见，有时候GAN让人崩溃的就是，你调了半天，不如重启一下电脑，有时候忘记关程序，你就有了意外收获。再比如adam和Batch normalization 能让系统快速优化，但是wgan认为这些东西只能阻止反向传播，不建议使用。我想有时候，你需要把每个GAN都跑一下，试一试才能又更好的结果。当然，如果啥也不知道吓试，那不就真成脸蛋了。</p>
-<p>Too be continue。。。。。还没完呢。。。。</p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2020/03/25/GAN%20in%20one%20post/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -458,7 +475,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-02-12 21:08:01" itemprop="dateModified" datetime="2020-02-12T21:08:01+00:00">2020-02-12</time>
+        <time title="Modified: 2020-09-16 17:42:35" itemprop="dateModified" datetime="2020-09-16T17:42:35+01:00">2020-09-16</time>
       </span>
 
   
@@ -472,139 +489,14 @@
     
     <div class="post-body" itemprop="articleBody">
           <h1 id="Background-Information"><a href="#Background-Information" class="headerlink" title="Background Information"></a>Background Information</h1><h2 id="What-is-the-difference-between-supervised-and-unsupervised-learning"><a href="#What-is-the-difference-between-supervised-and-unsupervised-learning" class="headerlink" title="What is the difference between supervised and unsupervised learning?"></a>What is the difference between supervised and unsupervised learning?</h2><p>Simply say, the input of supervised learning is labelled while that of unsupervised learning is unlabelled. Therefore, we can use supervised learning to do prediction while we use unsupervised learning to do analysis.  </p>
-<h2 id="What-is-selection-bias"><a href="#What-is-selection-bias" class="headerlink" title="What is selection bias?"></a>What is selection bias?</h2><p>Selection bias is a kind of error that happens when you choose what is studied. The training results would depend on the method of collecting samples. When the selection is not random, the statistical analysis would be not reliable or called distorted. The trained model would not be used in the real world. </p>
-<p>There are four kinds of selection bias:</p>
-<ol>
-<li><p>Sampling bias: A systematic error due to the non-random sample. Some samples have more probability of being chosen than others. </p>
-</li>
-<li><p>Time interval: The measurements at one time can not represent the whole sample set. Especially when some targets are disappeared. You will get some extreme values.</p>
-</li>
-<li><p>Data: The data is chosen for supporting one conclusion not based on generally agreed rules.</p>
-</li>
-<li><p>Attrition:  It is a kind of selection bias caused by attrition (loss of participants) discounting trial subjects/tests</p>
-</li>
-</ol>
-<h2 id="What-is-the-bias-What-is-the-variance-What-is-bias-variance-trade-off"><a href="#What-is-the-bias-What-is-the-variance-What-is-bias-variance-trade-off" class="headerlink" title="What is the bias? What is the variance? What is bias-variance trade-off?"></a>What is the bias? What is the variance? What is bias-variance trade-off?</h2><p>The bias is an error that shows the difference between the real data and the predicted data.<br>The variance shows the instability of the dataset. It shows how far a set of data is spread out from their mean value. </p>
-<p>When the model is under-fitting, the bias would have a large value while the variance would have a small value. When the model is over-fitting, the bias has the low value while the variance has the high value. The goal of any supervised machine learning algorithm is to have low bias and low variance to achieve good prediction performance. This is the reason why we discuss the bias-variance trade-off. </p>
-<h2 id="What-are-the-types-of-biases-that-can-occur-during-sampling"><a href="#What-are-the-types-of-biases-that-can-occur-during-sampling" class="headerlink" title="What are the types of biases that can occur during sampling?"></a>What are the types of biases that can occur during sampling?</h2><p>Selection bias<br>Under coverage bias<br>Survivorship bias</p>
-<h2 id="What-is-the-survivorship-Bias"><a href="#What-is-the-survivorship-Bias" class="headerlink" title="What is the survivorship Bias?"></a>What is the survivorship Bias?</h2><p>It is the logical error of focusing aspects that support surviving some process and casually overlooking those that did not work because of their lack of prominence. This can lead to wrong conclusions in numerous different means.</p>
-<h2 id="How-a-ROC-Receiver-Operating-Characteristic-Curve-curve-works"><a href="#How-a-ROC-Receiver-Operating-Characteristic-Curve-curve-works" class="headerlink" title="How a ROC (Receiver Operating Characteristic Curve) curve works?"></a>How a ROC (Receiver Operating Characteristic Curve) curve works?</h2><p>ROC curve is a graphical representation of the contrast between true positive and false positive rates. </p>
-<h2 id="How-a-P-R-curve-works"><a href="#How-a-P-R-curve-works" class="headerlink" title="How a P-R curve works?"></a>How a P-R curve works?</h2><p>P-R curve is a graphical representation of the contrast between true positive predicted value and the true positive rates. </p>
-<h2 id="What-is-the-confusion-matrix"><a href="#What-is-the-confusion-matrix" class="headerlink" title="What is the confusion matrix?"></a>What is the confusion matrix?</h2><p>The confusion matrix is a 2*2 table provided by the binary classifier. It have 4 outputs. They are true positives, false negatives, false positives and true negatives. The confusion matrix is calculated with the testing data.</p>
-<p>Therefore, we can get:</p>
-<ol>
-<li>Error Rate = (FP+FN)/(P+N)</li>
-<li>Accuracy = (TP+TN)/(P+N)</li>
-<li>Sensitivity(Recall or True positive rate) = TP/P where P = TP + FN</li>
-<li>Specificity(True negative rate) = TN/N where N = TN + FP</li>
-<li>Precision(Positive predicted value) = TP/(TP+FP)<br>F-Score:<br>$$F_{1}=\left(\frac{2}{\operatorname{recall}^{-1}+\operatorname{precision}^{-1}}\right)=2 \cdot \frac{\text { precision } \cdot \text { recall }}{\text { precision }+\text { recall }}$$</li>
-</ol>
-<h1 id="Statistics"><a href="#Statistics" class="headerlink" title="Statistics"></a>Statistics</h1><h2 id="What-is-the-normal-distribution"><a href="#What-is-the-normal-distribution" class="headerlink" title="What is the normal distribution?"></a>What is the normal distribution?</h2><p>It is also called as Gaussian distribution. The properties are:</p>
-<ol>
-<li>one mode</li>
-<li>left and right have same shape.</li>
-<li>maximum point at the mean. </li>
-<li>mean is same as mode and median. </li>
-<li>asymptotic.  [æsɪmp’tɒtɪk] </li>
-</ol>
-<h2 id="What-are-the-correlation-and-covariance"><a href="#What-are-the-correlation-and-covariance" class="headerlink" title="What are the correlation and covariance?"></a>What are the correlation and covariance?</h2><p>Correlation: Correlation measures how strongly two variables are related. value from -1 to 1 and has not unit.</p>
-<p>Covariance: systematic relation between a pair of variables. Value from -inf to inf and has unit.</p>
-<h2 id="What-are-the-point-estimates-and-confidence-intervals"><a href="#What-are-the-point-estimates-and-confidence-intervals" class="headerlink" title="What are the point estimates and confidence intervals?"></a>What are the point estimates and confidence intervals?</h2><p>The point estimation gives us a particular values as an estimate of a parameter. </p>
-<p>The confidence interval is a range of values which is likely to contain the parameter.</p>
-<h2 id="What-is-the-goal-of-A-B-testing"><a href="#What-is-the-goal-of-A-B-testing" class="headerlink" title="What is the goal of A/B testing?"></a>What is the goal of A/B testing?</h2><p>The goal of A/B Testing is to identify any changes to effect results. </p>
-<h2 id="What-is-the-p-value"><a href="#What-is-the-p-value" class="headerlink" title="What is the p-value?"></a>What is the p-value?</h2><p>p-value is used to show the strength of the results. </p>
-<h2 id="What-is-the-statistical-power-of-sensitivity-TP-P-and-how-to-calculate-it"><a href="#What-is-the-statistical-power-of-sensitivity-TP-P-and-how-to-calculate-it" class="headerlink" title="What is the statistical power of sensitivity (TP/P) and how to calculate it?#"></a>What is the statistical power of sensitivity (TP/P) and how to calculate it?#</h2><p>Sensitivity is eqaul to TP/(TP+NF).</p>
-<p>Sensitivity is used to validate the accuracy of a classifier (Logistic, SVM, Random Forest)</p>
-<p><a target="_blank" rel="noopener" href="https://www.edureka.co/blog/interview-questions/data-science-interview-questions/">https://www.edureka.co/blog/interview-questions/data-science-interview-questions/</a></p>
-<h2 id="What-is-the-difference-between-the-over-fitting-and-under-fitting"><a href="#What-is-the-difference-between-the-over-fitting-and-under-fitting" class="headerlink" title="What is the difference between the over-fitting and under-fitting?"></a>What is the difference between the over-fitting and under-fitting?</h2><p>Overfitting: model describes random error or noise instead of the underlying relationship. The model is complex and has too many parameters. </p>
-<p>Unde-fitting: model can not caoture the underlying relationship.</p>
-<h2 id="What-is-regularisation-Why-is-it-useful"><a href="#What-is-regularisation-Why-is-it-useful" class="headerlink" title="What is regularisation? Why is it useful?"></a>What is regularisation? Why is it useful?</h2><p>Regularisation is the process of adding tuning parameter to a model to induce smoothness in order to prevent overfitting. This is most often done by adding a constant multiple to an existing weight vector. This constant is often the L1(Lasso) or L2(ridge). </p>
-<h1 id="Normalization"><a href="#Normalization" class="headerlink" title="Normalization"></a>Normalization</h1><h2 id="What-is-data-normalization-and-why-do-we-need-it"><a href="#What-is-data-normalization-and-why-do-we-need-it" class="headerlink" title="What is data normalization and why do we need it?"></a>What is data normalization and why do we need it?</h2><p>Data normalization is a very important preprocessing step for training. It is used to rescale values to fit in a specific range to make better convergence during backpropagation. (Independent and identically distributed random)</p>
-<p>Normally, there are two ways to normalize data: </p>
-<ol>
-<li><p>Min-max Scaling:<br>The original data would be mapped to an interval, from 0 to 1. Each data point subtracts the minimum value and then dividing by the difference between the maximum value and the minimum value.</p>
-</li>
-<li><p>Z-Score  Normalization:<br>Each data point subtracts the mean of each data point and dividing by the standard deviation. </p>
-</li>
-</ol>
-<p>If we do not use the normalization, the high-magnitude features will be weighted more in the cost function, while the affections of the low-magnitude features will be not insignificant. After normalization, we can faster to find the optimal global solution.</p>
-<p>Of course, the normalization can not address all the optimization problem. It is only useful for the methods based on the gradient, such as linear regression, logical regression, support vector machine, neural network and other models. For binary trees problems, the normalization is not a good choice.</p>
-<h1 id="Network-Training"><a href="#Network-Training" class="headerlink" title="Network Training"></a>Network Training</h1><h2 id="Why-we-like-to-use-the-soft-max"><a href="#Why-we-like-to-use-the-soft-max" class="headerlink" title="Why we like to use the soft-max?"></a>Why we like to use the soft-max?</h2><p>The input is a vector of the real numbers and output is a probability distribution. The element is non-negative and the sum over all components is 1. This is the first benefit.<br><img src="https://i.imgur.com/IidmQjG.png" alt="enter image description here"><br>second, it is easy to calculate at backpropagation.<br><img src="https://i.imgur.com/gNSraeU.png" alt="enter image description here"></p>
-<h2 id="Can-you-explain-the-difference-between-a-Validation-Set-and-a-Test-Set"><a href="#Can-you-explain-the-difference-between-a-Validation-Set-and-a-Test-Set" class="headerlink" title="Can you explain the difference between a Validation Set and a Test Set?"></a>Can you explain the difference between a Validation Set and a Test Set?</h2><p>A Validation set can be considered as a part of the training set as it is used for parameter selection and to avoid overfitting of the model being built.<br>On the other hand, a Test Set is used for testing or evaluating the performance of a trained machine learning model.</p>
-<h2 id="What-is-cross-validation"><a href="#What-is-cross-validation" class="headerlink" title="What is cross-validation."></a>What is cross-validation.</h2><p>Cross-validation is a model validation technique for evaluating how the outcomes of statistical analysis will generalize to an independent dataset.</p>
-<h2 id="What-is-‘Naive’-in-a-Naive-Bayes"><a href="#What-is-‘Naive’-in-a-Naive-Bayes" class="headerlink" title="What is ‘Naive’ in a Naive Bayes?"></a>What is ‘Naive’ in a Naive Bayes?</h2><p>Variables are independent.</p>
-<h1 id="SVM"><a href="#SVM" class="headerlink" title="SVM"></a>SVM</h1><h2 id="Explain-SVM"><a href="#Explain-SVM" class="headerlink" title="Explain SVM"></a>Explain SVM</h2><p>If you have n features in your training set, SVM will plot it in n-dimensional space. SVM will try to find a <em>hyperplanes</em> to separate out different classes based on a provided kernel function.</p>
-<h2 id="what-is-the-support-vectors-in-SVM"><a href="#what-is-the-support-vectors-in-SVM" class="headerlink" title="what is the support vectors in SVM?"></a>what is the support vectors in SVM?</h2><p>The lines show the distance between the hyperplanes to the closest data poitns called the support vector. The support vector is parallel to the hyperplanes. The distance between the two support vectors is called the margin.</p>
-<h2 id="What-are-the-different-kernels-in-SVM"><a href="#What-are-the-different-kernels-in-SVM" class="headerlink" title="What are the different kernels in SVM?"></a>What are the different kernels in SVM?</h2><p>Linear Kernel<br>Polynomial kernel<br>Radial basis kernel<br>Sigmoid kernel</p>
-<h1 id="Decision-Tree"><a href="#Decision-Tree" class="headerlink" title="Decision Tree"></a>Decision Tree</h1><h2 id="What-is-the-decision-tree"><a href="#What-is-the-decision-tree" class="headerlink" title="What is the decision tree?"></a>What is the decision tree?</h2><p>It splits a large dataset into smaller and smaller subset while an associate decision tree is incrementally developed. The final result is a tree with decision nodes and leaf nodes.</p>
-<h2 id="What-are-entropy-and-information-gain"><a href="#What-are-entropy-and-information-gain" class="headerlink" title="What are entropy and information gain?"></a>What are entropy and information gain?</h2><p>Entropy : A decision tree is used to involve data into homogenious subsets. If the sample is completely homogenious then entropy is zero and if the sample is an equally divided it has entropy of one.</p>
-<p>Information Gain : The Information Gain is based on the decrease in entropy after a dataset is split on an attribute. Constructing a decision tree is all about finding attributes that return the highest information gain.</p>
-<h2 id="What-is-pruning-in-Decision-Tree"><a href="#What-is-pruning-in-Decision-Tree" class="headerlink" title="What is pruning in Decision Tree?"></a>What is pruning in Decision Tree?</h2><p>Pruning is removing sections of the tree that provide little power to classify instances. </p>
-<h1 id="logistic-regression"><a href="#logistic-regression" class="headerlink" title="logistic regression"></a>logistic regression</h1><h2 id="What-is-logistic-regression"><a href="#What-is-logistic-regression" class="headerlink" title="What is logistic regression?"></a>What is logistic regression?</h2><p>Logistic regression is a logit model to predict the binary outcome from a linear combination of predictor variables.</p>
-<h2 id="What-is-Linear-Regression"><a href="#What-is-Linear-Regression" class="headerlink" title="What is Linear Regression?"></a>What is Linear Regression?</h2><p>Linear regression predict the Y from a second variable X. </p>
-<h2 id="What-are-the-drawbacks-of-the-linear-model"><a href="#What-are-the-drawbacks-of-the-linear-model" class="headerlink" title="What are the drawbacks of the linear model?"></a>What are the drawbacks of the linear model?</h2><ol>
-<li>error is linearity</li>
-<li>can not be used for multiple or binary outcomes.</li>
-<li>can not address the over-fitting.</li>
-</ol>
-<h2 id="How-to-choose-the-number-of-clusters-in-k-means"><a href="#How-to-choose-the-number-of-clusters-in-k-means" class="headerlink" title="How to choose the number of clusters in k-means?"></a>How to choose the number of clusters in k-means?</h2><p>Based on the <em>Elbow Curve</em>, which is show <em>within Sum of Squares</em> at the different number of clusters. The bending points is the K.</p>
-<h2 id="What-is-Ensemble-Learning"><a href="#What-is-Ensemble-Learning" class="headerlink" title="What is Ensemble Learning?"></a>What is Ensemble Learning?</h2><p>Ensemble Learning is basically combining a diverse set of learners (Individual models) together to improvise on the stability and predictive power of the model. The common method is bagging and boosting. </p>
-<h2 id="How-Are-Weights-Initialized-in-a-Network"><a href="#How-Are-Weights-Initialized-in-a-Network" class="headerlink" title="How Are Weights Initialized in a Network?"></a>How Are Weights Initialized in a Network?</h2><p>Initializing all weights to 0: This makes your model similar to a linear model. All the neurons and every layer perform the same operation, giving the same output and making the deep net useless.</p>
-<p>Initializing all weights randomly: Here, the weights are assigned randomly by initializing them very close to 0. It gives better accuracy to the model since every neuron performs different computations. This is the most commonly used method.</p>
-<h2 id="What-Is-the-Cost-Function"><a href="#What-Is-the-Cost-Function" class="headerlink" title="What Is the Cost Function?"></a>What Is the Cost Function?</h2><p>Cost function is a measure to evaluate how good your model’s performance is. It’s used to compute the error of the output layer during <em>backpropagation</em>. We push that error backwards through the neural network and use that during the different training functions.</p>
-<h2 id="What-Are-Hyperparameters"><a href="#What-Are-Hyperparameters" class="headerlink" title="What Are Hyperparameters?"></a>What Are Hyperparameters?</h2><p>A hyperparameter is a parameter whose value is set before the learning process begins. It determines how a network is trained and the structure of the network </p>
-<h2 id="What-Will-Happen-If-the-Learning-Rate-Is-Set-inaccurately"><a href="#What-Will-Happen-If-the-Learning-Rate-Is-Set-inaccurately" class="headerlink" title="What Will Happen If the Learning Rate Is Set inaccurately ?"></a>What Will Happen If the Learning Rate Is Set inaccurately ?</h2><p>When your learning rate is too low, training of the model will progress very slowly as we are making minimal updates to the weights. It will take many updates before reaching the minimum point.</p>
-<p>If the learning rate is set too high, this causes undesirable divergent behaviour to the loss function due to drastic updates in weights. It may fail to converge (model can give a good output) or even diverge (data is too chaotic for the network to train).</p>
-<h2 id="WWhat-Are-the-Different-Layers-on-CNN"><a href="#WWhat-Are-the-Different-Layers-on-CNN" class="headerlink" title="WWhat Are the Different Layers on CNN?"></a>WWhat Are the Different Layers on CNN?</h2><ol>
-<li>Convolutional Layer </li>
-<li>ReLU Layer</li>
-<li>Pooling Layer</li>
-<li>Fully Connected Layer</li>
-</ol>
-<h2 id="What-Is-Pooling-on-CNN-and-How-Does-It-Work"><a href="#What-Is-Pooling-on-CNN-and-How-Does-It-Work" class="headerlink" title="What Is Pooling on CNN, and How Does It Work?"></a>What Is Pooling on CNN, and How Does It Work?</h2><p>It performs down-sampling operations to reduce the dimensionality and creates a pooled feature map by sliding a filter matrix over the input matrix.</p>
-<h2 id="What-is-exploding-gradients-What-is-exploding-gradients"><a href="#What-is-exploding-gradients-What-is-exploding-gradients" class="headerlink" title="What is exploding gradients? What is exploding gradients?"></a>What is exploding gradients? What is exploding gradients?</h2><p>if you see exponentially growing (very large) error gradients which accumulate and result in very large updates to neural network model weights during training, they’re known as exploding gradients. weight-&gt;NaN</p>
-<p>While training an RNN, your slope can become either too small; this makes the training difficult. When the slope is too small, the problem is known as a Vanishing Gradient. It leads to long training times, poor performance, and low accuracy.</p>
-<h2 id="Explain-Back-Propagation"><a href="#Explain-Back-Propagation" class="headerlink" title="Explain Back Propagation"></a>Explain Back Propagation</h2><ol>
-<li>Forward Propagation of Training Data</li>
-<li>Error (lost) are computed using output and target</li>
-<li>Back Propagate for computing derivative of error with activation function.</li>
-<li>Using previously calculated derivatives for output</li>
-<li>Update the Weights</li>
-</ol>
-<h2 id="What-is-the-role-of-the-Activation-Function"><a href="#What-is-the-role-of-the-Activation-Function" class="headerlink" title="What is the role of the Activation Function?"></a>What is the role of the Activation Function?</h2><p>Activation Function is a switch-like things in the neural network. It’s used to introduce non-linearity into the neural network helping it to learn more complex function.</p>
-<h2 id="What-is-an-Auto-Encoder"><a href="#What-is-an-Auto-Encoder" class="headerlink" title="What is an Auto-Encoder?"></a>What is an Auto-Encoder?</h2><p>Auto-encoders are simple learning networks that aim to transform inputs into outputs with the minimum possible error. This means that we want the output to be as close to input as possible. We add a couple of layers between the input and the output, and the sizes of these layers are smaller than the input layer. The auto-encoder receives unlabelled input which is then encoded to reconstruct the input.</p>
-<h2 id="What-Is-Dropout-and-Batch-Normalization"><a href="#What-Is-Dropout-and-Batch-Normalization" class="headerlink" title="What Is Dropout and Batch Normalization?"></a>What Is Dropout and Batch Normalization?</h2><p>Dropout is a technique of dropping out hidden and visible units of a network randomly to prevent overfitting of data. </p>
-<p>Batch normalization is the technique to improve the performance and stability of neural networks by normalizing the inputs in every layer.</p>
-<h1 id="Activation"><a href="#Activation" class="headerlink" title="Activation"></a>Activation</h1><h2 id="Talk-some-examples-of-activation-function"><a href="#Talk-some-examples-of-activation-function" class="headerlink" title="Talk some examples of activation function?"></a>Talk some examples of activation function?</h2><p>Sigmoid:</p>
-<p>$$f(z)=\frac{1}{1+\exp (-z)}$$<br>Derivative of sigmoid:</p>
-<p>$$f^{\prime}(z)=f(z)(1-f(z)) $$</p>
-<p>Tanh:<br>$$f(z)=\tanh (z)=\frac{\mathrm{e}^{z}-\mathrm{e}^{-z}}{\mathrm{e}^{z}+\mathrm{e}^{-z}}$$</p>
-<p>Derivative of Tanh:<br>$$f^{\prime}(z)=1-(f(z))^{2}$$</p>
-<p>ReLu:<br>$$f(z)=\max (0, z)$$, </p>
-<p>Derivative of ReLu:<br>$$f^{\prime}(z)=\left{\begin{array}{l}<br>{1, z&gt;0} \<br>{0, z \leqslant 0}<br>\end{array}\right.$$</p>
-<h2 id="What-is-Gradient-Descent"><a href="#What-is-Gradient-Descent" class="headerlink" title="What is Gradient Descent?"></a>What is Gradient Descent?</h2><p>A gradient measures how much the output of a function changes if you change the inputs a little bit. </p>
-<p>Gradient Descent means that the gradient is not clearly changed even the input is changed a lot. </p>
-<h2 id="Why-the-gradient-descent-happens-when-the-Sigmoid-Tanh-activation-function-is-used"><a href="#Why-the-gradient-descent-happens-when-the-Sigmoid-Tanh-activation-function-is-used" class="headerlink" title="Why the gradient descent happens when the Sigmoid (Tanh)activation function is used?"></a>Why the gradient descent happens when the Sigmoid (Tanh)activation function is used?</h2><p>The Tanh (-1 to 1) is a translation of Sigmoid (0 to 1). For sigmoid activation, if Sigmoid is lower than 0 or bigger than 1, the gradient is equal to 0. </p>
-<h2 id="What-is-the-benefit-and-drawbacks-of-using-ReLU"><a href="#What-is-the-benefit-and-drawbacks-of-using-ReLU" class="headerlink" title="What is the benefit and drawbacks of using ReLU?"></a>What is the benefit and drawbacks of using ReLU?</h2><p>Benefit:</p>
-<ol>
-<li>Since Sigmoid/Tanh needs to calculate exponential functions, they needs the large computaition </li>
-</ol>
-<p>Drawbacks:</p>
-<h2 id="Which-lost-fuction-is-widely-applied"><a href="#Which-lost-fuction-is-widely-applied" class="headerlink" title="Which lost fuction is widely applied?"></a>Which lost fuction is widely applied?</h2><p>For binary classifier, the loss functions are:</p>
-<ol>
-<li>Hinge loss<br>$L_{\text {hinge }}(f, y)=\max {0,1-f y}$<br>However, it is not derivated for $fy = 1$.</li>
-<li>Logistic loss<br>$L_{\text {logistic }}(f, y)=\log _{2}(1+\exp (-f y))$<br>It is sensitive to the abnormal value.</li>
-<li>Cross entropy<br>$L_{\text {cross catropy }}(f, y)=-\log _{2}\left(\frac{1+f y}{2}\right)$<br><img src="https://i.imgur.com/DgRIvjO.png" alt="enter image description here"></li>
-</ol>
-<p>For regression problem.</p>
-<ol>
-<li>Square loss<br>$L_{\text {square }}(f, y)=(f-y)^{2}$<br>It is sensitive to the abnormal value.</li>
-<li>absolute loss<br>$L_{\text {absolute }}(f, y)=|f-y|$<br>It is not derivated at $f=y$. </li>
-<li>Huber loss<br>$L_{\text {Huber }}(f, y)=\left{\begin{array}{ll}<br>{(f-y)^{2},} &amp; {|f-y| \leqslant \delta} \<br>{2 \delta|f-y|-\delta^{2},} &amp; {|f-y|&gt;\delta}<br>\end{array}\right.$</li>
-</ol>
-<p><img src="https://i.imgur.com/Mkm7CX7.png" alt="enter image description here"></p>
-<p>For classification problem, </p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2020/02/07/interview_question/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -660,7 +552,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-03-02 12:09:37" itemprop="dateModified" datetime="2020-03-02T12:09:37+00:00">2020-03-02</time>
+        <time title="Modified: 2020-09-16 17:44:33" itemprop="dateModified" datetime="2020-09-16T17:44:33+01:00">2020-09-16</time>
       </span>
 
   
@@ -674,142 +566,14 @@
     
     <div class="post-body" itemprop="articleBody">
           <p>Generative adversarial network (GAN) has got a lot of great results in many generative tasks to create the real-world objects which is unseen before. Inspired by  </p>
-<p>Generative adversarial network (GAN) has shown great results in many generative tasks to replicate the real-world rich content such as images, human language, and music. It is inspired by game theory: two models, a generator and a critic, are competing with each other while making each other stronger at the same time. However, it is rather challenging to train a GAN model, as people are facing issues like training instability or failure to converge.</p>
-<p>Here I would like to explain the maths behind the generative adversarial network framework, why it is hard to be trained, and finally introduce a modified version of GAN intended to solve the training difficulties.</p>
-<p>{: class=”table-of-content”}</p>
-<p>TOC {:toc}<br>Kullback–Leibler and Jensen–Shannon Divergence<br>Before we start examining GANs closely, let us first review two metrics for quantifying the similarity between two probability distributions.</p>
-<p>(1) KL (Kullback–Leibler) divergence measures how one probability distribution $p$ diverges from a second expected probability distribution $q$.</p>
-<p>$ D_{KL}(p | q) = \int_x p(x) \log \frac{p(x)}{q(x)} dx $</p>
-<p>$D_{KL}$ achieves the minimum zero when $p(x)$ == $q(x)$ everywhere.</p>
-<p>It is noticeable according to the formula that KL divergence is asymmetric. In cases where $p(x)$ is close to zero, but $q(x)$ is significantly non-zero, the $q$’s effect is disregarded. It could cause buggy results when we just want to measure the similarity between two equally important distributions.</p>
-<p>(2) Jensen–Shannon Divergence is another measure of similarity between two probability distributions, bounded by $[0, 1]$. JS divergence is symmetric (yay!) and more smooth. Check this Quora post if you are interested in reading more about the comparison between KL divergence and JS divergence.</p>
-<p>$ D_{JS}(p | q) = \frac{1}{2} D_{KL}(p | \frac{p + q}{2}) + \frac{1}{2} D_{KL}(q | \frac{p + q}{2}) $</p>
-<p><img src="!--swig%EF%BF%BC0--" alt="KL and JS divergence"> {: style=”width: 640px;” class=”center”} Fig. 1. Given two Gaussian distribution, $p$ with mean=0 and std=1 and $q$ with mean=1 and std=1. The average of two distributions is labelled as $m=(p+q)/2$. KL divergence $D_{KL}$ is asymmetric but JS divergence $D_{JS}$ is symmetric.</p>
-<p>Some believe (Huszar, 2015) that one reason behind GANs’ big success is switching the loss function from asymmetric KL divergence in traditional maximum-likelihood approach to symmetric JS divergence. We will discuss more on this point in the next section.</p>
-<p>Generative Adversarial Network (GAN)<br>GAN consists of two models:</p>
-<p>A discriminator $D$ estimates the probability of a given sample coming from the real dataset. It works as a critic and is optimized to tell the fake samples from the real ones.<br>A generator $G$ outputs synthetic samples given a noise variable input $z$ ($z$ brings in potential output diversity). It is trained to capture the real data distribution so that its generative samples can be as real as possible, or in other words, can trick the discriminator to offer a high probability.<br><img src="!--swig%EF%BF%BC1--" alt="Generative adversarial network"> {: style=”width: 600px;” class=”center”} Fig. 2. Architecture of a generative adversarial network. (Image source: <a target="_blank" rel="noopener" href="http://www.kdnuggets.com/2017/01/generative-...-learning.html">www.kdnuggets.com/2017/01/generative-...-learning.html</a>)</p>
-<p>These two models compete against each other during the training process: the generator $G$ is trying hard to trick the discriminator, while the critic model $D$ is trying hard not to be cheated. This interesting zero-sum game between two models motivates both to improve their functionalities.</p>
-<p>Given,</p>
-<p>{: class=”info”} | Symbol | Meaning | Notes | | ————- | ————- | ————- | | $p_{z}$ | Data distribution over noise input $z$ | Usually, just uniform. | | $p_{g}$ | The generator’s distribution over data $x$ | | | $p_{r}$| Data distribution over real sample $x$ | |</p>
-<p>On one hand, we want to make sure the discriminator $D$’s decisions over real data are accurate by maximizing $\mathbb{E}{x \sim p{r}(x)} [\log D(x)]$. Meanwhile, given a fake sample $G(z), z \sim p_z(z)$, the discriminator is expected to output a probability, $D(G(z))$, close to zero by maximizing $\mathbb{E}{z \sim p{z}(z)} [\log (1 - D(G(z)))]$.</p>
-<p>On the other hand, the generator is trained to increase the chances of $D$ producing a high probability for a fake example, thus to minimize $\mathbb{E}{z \sim p{z}(z)} [\log (1 - D(G(z)))]$.</p>
-<p>When combining both aspects together, $D$ and $G$ are playing a minimax game in which we should optimize the following loss function:</p>
-<p>$ \begin{aligned} \min_G \max_D L(D, G) &amp; = \mathbb{E}{x \sim p{r}(x)} [\log D(x)] + \mathbb{E}{z \sim p_z(z)} [\log(1 - D(G(z)))] \ &amp; = \mathbb{E}{x \sim p_{r}(x)} [\log D(x)] + \mathbb{E}_{x \sim p_g(x)} [\log(1 - D(x)] \end{aligned} $</p>
-<p>($\mathbb{E}{x \sim p{r}(x)} [\log D(x)]$ has no impact on $G$ during gradient descent updates.)</p>
-<p>What is the optimal value for D?<br>Now we have a well-defined loss function. Let’s first examine what is the best value for $D$.</p>
-<p>$ L(G, D) = \int_x \bigg( p_{r}(x) \log(D(x)) + p_g (x) \log(1 - D(x)) \bigg) dx $</p>
-<p>Since we are interested in what is the best value of $D(x)$ to maximize $L(G, D)$, let us label</p>
-<p>$ \tilde{x} = D(x), A=p_{r}(x), B=p_g(x) $</p>
-<p>And then what is inside the integral (we can safely ignore the integral because $x$ is sampled over all the possible values) is:</p>
-<p>$ \begin{aligned} f(\tilde{x}) &amp; = A log\tilde{x} + B log(1-\tilde{x}) \</p>
-<p>\frac{d f(\tilde{x})}{d \tilde{x}} &amp; = A \frac{1}{ln10} \frac{1}{\tilde{x}} - B \frac{1}{ln10} \frac{1}{1 - \tilde{x}} \ &amp; = \frac{1}{ln10} (\frac{A}{\tilde{x}} - \frac{B}{1-\tilde{x}}) \ &amp; = \frac{1}{ln10} \frac{A - (A + B)\tilde{x}}{\tilde{x} (1 - \tilde{x})} \ \end{aligned} $</p>
-<p>Thus, set $\frac{d f(\tilde{x})}{d \tilde{x}} = 0$, we get the best value of the discriminator: $D^(x) = \tilde{x}^ = \frac{A}{A + B} = \frac{p_{r}(x)}{p_{r}(x) + p_g(x)} \in [0, 1]$.</p>
-<p>Once the generator is trained to its optimal, $p_g$ gets very close to $p_{r}$. When $p_g = p_{r}$, $D^*(x)$ becomes $1/2$.</p>
-<p>What is the global optimal?<br>When both $G$ and $D$ are at their optimal values, we have $p_g = p_{r}$ and $D^*(x) = 1/2$ and the loss function becomes:</p>
-<p>$ \begin{aligned} L(G, D^) &amp;= \int_x \bigg( p_{r}(x) \log(D^(x)) + p_g (x) \log(1 - D^*(x)) \bigg) dx \ &amp;= \log \frac{1}{2} \int_x p_{r}(x) dx + \log \frac{1}{2} \int_x p_g(x) dx \ &amp;= -2\log2 \end{aligned} $</p>
-<p>What does the loss function represent?<br>According to the formula listed, JS divergence between $p_{r}$ and $p_g$ can be computed as:</p>
-<p>$ \begin{aligned} D_{JS}(p_{r} | p_g) =&amp; \frac{1}{2} D_{KL}(p_{r} || \frac{p_{r} + p_g}{2}) + \frac{1}{2} D_{KL}(p_{g} || \frac{p_{r} + p_g}{2}) \ =&amp; \frac{1}{2} \bigg( \log2 + \int_x p_{r}(x) \log \frac{p_{r}(x)}{p_{r} + p_g(x)} dx \bigg) + &amp; \frac{1}{2} \bigg( \log2 + \int_x p_g(x) \log \frac{p_g(x)}{p_{r} + p_g(x)} dx \bigg) \ =&amp; \frac{1}{2} \bigg( \log4 + L(G, D^*) \bigg) \end{aligned} $</p>
-<p>Thus,</p>
-<p>$ L(G, D^*) = 2D_{JS}(p_{r} | p_g) - 2\log2 $</p>
-<p>Essentially the loss function of GAN quantifies the similarity between the generative data distribution $p_g$ and the real sample distribution $p_{r}$ by JS divergence when the discriminator is optimal. The best $G^$ that replicates the real data distribution leads to the minimum $L(G^, D^*) = -2\log2$ which is aligned with equations above.</p>
-<p>Other Variations of GAN: There are many variations of GANs in different contexts or designed for different tasks. For example, for semi-supervised learning, one idea is to update the discriminator to output real class labels, $1, \dots, K-1$, as well as one fake class label $K$. The generator model aims to trick the discriminator to output a classification label smaller than $K$.</p>
-<p>Tensorflow Implementation: carpedm20/DCGAN-tensorflow</p>
-<p>Problems in GANs<br>Although GAN has shown great success in the realistic image generation, the training is not easy; The process is known to be slow and unstable.</p>
-<p>Hard to achieve Nash equilibrium<br>Salimans et al. (2016) discussed the problem with GAN’s gradient-descent-based training procedure. Two models are trained simultaneously to find a Nash equilibrium to a two-player non-cooperative game. However, each model updates its cost independently with no respect to another player in the game. Updating the gradient of both models concurrently cannot guarantee a convergence.</p>
-<p>Let’s check out a simple example to better understand why it is difficult to find a Nash equilibrium in an non-cooperative game. Suppose one player takes control of $x$ to minimize $f_1(x) = xy$, while at the same time the other player constantly updates $y$ to minimize $f_2(y) = -xy$.</p>
-<p>Because $\frac{\partial f_1}{\partial x} = y$ and $\frac{\partial f_2}{\partial y} = -x$, we update $x$ with $x-\eta \cdot y$ and $y$ with $y+ \eta \cdot x$ simulitanously in one iteration, where $\eta$ is the learning rate. Once $x$ and $y$ have different signs, every following gradient update causes huge oscillation and the instability gets worse in time, as shown in Fig. 3.</p>
-<p><img src="!--swig%EF%BF%BC2--" alt="Nash equilibrium example"> {: style=”width: 660px;” class=”center”} Fig. 3. A simulation of our example for updating $x$ to minimize $xy$ and updating $y$ to minimize $-xy$. The learning rate $\eta = 0.1$. With more iterations, the oscillation grows more and more unstable.</p>
-<p>Low dimensional supports<br>{: class=”info”} | Term | Explanation | | ———— | ———— | | Manifold | A topological space that locally resembles Euclidean space near each point. Precisely, when this Euclidean space is of dimension $n$, the manifold is referred as $n$-manifold. | | Support | A real-valued function $f$ is the subset of the domain containing those elements which are not mapped to zero.</p>
-<p>Arjovsky and Bottou (2017) discussed the problem of the supports of $p_r$ and $p_g$ lying on low dimensional manifolds and how it contributes to the instability of GAN training thoroughly in a very theoretical paper “Towards principled methods for training generative adversarial networks”.</p>
-<p>The dimensions of many real-world datasets, as represented by $p_r$, only appear to be artificially high. They have been found to concentrate in a lower dimensional manifold. This is actually the fundamental assumption for Manifold Learning. Thinking of the real world images, once the theme or the contained object is fixed, the images have a lot of restrictions to follow, i.e., a dog should have two ears and a tail, and a skyscraper should have a straight and tall body, etc. These restrictions keep images aways from the possibility of having a high-dimensional free form.</p>
-<p>$p_g$ lies in a low dimensional manifolds, too. Whenever the generator is asked to a much larger image like 64x64 given a small dimension, such as 100, noise variable input $z$, the distribution of colors over these 4096 pixels has been defined by the small 100-dimension random number vector and can hardly fill up the whole high dimensional space.</p>
-<p>Because both $p_g$ and $p_r$ rest in low dimensional manifolds, they are almost certainly gonna be disjoint (See Fig. 4). When they have disjoint supports, we are always capable of finding a perfect discriminator that separates real and fake samples 100% correctly. Check the paper if you are curious about the proof.</p>
-<p><img src="!--swig%EF%BF%BC3--" alt="Low dimensional manifolds in high dimension space"> {: style=”width: 640px;” class=”center”} Fig. 4. Low dimensional manifolds in high dimension space can hardly have overlaps. (Left) Two lines in a three-dimension space. (Right) Two surfaces in a three-dimension space.</p>
-<p>Vanishing gradient<br>When the discriminator is perfect, we are guaranteed with $D(x) = 1, \forall x \in p_r$ and $D(x) = 0, \forall x \in p_g$. Therefore the loss function $L$ falls to zero and we end up with no gradient to update the loss during learning iterations. Fig. 5 demonstrates an experiment when the discriminator gets better, the gradient vanishes fast.</p>
-<p><img src="!--swig%EF%BF%BC4--" alt="Low dimensional manifolds in high dimension space"> {: style=”width: 480px;” class=”center”} Fig. 5. First, a DCGAN is trained for 1, 10 and 25 epochs. Then, with the generator fixed, a discriminator is trained from scratch and measure the gradients with the original cost function. We see the gradient norms decay quickly (in log scale), in the best case 5 orders of magnitude after 4000 discriminator iterations. (Image source: Arjovsky and Bottou, 2017)</p>
-<p>As a result, training a GAN faces a dilemma:</p>
-<p>If the discriminator behaves badly, the generator does not have accurate feedback and the loss function cannot represent the reality.<br>If the discriminator does a great job, the gradient of the loss function drops down to close to zero and the learning becomes super slow or even jammed.<br>This dilemma clearly is capable to make the GAN training very tough.</p>
-<p>Mode collapse<br>During the training, the generator may collapse to a setting where it always produces same outputs. This is a common failure case for GANs, commonly referred to as Mode Collapse. Even though the generator might be able to trick the corresponding discriminator, it fails to learn to represent the complex real-world data distribution and gets stuck in a small space with extremely low variety.</p>
-<p><img src="!--swig%EF%BF%BC5--" alt="Mode collapse in GAN"> {: style=”width: 720px;” class=”center”} Fig. 6. A DCGAN model is trained with an MLP network with 4 layers, 512 units and ReLU activation function, configured to lack a strong inductive bias for image generation. The results shows a significant degree of mode collapse. (Image source: Arjovsky, Chintala, &amp; Bottou, 2017.)</p>
-<p>Lack of a proper evaluation metric<br>Generative adversarial networks are not born with a good objection function that can inform us the training progress. Without a good evaluation metric, it is like working in the dark. No good sign to tell when to stop; No good indicator to compare the performance of multiple models.</p>
-<p>Improved GAN Training<br>The following suggestions are proposed to help stabilize and improve the training of GANs.</p>
-<p>First five methods are practical techniques to achieve faster convergence of GAN training, proposed in “Improve Techniques for Training GANs”. The last two are proposed in “Towards principled methods for training generative adversarial networks” to solve the problem of disjoint distributions.</p>
-<p>(1) Feature Matching</p>
-<p>Feature matching suggests to optimize the discriminator to inspect whether the generator’s output matches expected statistics of the real samples. In such a scenario, the new loss function is defined as $| \mathbb{E}{x \sim p_r} f(x) - \mathbb{E}{z \sim p_z(z)}f(G(z)) |_2^2 $, where $f(x)$ can be any computation of statistics of features, such as mean or median.</p>
-<p>(2) Minibatch Discrimination</p>
-<p>With minibatch discrimination, the discriminator is able to digest the relationship between training data points in one batch, instead of processing each point independently.</p>
-<p>In one minibatch, we approximate the closeness between every pair of samples, $c(x_i, x_j)$, and get the overall summary of one data point by summing up how close it is to other samples in the same batch, $o(x_i) = \sum_{j} c(x_i, x_j)$. Then $o(x_i)$ is explicitly added to the input of the model.</p>
-<p>(3) Historical Averaging</p>
-<p>For both models, add $ | \Theta - \frac{1}{t} \sum_{i=1}^t \Theta_i |^2 $ into the loss function, where $\Theta$ is the model parameter and $\Theta_i$ is how the parameter is configured at the past training time $i$. This addition piece penalizes the training speed when $\Theta$ is changing too dramatically in time.</p>
-<p>(4) One-sided Label Smoothing</p>
-<p>When feeding the discriminator, instead of providing 1 and 0 labels, use soften values such as 0.9 and 0.1. It is shown to reduce the networks’ vulnerability.</p>
-<p>(5) Virtual Batch Normalization (VBN)</p>
-<p>Each data sample is normalized based on a fixed batch (“reference batch”) of data rather than within its minibatch. The reference batch is chosen once at the beginning and stays the same through the training.</p>
-<p>Theano Implementation: openai/improved-gan</p>
-<p>(6) Adding Noises.</p>
-<p>We now know $p_r$ and $p_g$ are disjoint in a high dimensional space and it causes the problem of vanishing gradient. To artificially “spread out” the distribution and to create higher chances for two probability distributions to have overlaps, one solution is to add continuous noises onto the inputs of the discriminator $D$.</p>
-<p>(7) Use Better Metric of Distribution Similarity</p>
-<p>The loss function of the vanilla GAN measures the JS divergence between the distributions of $p_r$ and $p_g$. This metric fails to provide a meaningful value when two distributions are disjoint.</p>
-<p>Wasserstein metric is proposed to replace JS divergence because it has a much smoother value space. See more in the next section.</p>
-<p>Wasserstein GAN (WGAN)<br>What is Wasserstein distance?<br>Wasserstein Distance is a measure of the distance between two probability distributions. It is also called Earth Mover’s distance, short for EM distance, because informally it can be interpreted as the minimum energy cost of moving and transforming a pile of dirt in the shape of one probability distribution to the shape of the other distribution. The cost is quantified by: the amount of dirt moved x the moving distance.</p>
-<p>Let us first look at a simple case where the probability domain is discrete. For example, suppose we have two distributions $P$ and $Q$, each has four piles of dirt and both have ten shovelfuls of dirt in total. The numbers of shovelfuls in each dirt pile are assigned as follows:</p>
-<p>$ P_1 = 3, P_2 = 2, P_3 = 1, P_4 = 4\ Q_1 = 1, Q_2 = 2, Q_3 = 4, Q_4 = 3 $</p>
-<p>In order to change $P$ to look like $Q$, as illustrated in Fig. 7, we:</p>
-<p>First move 2 shovelfuls from $P_1$ to $P_2$ =&gt; $(P_1, Q_1)$ match up.<br>Then move 2 shovelfuls from $P_2$ to $P_3$ =&gt; $(P_2, Q_2)$ match up.<br>Finally move 1 shovelfuls from $Q_3$ to $Q_4$ =&gt; $(P_3, Q_3)$ and $(P_4, Q_4)$ match up.<br>If we label the cost to pay to make $P_i$ and $Q_i$ match as $\delta_i$, we would have $\delta_{i+1} = \delta_i + P_i - Q_i$ and in the example:</p>
-<p>$ \begin{aligned} \delta_0 &amp;= 0\ \delta_1 &amp;= 0 + 3 - 1 = 2\ \delta_2 &amp;= 2 + 2 - 2 = 2\ \delta_3 &amp;= 2 + 1 - 4 = -1\ \delta_4 &amp;= -1 + 4 - 3 = 0 \end{aligned} $</p>
-<p>Finally the Earth Mover’s distance is $W = \sum \vert \delta_i \vert = 5$.</p>
-<p><img src="!--swig%EF%BF%BC6--" alt="EM distance for discrete case"> {: class=”center”} Fig. 7. Step-by-step plan of moving dirt between piles in $P$ and $Q$ to make them match.</p>
-<p>When dealing with the continuous probability domain, the distance formula becomes:</p>
-<p>$ W(p_r, p_g) = \inf_{\gamma \sim \Pi(p_r, p_g)} \mathbb{E}_{(x, y) \sim \gamma}[| x-y |] $</p>
-<p>In the formula above, $\Pi(p_r, p_g)$ is the set of all possible joint probability distributions between $p_r$ and $p_g$. One joint distribution $\gamma \in \Pi(p_r, p_g)$ describes one dirt transport plan, same as the discrete example above, but in the continuous probability space. Precisely $\gamma(x, y)$ states the percentage of dirt should be transported from point $x$ to $y$ so as to make $x$ follows the same probability distribution of $y$. That’s why the marginal distribution over $x$ adds up to $p_g$, $\sum_{x} \gamma(x, y) = p_g(y)$ (Once we finish moving the planned amount of dirt from every possible $x$ to the target $y$, we end up with exactly what $y$ has according to $p_g$.) and vice versa $\sum_{y} \gamma(x, y) = p_r(x)$.</p>
-<p>When treating $x$ as the starting point and $y$ as the destination, the total amount of dirt moved is $\gamma(x, y)$ and the travelling distance is $| x-y |$ and thus the cost is $\gamma(x, y) \cdot | x-y |$. The expected cost averaged across all the $(x,y)$ pairs can be easily computed as:</p>
-<p>$ \sum_{x, y} \gamma(x, y) | x-y | = \mathbb{E}_{x, y \sim \gamma} | x-y | $</p>
-<p>Finally, we take the minimum one among the costs of all dirt moving solutions as the EM distance. In the definition of Wasserstein distance, the $\inf$ (infimum, also known as greatest lower bound) indicates that we are only interested in the smallest cost.</p>
-<p>Why Wasserstein is better than JS or KL divergence?<br>Even when two distributions are located in lower dimensional manifolds without overlaps, Wasserstein distance can still provide a meaningful and smooth representation of the distance in-between.</p>
-<p>The WGAN paper exemplified the idea with a simple example.</p>
-<p>Suppose we have two probability distributions, $P$ and $Q$:</p>
-<p>$ \forall (x, y) \in P, x = 0 \text{ and } y \sim U(0, 1)\ \forall (x, y) \in Q, x = \theta, 0 \leq \theta \leq 1 \text{ and } y \sim U(0, 1)\ $</p>
-<p><img src="!--swig%EF%BF%BC7--" alt="Simple example"> {: style=”width: 480px;” class=”center”} Fig. 8. There is no overlap between $P$ and $Q$ when $\theta \neq 0$.</p>
-<p>When $\theta \neq 0$:</p>
-<p>$ \begin{aligned} D_{KL}(P | Q) &amp;= \sum_{x=0, y \sim U(0, 1)} 1 \cdot \log\frac{1}{0} = +\infty \ D_{KL}(Q | P) &amp;= \sum_{x=\theta, y \sim U(0, 1)} 1 \cdot \log\frac{1}{0} = +\infty \ D_{JS}(P, Q) &amp;= \frac{1}{2}(\sum_{x=0, y \sim U(0, 1)} 1 \cdot \log\frac{1}{1/2} + \sum_{x=0, y \sim U(0, 1)} 1 \cdot \log\frac{1}{1/2}) = \log 2\ W(P, Q) &amp;= |\theta| \end{aligned} $</p>
-<p>But when $\theta = 0$, two distributions are fully overlapped:</p>
-<p>$ \begin{aligned} D_{KL}(P | Q) &amp;= D_{KL}(Q | P) = D_{JS}(P, Q) = 0\ W(P, Q) &amp;= 0 = \lvert \theta \rvert \end{aligned} $</p>
-<p>$D_{KL}$ gives us inifity when two distributions are disjoint. The value of $D_{JS}$ has sudden jump, not differentiable at $\theta = 0$. Only Wasserstein metric provides a smooth measure, which is super helpful for a stable learning process using gradient descents.</p>
-<p>Use Wasserstein distance as GAN loss function<br>It is intractable to exhaust all the possible joint distributions in $\Pi(p_r, p_g)$ to compute $\inf_{\gamma \sim \Pi(p_r, p_g)}$. Thus the authors proposed a smart transformation of the formula based on the Kantorovich-Rubinstein duality to:</p>
-<p>$ W(p_r, p_g) = \frac{1}{K} \sup_{| f |L \leq K} \mathbb{E}{x \sim p_r}[f(x)] - \mathbb{E}_{x \sim p_g}[f(x)] $</p>
-<p>where $\sup$ (supremum) is the opposite of $inf$ (infimum); we want to measure the least upper bound or, in even simpler words, the maximum value.</p>
-<p>Lipschitz continuity?</p>
-<p>The function $f$ in the new form of Wasserstein metric is demanded to satisfy $| f |_L \leq K$, meaning it should be K-Lipschitz continuous.</p>
-<p>A real-valued function $f: \mathbb{R} \rightarrow \mathbb{R}$ is called $K$-Lipschitz continuous if there exists a real constant $K \geq 0$ such that, for all $x_1, x_2 \in \mathbb{R}$,</p>
-<p>$\lvert f(x_1) - f(x_2) \rvert \leq K \lvert x_1 - x_2 \rvert$</p>
-<p>Here $K$ is known as a Lipschitz constant for function $f(.)$. Functions that are everywhere continuously differentiable is Lipschitz continuous, because the derivative, estimated as $\frac{\lvert f(x_1) - f(x_2) \rvert}{\lvert x_1 - x_2 \rvert}$, has bounds. However, a Lipschitz continuous function may not be everywhere differentiable, such as $f(x) = \lvert x \rvert$.</p>
-<p>Explaining how the transformation happens on the Wasserstein distance formula is worthy of a long post by itself, so I skip the details here. If you are interested in how to compute Wasserstein metric using linear programming, or how to transfer Wasserstein metric into its dual form according to the Kantorovich-Rubinstein Duality, read this awesome post.</p>
-<p>Suppose this function $f$ comes from a family of K-Lipschitz continuous functions, ${ f_w }_{w \in W}$, parameterized by $w$. In the modified Wasserstein-GAN, the “discriminator” model is used to learn $w$ to find a good $f_w$ and the loss function is configured as measuring the Wasserstein distance between $p_r$ and $p_g$.</p>
-<p>$ L(p_r, p_g) = W(p_r, p_g) = \max_{w \in W} \mathbb{E}{x \sim p_r}[f_w(x)] - \mathbb{E}{z \sim p_r(z)}[f_w(g_\theta(z))] $</p>
-<p>Thus the “discriminator” is not a direct critic of telling the fake samples apart from the real ones anymore. Instead, it is trained to learn a $K$-Lipschitz continuous function to help compute Wasserstein distance. As the loss function decreases in the training, the Wasserstein distance gets smaller and the generator model’s output grows closer to the real data distribution.</p>
-<p>One big problem is to maintain the $K$-Lipschitz continuity of $f_w$ during the training in order to make everything work out. The paper presents a simple but very practical trick: After every gradient update, clamp the weights $w$ to a small window, such as $[-0.01, 0.01]$, resulting in a compact parameter space $W$ and thus $f_w$ obtains its lower and upper bounds to preserve the Lipschitz continuity.</p>
-<p><img src="!--swig%EF%BF%BC8--" alt="Simple example"> {: style=”width: 640px;” class=”center”} Fig. 9. Algorithm of Wasserstein generative adversarial network. (Image source: Arjovsky, Chintala, &amp; Bottou, 2017.)</p>
-<p>Compared to the original GAN algorithm, the WGAN undertakes the following changes:</p>
-<p>After every gradient update on the critic function, clamp the weights to a small fixed range, $[-c, c]$.<br>Use a new loss function derived from the Wasserstein distance, no logarithm anymore. The “discriminator” model does not play as a direct critic but a helper for estimating the Wasserstein metric between real and generated data distribution.<br>Empirically the authors recommended RMSProp optimizer on the critic, rather than a momentum based optimizer such as Adam which could cause instability in the model training. I haven’t seen clear theoretical explanation on this point through.<br>Sadly, Wasserstein GAN is not perfect. Even the authors of the original WGAN paper mentioned that “Weight clipping is a clearly terrible way to enforce a Lipschitz constraint” (Oops!). WGAN still suffers from unstable training, slow convergence after weight clipping (when clipping window is too large), and vanishing gradients (when clipping window is too small).</p>
-<p>Some improvement, precisely replacing weight clipping with gradient penalty, has been discussed in Gulrajani et al. 2017. I will leave this to a future post.</p>
-<p>Example: Create New Pokemons!<br>Just for fun, I tried out carpedm20/DCGAN-tensorflow on a tiny dataset, Pokemon sprites. The dataset only has 900-ish pokemon images, including different levels of same pokemon species.</p>
-<p>Let’s check out what types of new pokemons the model is able to create. Unfortunately due to the tiny training data, the new pokemons only have rough shapes without details. The shapes and colors do look better with more training epoches! Hooray!</p>
-<p><img src="!--swig%EF%BF%BC9--" alt="Pokemon GAN"> {: class=”center”} Fig. 10. Train carpedm20/DCGAN-tensorflow on a set of Pokemon sprite images. The sample outputs are listed after training epoches = 7, 21, 49.</p>
-<p>If you are interested in a commented version of carpedm20/DCGAN-tensorflow and how to modify it to train WGAN and WGAN with gradient penalty, check lilianweng/unified-gan-tensorflow.</p>
-<p>Cited as:</p>
-<p>@article{weng2017gan,<br>  title   = “From GAN to WGAN”,<br>  author  = “Weng, Lilian”,<br>  journal = “lilianweng.github.io/lil-log”,<br>  year    = “2017”,<br>  url     = “<a target="_blank" rel="noopener" href="http://lilianweng.github.io/lil-log/2017/08/20/from-GAN-to-WGAN.html&quot;">http://lilianweng.github.io/lil-log/2017/08/20/from-GAN-to-WGAN.html&quot;</a><br>}<br>OR</p>
-<p>@misc{weng2019gan,<br>    title={From GAN to WGAN},<br>    author={Lilian Weng},<br>    year={2019},<br>    eprint={1904.08994},<br>    archivePrefix={arXiv},<br>    primaryClass={cs.LG}<br>}<br>If you notice mistakes and errors in this post, don’t hesitate to contact me at [lilian dot wengweng at gmail dot com] and I would be super happy to correct them right away!</p>
-<p>See you in the next post :D</p>
-<p>References<br>[1] Goodfellow, Ian, et al. “Generative adversarial nets.” NIPS, 2014.</p>
-<p>[2] Tim Salimans, et al. “Improved techniques for training gans.” NIPS 2016.</p>
-<p>[3] Martin Arjovsky and Léon Bottou. “Towards principled methods for training generative adversarial networks.” arXiv preprint arXiv:1701.04862 (2017).</p>
-<p>[4] Martin Arjovsky, Soumith Chintala, and Léon Bottou. “Wasserstein GAN.” arXiv preprint arXiv:1701.07875 (2017).</p>
-<p>[5] Ishaan Gulrajani, Faruk Ahmed, Martin Arjovsky, Vincent Dumoulin, Aaron Courville. Improved training of wasserstein gans. arXiv preprint arXiv:1704.00028 (2017).</p>
-<p>[6] Computing the Earth Mover’s Distance under Transformations</p>
-<p>[7] Wasserstein GAN and the Kantorovich-Rubinstein Duality</p>
-<p>[8] zhuanlan.zhihu.com/p/25071913</p>
-<p>[9] Ferenc Huszár. “How (not) to Train your Generative Model: Scheduled Sampling, Likelihood, Adversary?.” arXiv preprint arXiv:1511.05101 (2015).</p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2020/01/16/GAN/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -857,10 +621,16 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2020-01-07 11:33:29 / Modified: 18:47:38" itemprop="dateCreated datePublished" datetime="2020-01-07T11:33:29+00:00">2020-01-07</time>
+      <time title="Created: 2020-01-07 11:33:29" itemprop="dateCreated datePublished" datetime="2020-01-07T11:33:29+00:00">2020-01-07</time>
     </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2020-09-16 17:57:30" itemprop="dateModified" datetime="2020-09-16T17:57:30+01:00">2020-09-16</time>
+      </span>
 
   
 </div>
@@ -874,67 +644,14 @@
     <div class="post-body" itemprop="articleBody">
           <h1 id="SVM"><a href="#SVM" class="headerlink" title="SVM"></a>SVM</h1><ol>
 <li><p>简单介绍SVM（详细原理）：从分类平面，到求两类间的最大间隔，到转化为求间隔分之一，等优化问题，然后就是优化问题的解决办法，首先是用拉格拉日乘子把约束优化转化为无约束优化，对各个变量求导令其为零，得到的式子带入拉格朗日式子从而转化为对偶问题，最后再利用SMO（序列最小优化）来解决这个对偶问题。  svm里面的c有啥用 </p>
-</li>
-<li><p>SVM的推导，解释原问题和对偶问题，SVM原问题和对偶问题的关系，KKT限制条件，KKT条件用哪些，完整描述；软间隔问题，解释支持向量、核函数（哪个地方引入、画图解释高维映射，高斯核可以升到多少维，如何选择核函数），引入拉格朗日的优化方法的原因，最大的特点，损失函数解释， </p>
-</li>
-<li><p>SVM与LR最大区别，LR和SVM对于outlier的敏感程度分析，逻辑回归与SVM的区别 </p>
-</li>
-<li><p>为什么要把原问题转换为对偶问题？  因为原问题是凸二次规划问题，转换为对偶问题更加高效。  为什么求解对偶问题更加高效？  因为只用求解alpha系数，而alpha系数只有支持向量才非0，其他全部为0.alpha系数有多少个？  样本点的个数 </p>
-</li>
-<li><p>加大训练数据量一定能提高SVM准确率吗？ </p>
-</li>
-<li><p>与感知器的联系和优缺点比较 </p>
-</li>
-<li><p>如何解决多分类问题、可以做回归吗，怎么做 </p>
-</li>
-<li><p>它与其他分类器对比的优缺点，它的速度 </p>
-</li>
-<li><p>机器学习有很多关于核函数的说法，核函数的定义和作用是什么？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/24627666">https://www.zhihu.com/question/24627666</a> </p>
-</li>
-<li><p>支持向量机(SVM)是否适合大规模数据？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/19591450">https://www.zhihu.com/question/19591450</a> </p>
-</li>
-<li><p>SVM和逻辑斯特回归对同一样本A进行训练，如果某类中增加一些数据点，那么原来的决策边界分别会怎么变化？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/30123068">https://www.zhihu.com/question/30123068</a> </p>
-</li>
-<li><p>各种机器学习的应用场景分别是什么？  例如，k近邻,贝叶斯，决策树，svm，逻辑斯蒂回归和最大熵模型。  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/26726794">https://www.zhihu.com/question/26726794</a> </p>
-</li>
-<li><p>Linear SVM和LR有什么异同？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/26768865">https://www.zhihu.com/question/26768865</a> </p>
-</li>
-</ol>
-<h1 id="LR"><a href="#LR" class="headerlink" title="LR"></a>LR</h1><ol>
-<li><p>LR推导（伯努利过程，极大似然，损失函数，梯度下降）有没有最优解？ </p>
-</li>
-<li><p>LR可以用核么？  可以怎么用？  l1和l2正则项是啥？  lr加l1还是l2好？  加哪个可以用核（加l2正则项，和svm类似，加l2正则项可以用核方便处理） </p>
-</li>
-<li><p>LR可以用来处理非线性问题么？  （还是lr啊只不过是加了核的lr这里加核是显式地把特征映射到高维然后再做lr）怎么做？  可以像SVM那样么？  为什么？ </p>
-</li>
-<li><p>为什么LR需要归一化或者取对数，为什么LR把特征离散化后效果更好，为什么把特征组合之后还能提升，反正这些基本都是增强了特征的表达能力，或者说更容易线性可分吧 </p>
-</li>
-<li><p>美团技术团队《Logistic Regression模型简介》<a target="_blank" rel="noopener" href="https://tech.meituan.com/intro_to_logistic_regression.html">https://tech.meituan.com/intro_to_logistic_regression.html</a> </p>
-</li>
-<li><p>SVM和logistic回归分别在什么情况下使用？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/21704547">https://www.zhihu.com/question/21704547</a> </p>
-</li>
-<li><p>逻辑斯蒂回归能否解决非线性分类问题？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/29385169">https://www.zhihu.com/question/29385169</a> </p>
-</li>
-<li><p>为什么LR可以用来做CTR预估？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/23652394">https://www.zhihu.com/question/23652394</a> </p>
-</li>
-<li><p>逻辑回归估计参数时的目标函数（就是极大似然估计那部分），逻辑回归估计参数时的目标函数（呵呵，第二次）逻辑回归估计参数时的目标函数如果加上一个先验的服从高斯分布的假设，会是什么样（天啦。我不知道，其实就是在后面乘一个东西，取log后就变成加一个东西，实际就变成一个正则项） </p>
-</li>
-<li><p>逻辑回归估计参数时的目标函数逻辑回归的值表示概率吗？  （值越大可能性越高，但不能说是概率） </p>
-</li>
-<li><p>手推逻辑回归目标函数，正类是1，反类是-1，这里挖了个小坑，一般都是正例是1，反例是0的，他写的时候我就注意到这个坑了，然而写的太快又给忘了，衰，后来他提醒了一下，改了过来，就是极大似然函数的指数不一样，然后说我这里的面试就到这了。 </p>
-</li>
-<li><p>看没看过scikit-learn源码LR的实现？  （回头看了一下是调用的liblinear，囧） </p>
-</li>
-<li><p>为什么LR需要归一化或者取对数，为什么LR把特征离散化后效果更好，为什么把特征组合之后还能提升，反正这些基本都是增强了特征的表达能力，或者说更容易线性可分吧<br>naive bayes和logistic regression的区别<a target="_blank" rel="noopener" href="http://m.blog.csdn.net/blog/muye5/19409615">http://m.blog.csdn.net/blog/muye5/19409615</a> </p>
-</li>
-<li><p>LR为什么用sigmoid函数。  这个函数有什么优点和缺点？  为什么不用其他函数？  sigmoid函数由那个指数族分布，加上二项分布导出来的。  损失函数是由最大似然估计求出的。 </p>
-</li>
-<li><p>了解其他的分类模型吗，问LR缺点，LR怎么推导（当时我真没准备好，写不出来）写LR目标函数，目标函数怎么求最优解（也不会）讲讲LR的梯度下降，梯度下降有哪几种，逻辑函数是啥<br>L1和L2<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>L2正则化，为什么L2正则化可以防止过拟合？  L1正则化是啥？<br>深度学习里面怎么防止过拟合？  （data aug；dropout；multi-task learning）如何防止过拟合，我跟他列举了4中主要防止过拟合方法：Early Stopping、数据集扩充、正则化法以及dropout，还详细跟他说了每种方法原理及使用的场景，并解释我在哪些项目里具体用到了这些方法，<br>机器学习中使用「正则化来防止过拟合」到底是一个什么原理？  为什么正则化项就可以防止过拟合？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/20700829">https://www.zhihu.com/question/20700829</a><br>机器学习中常常提到的正则化到底是什么意思？  <a target="_blank" rel="noopener" href="https://www.zhihu.com/question/20924039">https://www.zhihu.com/question/20924039</a><br>什么是正则项，L1范式，L2范式区别是什么，各自用在什么地方？  L1与L2的区别以及如何解决L1求导困难；<br>L1正则为什么能让系数变为0？  L1正则怎么处理0点不可导的情形？  （这个谁会？近端梯度下降）<br>L0，L1，L2正则化(如果能推导绝对是加分项，一般人最多能画个等高线，L0是NP问题)其实上面的这些问题基本都能在《李航：统计学习方法》《周志华：机器学习》里面找到，能翻个4，5遍基本就无压力了<br>避免过拟合策略、如何提高模型泛化能力、L1与L2正则区别，优缺点、生成式，判别式模型、深度学习这块了解多少、<br>如何克服过拟合，欠拟合<br>L1与L2的区别以及如何解决L1求导困难；<br>L1正则为什么可以把系数压缩成0，坐标下降法的具体实现细节<br>为什么L1正则可以实现参数稀疏，而L2正则不可以？  为什么L1很多系数可以被压缩为0，L2是被压缩至接近于0？<br>树模型<br>决策树：<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>rf ， gbdt的区别； gbdt ， xgboost的区别（烂大街的问题最好从底层原理去分析回答）<br>介绍决策树，谈了3种决策树及其区别和适应场景<br>决策树处理连续值的方法；简单介绍决策树几种算法，有什么区别？<br>决策树基本模型介绍？  决策树算法中缺失值怎么处理？  决策树算法在应用中有什么值得注意的地方。  SVM、LR、决策树的对比？  GBDT和决策森林的区别？  决策树的特性？  （3 ）决策树处理连续值的方法；<br>解释下随机森林和gbdt的区别。  gbdt的boosting体现在哪里。  解释下随机森林节点的分裂策略，以及它和gbdt做分类有什么区别？  哪个效果更好些？  为什么？  哪个更容易过拟合？  为什么？  问了随机森林的损失函数，和lr的优缺点对比， adaboost和随机森林的比较，为了防止随机森林过拟合可以怎么做，是否用过随机森林，怎么用的。<br>随机森林和GBDT的区别？  CART（回归树用平方误差最小化准则，分类树用基尼指数最小化准则）<br>GBDT（利用损失函数的负梯度在当前模型的值作为回归问题提升树算法中的残差的近似值，拟合一个回归树）<br>随机森林（Bagging+CART）<br>SVM与随机森林比较<br>改变随机森林的训练样本数据量，是否会影响到随机森林学习到的模型的复杂度<br>Logistics与随机森林比较<br>GBDT与随机森林比较随机森林的学习过程；随机森林中的每一棵树是如何学习的；随机森林学习算法中CART树的基尼指数是什么？<br>RF与GBDT区别，原理优缺点适用场景分析，哪个具备交叉验证功能等<br>接着写一下信息增益的公式。  之后就是问机器学习相关算法，说了一下bagging跟boosting，之后问了GBDT（没做过，只能说说大体思路）。  （2 ） rf ， gbdt的区别； gbdt ， xgboost的区别；<br>说说xgboost、gbdt区别、Tree-based Model如何处理连续型特征。<br>让我把一个完整的数据挖掘流程讲一下，从预处理，特征工程，到模型融合。  介绍常用的算法，gbdt和xgboost区别，具体怎么做预处理，特征工程，模型融合常用方式，融合一定会提升吗？<br>gbdt树根据什么分裂（瞎扯的梯度近似残差、梯度下降方向，其实还是信息增益这种东西）<br>gbdt怎么并发（特征选择层面，树层面不能并发）<br>介绍LR、RF、GBDT ，分析它们的优缺点，是否写过它们的分布式代码<br>XGB和GBDT区别与联系也会经常问到：<a target="_blank" rel="noopener" href="https://www.zhihu.com/question/41354392/answer/128008021?group_id=773629156532445184">https://www.zhihu.com/question/41354392/answer/128008021?group_id=773629156532445184</a><br>CART（回归树用平方误差最小化准则，分类树用基尼指数最小化准则）、Logistics（推导）、GBDT（利用损失函数的负梯度在当前模型的值作为回归问题提升树算法中的残差的近似值，拟合一个回归树）<br>在面试过程中主动引导面试官提问，比如面试官让你讲解gbdt原理时，这会你可以跟他说，一般说起gbdt ，我们都会跟rf以及xgboost一块讲，然后你就可以主动地向面试官输出你的知识；面试并不是死板地你问我答，而是一种沟通交流，所以尽可能地把面试转化成聊天式的对话，多输出自己一些有价值的观点而不是仅仅为了回答面试官的问题；<br>几种树模型的原理和对比，<br>特征选取怎么选？  为什么信息增益可以用来选特征？<br>信息熵和基尼指数的关系(信息熵在x=1处一阶泰勒展开就是基尼指数)<br>介绍xgboost一下。  写下xgboost目标函数。  （因为我提到xgboost在目标函数里显式地加入了正则项..血雪崩）怎么调整XGB参数；xgboost原理<br>K-means<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>k-means聚类的原理以及缺点及对应的改进；kmeans算法的优缺点。  。  。  。<br>kmeans的原理，优缺点以及改进；<br>em与kmeans的关系；<br>kmeans代码；<br>说说Kmeans算法， Kmeans算法K怎么设置、适用什么样数据集、怎么评价Kmeans聚类结果、 Kmeans有什么优缺点？  你的项目中使用Kmeans遇到哪些问题，怎么解决的?<br>用EM算法推导解释Kmeans。<br>KMeans的算法伪代码<br>如何判断自己实现的LR、Kmeans算法是否正确？<br>如何优化kmeans算法<br>如何用hadoop实现k-means<br>手写k-means的伪代码（就6行）<br>集成学习<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>bagging和boosting是怎么做的和他们的比较<br>详细讨论了样本采样和bagging的问题<br>聊的比较多的是如何知道一个特征的重要性，如何做ensemble哪些方法比较好。  聊了聊计算广告方面FM，embedding。<br>常见融合框架原理，优缺点，bagging，stacking，boosting，为什么融合能提升效果<br>是否了解线性加权、bagging、boosting、cascade等模型融合方式<br>K-means起始点<a target="_blank" rel="noopener" href="http://www.cnki.com.cn/Article/CJFDTotal-DNZS200832067.htm">http://www.cnki.com.cn/Article/CJFDTotal-DNZS200832067.htm</a><br>贝叶斯<br>复制<br>1<br>2<br>3<br>4<br>5<br>朴素贝叶斯分类器原理以及公式，出现估计概率值为0怎么处理（拉普拉斯平滑），缺点；<br>解释贝叶斯公式和朴素贝叶斯分类。<br>贝叶斯分类，这是一类分类方法，主要代表是朴素贝叶斯，朴素贝叶斯的原理，重点在假设各个属性类条件独立。  然后能根据贝叶斯公式具体推导。  考察给你一个问题，如何利用朴素贝叶斯分类去分类，比如：给你一个人的特征，判断是男是女，比如身高，体重，头发长度等特征的的数据，那么你要能推到这个过程。  给出最后的分类器公式。<br>那你说说贝叶斯怎么分类啊？  比如说看看今天天气怎么样？  我：blabla，，，利用天气的历史数据，可以知道天气类型的先验分布，以及每种类型下特征数据（比如天气数据的特征：温度啊，湿度啊）的条件分布，这样我们根据贝叶斯公式就能求得天气类型的后验分布了。  。  。  。  面试官：en（估计也比较满意吧）那你了解关于求解模型的优化方法吗？  一般用什么优化方法来解？<br>贝叶斯分类器的优化和特殊情况的处理<br>深度学习<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>解释一下CNN、介绍CNN、卷积公式，以及特点，假设面试官什么都不懂，详细解释CNN的原理；问CNN的细节特点，哪些特点使得CNN这么好用，哪些场景用CNN可以，抽象一下这些场景的特征，可以降采样但仍能保持主要信息；局部连接可以保证获取局部信息；权值共享保证高效，DNN和CNN相比有哪些区别，用过RNN么？  画一下RNN的图，你在深度学习过程中遇到过哪些问题？  如果出现过拟合你怎么办？  dropout是什么？  它有什么用？  你会怎么用它？  当全连接跟dropout连着用需要注意什么？  你之前过拟合怎么解决的？  如果本身training loss就很大你怎么办？  如果数据不变，怎么调整网络结构解决这个问题？  （batch normalization）梯度消失知道么？  为什么会出现梯度消失？  dnn和rnn中的梯度消失原理一样么？  dnn中是哪个部分导致梯度消失？  （激活层如sigmoid）rnn中怎么解决梯度消失问题？  （lstm的结构相对普通RNN多了加和，为避免梯度消散提供了可能。线性自连接的memory是关键。）讲一下CNN吧，有哪些重要的特点？  CNN可以处理哪些场景？  为什么CNN要用权值共享？  （每个卷积核相当于一个特征提取器，它的任务是匹配局部图像中的特征，权值共享后，匹配的特征方式都是一样的，提取若干特征后就知道学习的是啥了） CNN里面哪些层？  讲一下卷积。  卷积的形式是啥样？  给定一个输入，算输出的feature map大小。  卷积有啥用？  池化有啥用？  有哪些池化方式？  池化除了降采样还有啥用？  （就不知道了）还有哪些层你用过？  讲讲dropout。  dropout内部是怎么实现只让部分信号通过并不更新其余部分对于输入的权值的？  讲讲BN（BatchNormalization）为什么好？  全连接有什么用处？  知道RNN么？  讲讲RNN大致的实现思路。  知道梯度消失么？  为什么会出现梯度消失？  RNN里的梯度消失一般怎么处理？  细讲下lstm的结构，这样设计为什么好？  （门关闭，当前信息不需要，只有历史依赖；门打开，历史和当前加权平均）你觉得梯度消失靠引入一些新的激活层可以完全解决么？  为什么？<br>问了做的比赛里面使用tensorflow的细节，LSTM里调参的细节<br>用过哪些库或者工具，mkl，cuda这些会用吗？<br>有一个弱分类器和大量未被标记过的图像数据，如何人工标记图像来对分类器进行提升<br>介绍下RNN和它的优缺点<br>让我推导BP反向传播、随机梯度下降法权重更新公式<br>卷积神经网络结构特点、各参数对模型结果影响、项目进展遇到的难题、推导BP神经网络参数更新方式、随机梯度下降法（SGD）优化函数存在的缺点以及拟牛顿法在优化函数使用上更有优势、修改Caffe开源框架、开源社区代码贡献量就跟我聊了很多行业发展趋势及问题，知道目前深度学习的一个趋势，也了解到最新行业发展动态，改进相机智能化程度，也聊到了美颜相机美颜效果以及小米相机人脸分类、年龄检测等等不足之处，了解到新兴行业大佬商汤科技和旷视科技（face++脸草）在研究的热门方向<br>看到有deep learning相关的项目，就问了deep learning相关问题：如何减少参数（权值共享、VGG的感受野、GoogLeNet的inception ），激活函数的选择（sigmoid-&gt;ReLu-&gt;LReLU-&gt;PReLU ），为什么之前没有深度网络出现（数据量不够+机器性能），由数据引申到数据不平衡怎么处理（10W正例，1W负例，牛客上有原题），<br>后面问了下DNN原理，应用，瞎扯一通……<br>你了解神经网络吗？  我：了解一些，讲感知机，然后是BP网络。  简单讲了一下原理。<br>图像处理题：如何找相似图片。  我说用感知哈希算法，计算汉明距离，他说这种方法精度不行；我说那就用SIFT算法吧，他说SIFT效果还可以，但计算有点繁重，有没有轻量级的方法？  我想起来去年在美图秀秀实习时，曾经做过一种图像滤波算法，有一步是把像素点用K-means聚类。  我就说先把图片灰度化，然后用K-means聚类，把聚类后的各个中心点作为一张图片的特征向量如果两张图片的特征向量相近则说明这两张图片相似。  貌似我这个答案有点出乎他的意料，他意味深长地说了个“行吧<del>~</del>”（个人觉得颜色直方图匹配是个他期待的常规回答）<br>介绍卷积神经网络，和DBN有什么区别？<br>Deep CNN, Deep RNN, RBM的典型应用与局限，看Hinton讲义和Paper去吧<br>神经网络,plsi的推导<br>验证码图片的去噪和提取字符<br>有限状态自动机,然后要我画状态转移图.<br>聚类<br>复制<br>1<br>2<br>用过哪些聚类算法，解释密度聚类算法。<br>聚类算法中的距离度量有哪些？<br>优化<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>梯度下降的优缺点；主要问最优化方面的知识，梯度下降法的原理以及各个变种（批量梯度下降，随机梯度下降法， mini梯度下降法），以及这几个方法会不会有局部最优问题，牛顿法原理和适用场景，有什么缺点，如何改进（拟牛顿法）<br>常用优化算法：1.梯度下降法：又有随机梯度下降和负梯度下降，2.牛顿法主要是问了各自的优缺点，速度，能不能得到全局最优解，牛顿法的二次收敛等<br>问你如果有若干个极小值点，如何避免陷入局部最优解。<br>它们间的牛顿学习法、SGD如何训练，<br>如何判断函数凸或非凸？<br>线性回归的梯度下降和牛顿法求解公式的推导<br>最速下降法和共轭梯度法wolfe条件最速下降法和共轭梯度法的收敛速度如何判断<br>深刻理解常用的优化方法：梯度下降、牛顿法、各种随机搜索算法（基因、蚁群等等），深刻理解的意思是你要知道梯度下降是用平面来逼近局部，牛顿法是用曲面逼近局部等等。<br>推荐系统<br>复制<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>介绍SVD、SVD++<br>推荐系统的冷启动问题如何解决<br>深度学习在推荐系统上可能有怎样的发挥？<br>推荐系统的算法中最近邻和矩阵分解各自适用场景<br>白板写SVD/SVD++公式，SGD迭代更新p，q矩阵公式，SVD/SVD++优化方法<br>对推荐算法的未来看法；<br>用过什么算法？  最好是在项目/实习的大数据场景里用过，比如推荐里用过CF、LR，<br>我面的推荐，问了各类协同过滤的好与坏。<br>问了一个很有意思的问题，现实应用中的Top-N推荐问题和学术研究中的评分预测问题之间有什么不同。  问我ItemCF的工程实现，面对大数据如何实现，又追问了有没有什么工程优化算法。  这个问题我没答好，一开始我说了一个MapReduce模型，他问能不能更快一点，我就卡那了。  。  。  最后面试官告诉我，不能只从算法角度分析，要从系统设计分析，利用内存来减小MapReduce的吞吐量。  （当然也许从MapReduce那一刻开始我就输了也不一定）<br>推荐系统的算法中最近邻和矩阵分解各自适用场景<a target="_blank" rel="noopener" href="http://www.doc88.com/p-3961053026557.html">http://www.doc88.com/p-3961053026557.html</a><br>PCA<br>复制<br>1<br>2 </p>
-<p>那你对pca了解吗？  我：了解啊，面试官：那讲一下pca是用来干嘛的？  我：pca啊，可以用来分析主方向啊，降维啊，特征筛选啊，具体方法是用svd分解得到特征值矩阵和特征向量矩阵，然后根据不同的任务对选择特征值或向量进行计算。<br>EM<br>复制<br>1<br>采用EM算法求解的模型有哪些，为什么不用牛顿法或梯度下降法？ </p>
-</li>
-</ol>
-<p>NLP<br>复制<br>  1<br>  2<br>  3<br>  4<br>  5<br>  用过哪些NLP算法项目中用过哪些机器学习算法。<br>  海量的item算文本相似度的优化方法；<br>  解释word2vec的原理以及哈夫曼树的改进；word2vec的原理<br>  二面面试官主要跟我聊简历上的几个项目，他好像不能理解词向量的形式，反复解释了很多遍，问的问题都比较简单，有TF-IDF,余弦相似度，分词工具等等。<br>  然后我说我做过LDA，问我，Dirichlet Distribution的定义和性质，并问我，为什么它和multinomial distribution是共轭的，顺便问了我啥叫共轭分布。<br>关联分析：<br>复制<br>  1<br>  项目中涉及到频繁模式挖掘，于是问了一下如何实现的？  用的是Apriori算法，描述他的原理过程，关键字眼：支持度，支持度计数，k项候选频繁项集，怎么从k项到k+1项等，连接剪枝过程。<br>hadoop<br>复制<br>  1<br>  2<br>  3<br>  4<br>  5<br>  6<br>  7<br>  8<br>  简单介绍MapReduce原理，有没有看过源码，说说Map阶段怎么实现的,<br>  MapReduce实现统计出现次数最多的前100个访问IP.<br>  MapReduce实现统计不重复用户ID,MapReduce实现两个数据集求交集。<br>  HBase行健怎么设计,spark性能一般优化方法,spark streaming和storm区别.给了一张笔试题， 10道选择，一道大题。  选择题是java基础知识，大题一个有三问：根据场景写出Hive建表语句； Hsql从表中查询；<br>  用MapReduce写好友推荐，在一堆单词里面找出现次数最多的k个<br>  用分布式的方法做采样怎么保证采样结果完全符合预期？<br>  后面又问了Hadoop,Spark,storm下面的产品，原理，适用场景，<br>  写一个Hadoop版本的wordcount。<br>HMM<br>复制<br>  1<br>  2<br>  3<br>  4<br>  5<br>  6<br>  7<br>  8<br>  9<br>  10<br>  11<br>  12<br>  13<br>  14<br>  15<br>  16<br>  17<br>  18<br>  19<br>  20<br>  21<br>  22<br>  23<br>  24<br>  25<br>  26<br>  27<br>  28<br>  29<br>  实现hmm的状态转移代码；<br>  机器学习理论<br>  讲机器学习中常用的损失函数有哪些？  交叉熵有什么好处？  （凸优化问题）<br>  判别模型与生成模型的本质区别是什么<br>  分类模型和回归模型的区别，分类模型可以做回归分析吗？  反过来可以吗？  （我回答是分类不可以做回归，回归倒是可以做分类，不知道对不对）<br>  k折交叉验证中k取值多少有什么关系（我不知道，随便答，然后面试官后面问我知道bias和variance吗？估计是和这两个东西有关，知乎上有个问题讨论了k值大小与bias和variance的关系）<br>  解释局部相关性<br>  特征选择的方法；<br>  在模型的训练迭代中，怎么评估效果；<br>  特征选择方法有哪些(能说出来10种以上加分)，之后和面试官仔细聊了一下特征选择的问题，我介绍了了解的几种基本的特征选择思路（错误率选择、基于熵的选择、类内类间距离的选择）；<br>  有没有接触过机器学习的前沿，深度学习看过paper没有？  （并没有）<br>  如何用尽可能少的样本训练模型同时又保证模型的性能；<br>  你读哪些期刊会议的论文？  你遇到的比较有意思的算法？<br>  生成模型，判别模型<br>  线性分类和非线性分类各有哪些模型<br>  比较各个模型的Loss function，<br>  设计一个结构存取稀疏矩阵（面试官最后告诉我了一个极度压缩的存法，相同行或列存偏差，我当时没听懂，还不懂装懂，最后还是没记住）<br>  PageRank原理，怎么用模型来查找异常用户，我讲了一大堆我的理解，然后面试官一句你怎么不用规则把我噎到了……<br>  无监督和有监督算法的区别？<br>  经典算法推导(加分项)，原理，各个损失函数之间区别，使用场景，如何并行化，有哪些关键参数<br>  什么叫判别模型什么叫生成模型。<br>  先针对项目十分细致地询问了各种细节，然后就问我如何处理数据中的噪声点、数据清洗算法（正好自己做了一个算法）、如何选择特征等。<br>  校招TST内推，面过了2面，还是跟之前那个有点类似的游戏开发的安全部门，因为我也玩LOL，又问到怎么来判断玩家有没有作弊之类的问题，这次我小心翼翼的说用模型怎么做，用规则怎么做，感觉这次聊的都挺开心的。<br>  是否了解A/B Test以及A/B Test结果的置信度特征工程经验是否了解mutual infomation、chi-square、LR前后向、树模型等特征选择方式<br>  深刻理解各种算法对应采用的数据结构和对应的搜索方法。  比如KNN对应的KD树、如何给图结构设计数据结构？  如何将算法map-red化<br>  矩阵的各种变换，尤其是特征值相关的知识。  分布式的矩阵向量乘的算法<br>  线性分类器与非线性分类器的区别及优劣；特征比数据量还大时，选择什么样的分类器？  对于维度很高的特征，你是选择线性还是非线性分类器？  对于维度极低的特征，你是选择线性还是非线性分类器？  如何解决过拟合问题？  L1和L2正则的区别，如何选择L1和L2正则？<br>  项目中的数据是否会归一化处理，哪个机器学习算法不需要归一化处理<br>  并行计算、压缩算法LDA <a target="_blank" rel="noopener" href="http://www.doc88.com/p-1621945750499.html">http://www.doc88.com/p-1621945750499.html</a> </p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2020/01/07/job_question/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -990,7 +707,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-01-14 12:44:41" itemprop="dateModified" datetime="2020-01-14T12:44:41+00:00">2020-01-14</time>
+        <time title="Modified: 2020-09-16 18:00:10" itemprop="dateModified" datetime="2020-09-16T18:00:10+01:00">2020-09-16</time>
       </span>
 
   
@@ -1003,10 +720,15 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>amazon:<br><img src="https://i.imgur.com/g28uunO.png"><br><img src="https://i.imgur.com/EsmM1Xn.png"></p>
-<p>994<br>(973)</p>
-<p>facebook:<br><img src="https://imgur.com/sRlAnjX.jpg"></p>
-
+          <p>amazon: </p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2019/12/27/leetcode_list/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -1054,10 +776,16 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2019-09-12 13:29:21 / Modified: 23:43:24" itemprop="dateCreated datePublished" datetime="2019-09-12T13:29:21+01:00">2019-09-12</time>
+      <time title="Created: 2019-09-12 13:29:21" itemprop="dateCreated datePublished" datetime="2019-09-12T13:29:21+01:00">2019-09-12</time>
     </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2020-09-16 17:57:05" itemprop="dateModified" datetime="2020-09-16T17:57:05+01:00">2020-09-16</time>
+      </span>
 
   
 </div>
@@ -1070,95 +798,14 @@
     
     <div class="post-body" itemprop="articleBody">
           <h1 id="Neural-networks-with-PyTorch-使用Pytorch实现神经网络"><a href="#Neural-networks-with-PyTorch-使用Pytorch实现神经网络" class="headerlink" title="Neural networks with PyTorch 使用Pytorch实现神经网络"></a>Neural networks with PyTorch 使用Pytorch实现神经网络</h1><p>深度学习网络就是有成百上千的神经层构成了，因为有很多很多层，所以才称之为&lt;深度&gt;。你能够像上文一样，只用一个权重矩阵就能够实现构建网络，但是在现实中，这么做非常的困难。在Pytorch中，<code>nn</code>模块提供了一个高效构建网络的接口。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 下载必要数据</span></span><br><span class="line"><span class="keyword">import</span> urllib.request</span><br><span class="line">urllib.request.urlretrieve(<span class="string">&#x27;https://raw.githubusercontent.com/udacity/deep-learning-v2-pytorch/master/intro-to-pytorch/helper.py&#x27;</span>, <span class="string">&#x27;helper.py&#x27;</span>)</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 导入必要的模块</span></span><br><span class="line"></span><br><span class="line">%matplotlib inline</span><br><span class="line">%config InlineBackend.figure_format = <span class="string">&#x27;retina&#x27;</span></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> helper</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>现在我们来构建一个大型网络来解决手写输入的识别问题。这里我们使用的MNIST数据库，里面的图片为28x28灰度手写数字，如下图所示。</p>
-<p><img src="https://i.imgur.com/XF9EDV0.png" alt="mnist"><br>我们的目标就是构建一个神经网络，进而完成手写的识别。</p>
-<p>第一，我们需要下载数据，下面的代码可能有点复杂，我们后续会相应的解释，请不要放弃。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">### 先下载数据</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> torchvision <span class="keyword">import</span> datasets, transforms</span><br><span class="line"></span><br><span class="line"><span class="comment"># 定义一个tranform（变换）来对数据进行归一化</span></span><br><span class="line"></span><br><span class="line">transform = transforms.Compose([transforms.ToTensor(),</span><br><span class="line">transforms.Normalize((<span class="number">0.5</span>,), (<span class="number">0.5</span>,)),</span><br><span class="line">])</span><br><span class="line"><span class="comment"># 下载数据</span></span><br><span class="line">trainset = datasets.MNIST(<span class="string">&#x27;~/.pytorch/MNIST_data/&#x27;</span>, download=<span class="literal">True</span>, train=<span class="literal">True</span>, transform=transform)</span><br><span class="line">trainloader = torch.utils.data.DataLoader(trainset, batch_size=<span class="number">64</span>, shuffle=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
-
-<p>我们先将训练数据加载到<code>trainloader</code>，并设置一个迭代器<code>iter(trainloader)</code>，随后我们用这个迭代器来遍历训练数据，这个过程有点类似于，</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> image, label <span class="keyword">in</span> trainloader:</span><br><span class="line"><span class="comment">## do things with images and</span></span><br><span class="line">labels</span><br></pre></td></tr></table></figure>
-<p>注意，<code>trainloader</code>的batch（批量）大小为64且<code>shuffle=True</code>。<br>batch<br>大小:每次循环我们加载图片的数目。每次循环（运行一次网络）被称为一个<em>batch</em>。<br><code>shuffle=True</code>：每次加载数据，都会对数据进行打乱操作，这样有助于增加鲁棒性。<br>这里为了演示方便，我们先知进行一次迭代，我们可以看到<code>images</code>张量的size为<code>(64, 1, 28, 28)</code>，其中<br>64：每batch的加载64images。<br>1： 一个颜色通道（灰度）。<br>28x28：图像大小。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">dataiter = iter(trainloader)</span><br><span class="line">images, labels = dataiter.next()</span><br><span class="line">print(type(images))</span><br><span class="line">print(images.shape)</span><br><span class="line">print(labels.shape)</span><br></pre></td></tr></table></figure>
-
-<p>我们加载一副图像看一看他的样子。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">plt.imshow(images[<span class="number">1</span>].numpy().squeeze(), cmap=<span class="string">&#x27;Greys_r&#x27;</span>); <span class="comment"># squeeze（）函数将表示向量的数组转换为秩为1的数组</span></span><br></pre></td></tr></table></figure>
-
-<p>我们先尝试使用权重矩阵和矩阵乘法构建一个简单的神经网路。在本文中，我们使用方便且强大的<code>nn</code>模块。<br>到现在为止，我们构建的网络都是<em>全链接</em>网络或称之为<em>稠密</em>网路。也就是说，每个神经元（单元）都和下一层的每一个神经元都连接（有权非0）。在全连接网络中，每层输入必需是一维向量（因为会迭代多次，所以输入可以拼接成一个2D矩阵）。但是，因为我们的图像是一个28x28<br>二维张量，所以我们需要将他转化为一个一维向量。考虑到尺寸问题，我们将一个batch的图像由<code>(64, 1, 28, 28)</code>转换为<code>(64, 784)</code>（注：784= 28 * 28）。截止到目前为止我们完成了<em>展平</em>操作。<br>现在我们已经有了一个完整的学习网络，这里我们要区分10个数字，所以网络输出为一个 1*<br>10的向量，每个元素的值为每个数字的概率。拥有最高概率的数字就是我们预测的数字。</p>
-<blockquote>
-<p><strong>练习：</strong><br>展平一批图像<code>images</code>。然后使用随机权重和偏移量来构建一个神经网络。它是一个具有784个输入单元，256个隐藏单元和10个输出单元的多层网络。对于隐藏层，我们使用sigmoid激活。为了让输出层输出概率值，我们不对输出进行激活操作。</p>
-</blockquote>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">activation</span>(<span class="params">x</span>):</span></span><br><span class="line"><span class="keyword">return</span> <span class="number">1</span>/(<span class="number">1</span>+torch.exp(-x))</span><br><span class="line"></span><br><span class="line"><span class="comment"># 展平数据</span></span><br><span class="line">inputs = images.view(images.shape[<span class="number">0</span>], <span class="number">-1</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建参数</span></span><br><span class="line">w1 = torch.randn(<span class="number">784</span>, <span class="number">256</span>)</span><br><span class="line">b1 = torch.randn(<span class="number">256</span>)</span><br><span class="line"></span><br><span class="line">w2 = torch.randn(<span class="number">256</span>, <span class="number">10</span>)</span><br><span class="line">b2 = torch.randn(<span class="number">10</span>)</span><br><span class="line"></span><br><span class="line">h = activation(torch.mm(inputs, w1) + b1)</span><br><span class="line"></span><br><span class="line">out = torch.mm(h, w2) + b2</span><br></pre></td></tr></table></figure>
-
-<p><strong>Now</strong> 现在我们网络有了一个10个输入。每个输入网络的图像都能得到一个概率分布来告诉我们图像里的数字是什么。我们来举个例子：</p>
-<p><img src="https://i.imgur.com/buNzwpO.png" alt="image_distribution"><br>这里我们会发现每个类别的概率似乎差的不多，这是因为我们的网络还没有训练，而且起始的参数是随机的分布值。这里计算概率我们用的是<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Softmax_function"><strong>softmax</strong><br>function</a>数学表达式为：<br>$$<br>\Large<br>\sigma(x_i) = \cfrac{e^{x_i}}{\sum_k^K{e^{x_k}}}<br>$$</p>
-<p>这里，<br>$x_i$取值范围为0到1，这个公式其实还完成了归一化的操作，使所有概率的和为一。</p>
-<blockquote>
-<p><strong>练习:</strong><br>实现一个<code>softmax</code>函数，来算并返回批处理中每个例子的概率分布。你需要注意，执行此操作时张量的大小变化。如果你有一个张量<code>a</code>大小为<code>(64, 10)</code>，还有一个张量<code>b</code>大小为<code>(64,)</code>，那么当你执行<code>a/b</code>时，就会报错，因为你的张量大小不匹配。您只想将<code>a</code>值除以一个值，你需要确保<code>b</code>的大小为<code>（64,1）</code>。<br>这样PyTorch会将<code>a</code>每行中的10个值除以’b<code>每行中的一个值。 你还需要为</code>torch.sum<code>中</code>dim<code>关键字赋值。 设置</code>dim =<br>0<code>取整行的总和，而&#39;dim = 1</code>取整列的总和。</p>
-</blockquote>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">softmax</span>(<span class="params">x</span>):</span></span><br><span class="line"><span class="keyword">return</span> torch.exp(x)/torch.sum(torch.exp(x), dim=<span class="number">1</span>).view(<span class="number">-1</span>, <span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">probabilities = softmax(out)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查一下大小，应为(64, 10)</span></span><br><span class="line">print(probabilities.shape)</span><br><span class="line"><span class="comment"># 他们的和为一?</span></span><br><span class="line">print(probabilities.sum(dim=<span class="number">1</span>))</span><br></pre></td></tr></table></figure>
-
-<h2 id="采用PyTorch构建网路"><a href="#采用PyTorch构建网路" class="headerlink" title="采用PyTorch构建网路"></a>采用PyTorch构建网路</h2><p>我们已经知道如何构建输出的分布了，现在我们使用PyTorch的<code>nn</code>模块来构建一个简单的网络。这里我们的网路有 784<br>个输入, 256 个隐藏单元， 10 个输出单元和 1 个 softmax 输出。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Network</span>(<span class="params">nn.Module</span>):</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self</span>):</span></span><br><span class="line">super().__init__()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 输入和隐藏层为线性传递 </span></span><br><span class="line">self.hidden = nn.Linear(<span class="number">784</span>, <span class="number">256</span>)</span><br><span class="line"><span class="comment"># 隐藏层到输出层也为线性</span></span><br><span class="line">self.output = nn.Linear(<span class="number">256</span>, <span class="number">10</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 定义 sigmoid 激活函数和softmax输出函数</span></span><br><span class="line">self.sigmoid = nn.Sigmoid()</span><br><span class="line">self.softmax = nn.Softmax(dim=<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">forward</span>(<span class="params">self, x</span>):</span></span><br><span class="line"><span class="comment"># 定义前向网络的每一步操作</span></span><br><span class="line">x = self.hidden(x)</span><br><span class="line">x = self.sigmoid(x)</span><br><span class="line">x = self.output(x)</span><br><span class="line">x = self.softmax(x)</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> x</span><br></pre></td></tr></table></figure>
-
-<p>现在我们来对每一步进行一下讲解：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Network</span>(<span class="params">nn.Module</span>):</span></span><br></pre></td></tr></table></figure>
-<p>我们构建一个网路Network，它的父类为<br><code>nn.Module</code>。使用<code>super().__init__()</code>来对父类进行初始化，这里包含了很多有用的参量（我们后续会讲）。当然这个网络你叫什么名字都可以。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">self.hidden = nn.Linear(<span class="number">784</span>, <span class="number">256</span>)</span><br></pre></td></tr></table></figure>
-
-<p>定义了一个线性传递函数，$x\mathbf{W} + b$<br>其中，$W$ 和 $b$<br>的张量由函数自动创建，你只需要定义一个输入和输出的大小就行了。如果你想访问其中的权重和方差，你可以使用<code>net.hidden.weight</code> 和<br><code>net.hidden.bias</code>。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">self.output = nn.Linear(<span class="number">256</span>, <span class="number">10</span>)</span><br></pre></td></tr></table></figure>
-<p>同样，我们设置一个256输入，10输出的线性传递函数。<br>Similarly, this creates another linear<br>transformation with 256 inputs and 10 outputs.</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">self.sigmoid =</span><br><span class="line">nn.Sigmoid()</span><br><span class="line">self.softmax = nn.Softmax(dim=<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
-<p>我们定义一下sigmoid<br>激活函数和softmax输出函数，并设置<code>dim=1</code>来对tensor每一列求和。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">forward</span>(<span class="params">self, x</span>):</span></span><br></pre></td></tr></table></figure>
-<p><code>nn.Module</code>有一个前向的函数函数，张量 <code>x</code> 会顺次执行<code>__init__</code>的中定义的操作。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">x =</span><br><span class="line">self.hidden(x)</span><br><span class="line">x = self.sigmoid(x)</span><br><span class="line">x = self.output(x)</span><br><span class="line">x = self.softmax(x)</span><br></pre></td></tr></table></figure>
-<p>每一步的顺序要和你构建的网络相匹配，至于变量<code>x</code>的命名无关紧要。注意，网络的顺序以forward为准而不是以softmax为准，现在我们可以创建一个<code>Network</code>对象。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 现在我们来定义一下这个网络</span></span><br><span class="line">model = Network()</span><br><span class="line">model</span><br></pre></td></tr></table></figure>
-
-<p>您可以使用<code>torch.nn.functional</code>模块更简洁明了地定义网络。为了简便，我们通常将此模块命名为<code>F</code>。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Network</span>(<span class="params">nn.Module</span>):</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self</span>):</span></span><br><span class="line">super().__init__()</span><br><span class="line"><span class="comment"># 输入层到隐藏层的线性连接</span></span><br><span class="line">self.hidden = nn.Linear(<span class="number">784</span>, <span class="number">256</span>)</span><br><span class="line"><span class="comment"># 隐藏层到输出层的线性连接</span></span><br><span class="line">self.output = nn.Linear(<span class="number">256</span>, <span class="number">10</span>)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">forward</span>(<span class="params">self, x</span>):</span></span><br><span class="line"><span class="comment"># 调用F的sigmoid函数</span></span><br><span class="line">x = F.sigmoid(self.hidden(x))</span><br><span class="line"><span class="comment"># 调用softmax激活函数</span></span><br><span class="line">x = F.softmax(self.output(x), dim=<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> x</span><br></pre></td></tr></table></figure>
-
-<h3 id="激活函数"><a href="#激活函数" class="headerlink" title="激活函数"></a>激活函数</h3><p>到目前为止，我们只关注softmax激活，但从理论上来讲，我们可以使用任意非线性函数来作为激活函数。常见的激活函数为：<br>Tanh（双曲正切函数）和ReLU（整流线性函数）。</p>
-<p><img src="https://i.imgur.com/a2HkdwW.png" alt="activation"><br>在实践中，ReLU用的最为普遍。</p>
-<h3 id="构建你的网络"><a href="#构建你的网络" class="headerlink" title="构建你的网络"></a>构建你的网络</h3><p><img src="https://i.imgur.com/uA3VjVb.png" alt="mlp_mnist"></p>
-<blockquote>
-<p><strong>练习:</strong><br>构建一个更复杂的网络，如上图所示，它经过，784个单元的输入层，128个单元的隐藏层，一个ReLU激活，64个单元的隐藏层，一个ReLU激活和一个带softmax激活的输出层。<br>‘fc’表示完全连接的图层。 在编写解决方案时，使用<code>fc1</code>，<code>fc2</code>和<code>fc3</code>作为图层名称。</p>
-</blockquote>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解</span></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Network</span>(<span class="params">nn.Module</span>):</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self</span>):</span></span><br><span class="line">super().__init__()</span><br><span class="line"><span class="comment"># 按图定义各层的结构</span></span><br><span class="line">self.fc1 = nn.Linear(<span class="number">784</span>, <span class="number">128</span>)</span><br><span class="line">self.fc2 = nn.Linear(<span class="number">128</span>, <span class="number">64</span>)</span><br><span class="line">self.fc3 = nn.Linear(<span class="number">64</span>, <span class="number">10</span>)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">forward</span>(<span class="params">self, x</span>):</span></span><br><span class="line"></span><br><span class="line">x = self.fc1(x)</span><br><span class="line">x = F.relu(x)</span><br><span class="line">x = self.fc2(x)</span><br><span class="line">x = F.relu(x)</span><br><span class="line">x = self.fc3(x)</span><br><span class="line">x = F.softmax(x, dim=<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> x</span><br><span class="line"></span><br><span class="line">model = Network()</span><br><span class="line">model</span><br></pre></td></tr></table></figure>
-
-<h3 id="初始化权重和偏移量"><a href="#初始化权重和偏移量" class="headerlink" title="初始化权重和偏移量"></a>初始化权重和偏移量</h3><p>权重和偏移量的初始化是自动完成的，当然你也可以对他进行订制化，可通过<code>model.fc1.weight</code>来进行取值。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(model.fc1.weight)</span><br><span class="line">print(model.fc1.bias)</span><br></pre></td></tr></table></figure>
-
-<p>现在我们来举几个例子。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 将偏移量全部赋为0</span></span><br><span class="line">model.fc1.bias.data.fill_(<span class="number">0</span>)</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设为方差为1，均值为0的正态随机数</span></span><br><span class="line">model.fc1.weight.data.normal_(std=<span class="number">0.01</span>)</span><br></pre></td></tr></table></figure>
-
-<h3 id="前相传递"><a href="#前相传递" class="headerlink" title="前相传递"></a>前相传递</h3><p>我们来看一下，一幅图像通过网络有什么变化。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 加载数据</span></span><br><span class="line">dataiter = iter(trainloader)</span><br><span class="line">images, labels = dataiter.next()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 转化为1维向量 (batch size, color channels, image pixels) </span></span><br><span class="line">images.resize_(<span class="number">64</span>, <span class="number">1</span>, <span class="number">784</span>)</span><br><span class="line"><span class="comment"># 或者 images.resize_(images.shape[0], 1, 784) 来自动获取 batch size</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 前向通过网络</span></span><br><span class="line">img_idx = <span class="number">0</span></span><br><span class="line">ps = model.forward(images[img_idx,:])</span><br><span class="line"></span><br><span class="line">img = images[img_idx]</span><br><span class="line">helper.view_classify(img.view(<span class="number">1</span>, <span class="number">28</span>, <span class="number">28</span>), ps)</span><br></pre></td></tr></table></figure>
-
-<p>截止到目前为止，网络还是不好用，因为所有权重都是随机地！</p>
-<h3 id="使用-nn-Sequential"><a href="#使用-nn-Sequential" class="headerlink" title="使用 nn.Sequential"></a>使用 <code>nn.Sequential</code></h3><p>PyTorch提供了一种方便的方法来构建网络，它叫做`nn.Sequential``<br>(<a target="_blank" rel="noopener" href="https://pytorch.org/docs/master/nn.html#torch.nn.Sequential">documentation</a>)。我们来看一下例子：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 网络的超变量</span></span><br><span class="line">input_size = <span class="number">784</span></span><br><span class="line">hidden_sizes = [<span class="number">128</span>, <span class="number">64</span>]</span><br><span class="line">output_size = <span class="number">10</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立网络</span></span><br><span class="line">model = nn.Sequential(nn.Linear(input_size, hidden_sizes[<span class="number">0</span>]),</span><br><span class="line">nn.ReLU(),</span><br><span class="line">nn.Linear(hidden_sizes[<span class="number">0</span>], hidden_sizes[<span class="number">1</span>]),</span><br><span class="line">nn.ReLU(),</span><br><span class="line">nn.Linear(hidden_sizes[<span class="number">1</span>], output_size),</span><br><span class="line">nn.Softmax(dim=<span class="number">1</span>))</span><br><span class="line">print(model)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 使数据通过网络</span></span><br><span class="line">images, labels = next(iter(trainloader))</span><br><span class="line">images.resize_(images.shape[<span class="number">0</span>], <span class="number">1</span>, <span class="number">784</span>)</span><br><span class="line">ps = model.forward(images[<span class="number">0</span>,:])</span><br><span class="line">helper.view_classify(images[<span class="number">0</span>].view(<span class="number">1</span>, <span class="number">28</span>, <span class="number">28</span>), ps)</span><br></pre></td></tr></table></figure>
-
-<p>如果你想进行一次线性运算并查看权重，你可以使用<code>model[0]</code>。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(model[<span class="number">0</span>])</span><br><span class="line">model[<span class="number">0</span>].weight</span><br></pre></td></tr></table></figure>
-
-<p>你甚至还可以使用一个字典<code>OrderedDict</code>来存储这些变量，这样的好处就是保证你的变量不会重名。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> collections <span class="keyword">import</span> OrderedDict</span><br><span class="line">model = nn.Sequential(OrderedDict([</span><br><span class="line">(<span class="string">&#x27;fc1&#x27;</span>, nn.Linear(input_size, hidden_sizes[<span class="number">0</span>])),</span><br><span class="line">(<span class="string">&#x27;relu1&#x27;</span>, nn.ReLU()),</span><br><span class="line">(<span class="string">&#x27;fc2&#x27;</span>, nn.Linear(hidden_sizes[<span class="number">0</span>], hidden_sizes[<span class="number">1</span>])),</span><br><span class="line">(<span class="string">&#x27;relu2&#x27;</span>, nn.ReLU()),</span><br><span class="line">(<span class="string">&#x27;output&#x27;</span>, nn.Linear(hidden_sizes[<span class="number">1</span>], output_size)),</span><br><span class="line">(<span class="string">&#x27;softmax&#x27;</span>, nn.Softmax(dim=<span class="number">1</span>))]))</span><br><span class="line">model</span><br></pre></td></tr></table></figure>
-
-<p>你可以使用每层的序号或者名字来快速访问他们。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">print(model[<span class="number">0</span>])</span><br><span class="line">print(model.fc1)</span><br></pre></td></tr></table></figure>
-
-<p>下一篇文章我们来讲一下如何训练这个网络。</p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2019/09/12/Part-2-Neural-Networks-in-PyTorch/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -1206,10 +853,16 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2019-09-12 13:23:36 / Modified: 23:40:59" itemprop="dateCreated datePublished" datetime="2019-09-12T13:23:36+01:00">2019-09-12</time>
+      <time title="Created: 2019-09-12 13:23:36" itemprop="dateCreated datePublished" datetime="2019-09-12T13:23:36+01:00">2019-09-12</time>
     </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2020-09-16 17:57:09" itemprop="dateModified" datetime="2020-09-16T17:57:09+01:00">2020-09-16</time>
+      </span>
 
   
 </div>
@@ -1222,75 +875,14 @@
     
     <div class="post-body" itemprop="articleBody">
           <h1 id="基于Pytorch深度学习"><a href="#基于Pytorch深度学习" class="headerlink" title="基于Pytorch深度学习"></a>基于Pytorch深度学习</h1><p>在本文中，我将介绍一下<a target="_blank" rel="noopener" href="http://pytorch.org/">PyTorch</a>，PyTorch<br>是一个训练神经网络的有利助手。同时，Pytorch基本可以无缝衔接Numpy，对于熟悉Numpy的你，应该很容易就能转型到PyTorch。同时PyTorch能够调用GPU的API实现硬件加速，并提供诸如自动计算梯度和模型定制化等诸多方便功能。另一方面，PyTorch相较于<br>Tensorflow 有更好的兼容性。</p>
-<h2 id="神经网络"><a href="#神经网络" class="headerlink" title="神经网络"></a>神经网络</h2><p>深度学习是一套基于人工神经网络的函数拟合方法。网络有多个“神经元”构成。每个神经元又有多个输入，每个输入又有自己的权重。这些输入将会权重加成后，输入激活函数得到输出值。<br><img src="https://i.imgur.com/LSuYJhm.png" alt="simple_neuron"><br>数学表达式为：</p>
-<p>$$<br>\begin{align}<br>y &amp;= f(w_1 x_1 + w_2 x_2 + b) \<br>y &amp;=<br>f\left(\sum_i w_i x_i +b \right)<br>\end{align}<br>$$</p>
-<p>这里的向量乘法为点乘。</p>
-<p>$$<br>h =<br>\begin{bmatrix}<br>x_1 , x_2 \cdots  x_n<br>\end{bmatrix}<br>\cdot<br>\begin{bmatrix}<br>w_1 \<br>w_2 \<br>\vdots \<br>w_n<br>\end{bmatrix}<br>$$</p>
-<h2 id="张量"><a href="#张量" class="headerlink" title="张量"></a>张量</h2><p>通过对张量的线性运算，我们就能够得出各种各样的神经网络。张量其实是一种，矩阵的扩展表达形式，一维张量是标量，二维张量是向量，三维张量是矩阵（如下图所示）。<br><img src="https://i.imgur.com/pID8U5n.png" alt="tensor_examples"></p>
-<p>下面我们看一下如何使用PyTorch来构建一个简单的神经网络。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 首先引入 PyTorch</span></span><br><span class="line"><span class="keyword">import</span> torch</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">activation</span>(<span class="params">x</span>):</span></span><br><span class="line"><span class="string">&quot;&quot;&quot; Sigmoid 激活函数</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">变量定义</span></span><br><span class="line"><span class="string">---------</span></span><br><span class="line"><span class="string">x: torch.Tensor</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">return</span> <span class="number">1</span>/(<span class="number">1</span>+torch.exp(-x))</span><br></pre></td></tr></table></figure>
-
-<p>Sigmoid 函数：</p>
-<p><img src="https://i.imgur.com/cAdVBDH.png" alt="sigmoid_function"></p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">### 生成数据</span></span><br><span class="line">torch.manual_seed(<span class="number">7</span>) <span class="comment"># 设置随机种子数</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 基于标注正态分布，获得5个随机数, size 1*5，均值为0，方差为1。</span></span><br><span class="line">features = torch.randn((<span class="number">1</span>, <span class="number">5</span>))</span><br><span class="line">print(features)</span><br><span class="line"><span class="comment"># 设置Ground-Truth（GT）权重，size 同 features。 </span></span><br><span class="line">weights = torch.randn_like(features)</span><br><span class="line"><span class="comment"># 设置GT的偏移量。</span></span><br><span class="line">bias = torch.randn((<span class="number">1</span>, <span class="number">1</span>))</span><br></pre></td></tr></table></figure>
-
-
-<p>以上我们就完成了，训练简单神经网络的准备数据。现在他们还都是基于正态随机分布的随机取值，但是随着训练过程的进行，他们将收敛于GT。</p>
-<p>Pytorch<br>的张量可以进行，相加，相乘，相减等操作，和你平常使用的Numpy的array用法一样。现在，我们将用生成的随机数据计算这个简单神经网络的输出值。</p>
-<blockquote>
-</blockquote>
-<p><strong>练习</strong>: 通过特征 <code>features</code>，权重<br><code>weights</code>，和偏移量<code>bias</code>计算网络的输出值。类似与Numpy，在Pytorch中可以使用<a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/torch.html#torch.sum"><code>torch.sum()</code></a>函数进行求和，然后使用我们定义的激活函数来计算输出值。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">### 解</span></span><br><span class="line"></span><br><span class="line">y = activation(torch.sum(features * weights) + bias)</span><br><span class="line">y = activation((features * weights).sum() + bias)</span><br></pre></td></tr></table></figure>
-
-<p>你也可以用采用矩阵相乘的办法来一次完成相乘和求和的操作。通常来说，我更建议采用矩阵相乘的方式来进行计算，因为这样做更高效。PyTorch提供了大量的库函数和GPU接口，来加速矩阵运算。<br>如果我们想使用矩阵乘法，我们就需要调用函数<a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/torch.html#torch.mm"><code>torch.mm()</code></a><br>或者<br><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/torch.html#torch.matmul"><code>torch.matmul()</code></a>。我个人更建议使用后者，因为它有更多的特性。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">torch.matmul(features, weights)</span><br></pre></td></tr></table></figure>
-
-<p>但是当我们运行时，就会出现如下错误</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&gt;&gt; torch.matmul(features, weights)</span><br><span class="line">---------------------------------------------------------------------------</span><br><span class="line">RuntimeError                              Traceback (most recent call last)</span><br><span class="line">&lt;ipython-input<span class="number">-13</span><span class="number">-15</span>d592eb5279&gt; <span class="keyword">in</span> &lt;module&gt;()</span><br><span class="line">----&gt; 1 torch.matmul(features,</span><br><span class="line">weights)</span><br><span class="line"></span><br><span class="line">RuntimeError: size mismatch, m1: [<span class="number">1</span> x <span class="number">5</span>], m2: [<span class="number">1</span> x <span class="number">5</span>] at</span><br><span class="line">/pytorch/aten/src/TH/generic/THTensorMath.cpp:<span class="number">961</span></span><br></pre></td></tr></table></figure>
-<p>这是因为张量的大小（shape）不正确，造成的矩阵不能相乘。这是一个非常常见的问题。<br>解决办法也很简单，就是直接调整<code>weights</code>的大小，来适应矩阵乘法运算。</p>
-<p><strong>注意:</strong><br>张量的大小标示为<code>tensor.shape</code>。这是一个非常常见的运算函数，请记住它。</p>
-<p>Pytorch 也提供了诸多适合改变shape（大小）的函数，例如：<br><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/tensors.html#torch.Tensor.reshape"><code>weights.reshape()</code></a>,<br><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/tensors.html#torch.Tensor.resize_"><code>weights.resize_()</code></a>,<br>和<br><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/tensors.html#torch.Tensor.view"><code>weights.view()</code></a>.</p>
-<ul>
-<li><code>weights.reshape(a, b)</code> 是讲<code>weights</code>的数据**<em>拷贝**</em>到一个新的内存中，并整形为a*b。</li>
-</ul>
-<p>*<br><code>weights.resize_(a, b)</code><br>也能得到相同的结果，唯一不同的是，他会检查shape。当新tensor比原tensor的元素少时，多余的元素将会在新tensor中剔除（但你依然可以通过原tensor获得这部分数据），如果新tesnor的元素多于原tensor，那么程序将阻止它初始化。同时要注意，不同于reshape，这里的操作都是原地操作，没有拷贝。如果你想对原地操作有更过的了解可以查看<br>[read more about in-place operations](<a target="_blank" rel="noopener" href="https://discuss.pytorch.org/t/what-is-in-">https://discuss.pytorch.org/t/what-is-in-</a><br>place-operation/16244) in PyTorch.</p>
-<ul>
-<li><code>weights.view(a, b)</code><br>其实和reshape差不多，但是由于存在时间比较长，所以用的人也比较多。<br>我个人建议倾向于使用<code>reshape</code>，但是如果你使用另外两个一般也不会影响你的使用结果。</li>
-</ul>
-<blockquote>
-<p><strong>练习</strong>: 使用矩阵相乘来计算神经元输出。</p>
-</blockquote>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">## 解</span></span><br><span class="line"></span><br><span class="line">y = activation(torch.mm(features, weights.reshape(<span class="number">5</span>,<span class="number">1</span>)) + bias)</span><br></pre></td></tr></table></figure>
-
-<h3 id="实现第一个网络吧！"><a href="#实现第一个网络吧！" class="headerlink" title="实现第一个网络吧！"></a>实现第一个网络吧！</h3><p>现在我们已经学会了如何计算一个神经元。现在我们来试着把这些神经元堆叠在一起，从而试想一个网络，第一层的神经元的输出可以作为第二层神经元的输入。因为每层都有多个神经元，所以我们用矩阵来表示权重。<br><img src="https://i.imgur.com/DGOSC4R.png" alt="multilayer_diagram_weights"><br>最底下的一层是神经网络的输入，我们称之为<strong>输入层</strong>。中间的称为<strong>隐藏层</strong>，最顶端的称为<strong>输出层</strong>。下面我们从数学的角度来分析一下网络的运算原理。例如，隐藏层（$h_1$<br>和$h_2$）可表示为：</p>
-<p>$$<br>\vec{h} = [h_1 , h_2] =<br>\begin{bmatrix}<br>x_1 , x_2 \cdots ,<br>x_n<br>\end{bmatrix}<br>\cdot<br>\begin{bmatrix}<br>w_{11} &amp; w_{12} \<br>w_{21} &amp;w_{22} \<br>\vdots &amp;\vdots \<br>w_{n1} &amp;w_{n2}<br>\end{bmatrix}<br>$$<br>隐藏层的输出就是输出层的输入。那么整个网络的输出就可以表达为：</p>
-<p>$$<br>y =  f_2 ! \left(, f_1 !<br>\left(\vec{x} , \mathbf{W_1}\right) \mathbf{W_2} \right)<br>$$</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">### 生成数据</span></span><br><span class="line">torch.manual_seed(<span class="number">7</span>) <span class="comment"># 设置随机种子</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成3个正态分布随机数</span></span><br><span class="line">features = torch.randn((<span class="number">1</span>, <span class="number">3</span>))</span><br><span class="line"></span><br><span class="line"><span class="comment"># 定义网络每层的大小 </span></span><br><span class="line">n_input = features.shape[<span class="number">1</span>]     <span class="comment"># 输入的大小</span></span><br><span class="line">n_hidden = <span class="number">2</span>                    <span class="comment"># 隐藏层神经元数目</span></span><br><span class="line">n_output = <span class="number">1</span>                    <span class="comment"># 输出层神经元数目</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 隐藏层输入的权重</span></span><br><span class="line">W1 = torch.randn(n_input, n_hidden)</span><br><span class="line"><span class="comment"># 隐藏层输出的权重</span></span><br><span class="line">W2 = torch.randn(n_hidden, n_output)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 隐藏层和输出层的偏移量</span></span><br><span class="line">B1 = torch.randn((<span class="number">1</span>, n_hidden))</span><br><span class="line">B2 = torch.randn((<span class="number">1</span>, n_output))</span><br></pre></td></tr></table></figure>
-
-<blockquote>
-<p><strong>练习:</strong> 使用权重<code>W1</code>，<code>W2</code>和偏移量<code>B1</code>，<code>B2</code>计算神经网络的输出。</p>
-</blockquote>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">### 解</span></span><br><span class="line"></span><br><span class="line">h = activation(torch.mm(features, W1) + B1)</span><br><span class="line">output = activation(torch.mm(h, W2) + B2)</span><br><span class="line">print(output)</span><br></pre></td></tr></table></figure>
-
-<p>如果计算正确，你的输出为 <code>tensor([[ 0.3171]])</code>.<br>隐藏单元的数目称为<strong>hyperparameter（超参数）</strong>。每个权重和偏移量的超参数都不尽相同。同时，有更多层，更多单元的网络在相同数据中有更好的性能，因为他们学习到更多的特征，当然计算量也越大。</p>
-<h2 id="Numpy-与-Torch-相互转换"><a href="#Numpy-与-Torch-相互转换" class="headerlink" title="Numpy 与 Torch 相互转换"></a>Numpy 与 Torch 相互转换</h2><p>和Numpy的相互转化是PyTorch的主打特性之一。具体操作为：<br>Numpy -&gt; PyTorch<br><code>torch.from_numpy()</code></p>
-<p>PyTorch -&gt; Numpy</p>
-<p><code>.numpy()</code></p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line">a = np.random.rand(<span class="number">4</span>,<span class="number">3</span>) <span class="comment"># numpy的随机array</span></span><br><span class="line">a</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">b = torch.from_numpy(a) <span class="comment"># 转换成torch的张量</span></span><br><span class="line">b</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">b.numpy() <span class="comment"># 转换回 numpy 的array</span></span><br></pre></td></tr></table></figure>
-
-<p>注意这里所有的操作都是‘in-place’的。因为numpy和pyTorch共享内存。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># pytorh乘2</span></span><br><span class="line">b.mul_(<span class="number">2</span>)</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Numpy array 也会有相应的变化，希望使用时大家能注意</span></span><br><span class="line">a</span><br></pre></td></tr></table></figure>
-
-
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2019/09/12/Part-1-Tensors-in-PyTorch/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -1346,7 +938,7 @@
           <i class="far fa-calendar-check"></i>
         </span>
         <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2018-09-04 13:07:53" itemprop="dateModified" datetime="2018-09-04T13:07:53+01:00">2018-09-04</time>
+        <time title="Modified: 2020-09-16 17:56:26" itemprop="dateModified" datetime="2020-09-16T17:56:26+01:00">2020-09-16</time>
       </span>
 
   
@@ -1361,15 +953,14 @@
     <div class="post-body" itemprop="articleBody">
           <p>我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。</p>
 <p>我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。</p>
-<p>空间中的“audio source”包括人和其他发声物体（笔记本等）。而“speech source”是有人。</p>
-<p>在实验过程中，我们采用18摄氏度标压下的声速，342m/s。并假设声波是个球面波（适用于近远场）而不是平面波（适用于远场）。我们考虑的模型是“free field”模型，就是假设声波没有遮挡。我们假设信号的时域表达式：<br><img src="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-01-24.png" alt="Snipaste_2018-08-24_17-01-24"><br>转成频域下，我们得到：<br><img src="http://p8x77a5rp.bkt.clouddn.com//Snipaste_2018-08-24_17-02-41.png" alt="Snipaste_2018-08-24_17-02-41"><br>我们假设声音增益（能量）与距离成反比。</p>
-<p>对于麦克风阵列，主要由以下特性：</p>
-<p>声音异步：声音由声源到每个麦克风时间都不一样。基于时间异步的定位方法需要对麦克风阵列的几何参数有充分的了解，但是对于适用环境没有要求，所以可以便于写道。通常情况下采用全向麦克风。通常，以有限数量的麦克风直线或圆形等距排列</p>
-<p>振幅差：每个麦克风得到的有振幅查，这个方法称为Interaural Level Difference (ILD)，这个方法通常用双耳麦克风。</p>
-<p>脉冲响应：因为声源到各个麦克风的距离不一样，所以脉冲的响应时间也不一样。通常在这个脉冲图谱会在校准过程中被记录，但是实际过程中不可实现。这个方法不需要阵列的几何数据，这个通常与盲源分离或者blind Multiple Inputs Multiple Outputs (MIMO) channel identificatio有关。</p>
-<p>麦克风频道：通过设立定向麦克风，我们就可以通过麦克风信道差来计算声源。</p>
-<p>声音信号通常被认为是短时稳定（通常窗口取30ms），对每个窗口我们可以采用离散傅立叶（DFT）$\mathbf{X} = \mathbf{F}.x$</p>
-
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/08/21/Joint_Detection_Localization_of_Multiple_Audio_Sources/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -1498,10 +1089,16 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">Posted on</span>
-      
 
-      <time title="Created: 2018-05-25 15:33:29 / Modified: 17:31:44" itemprop="dateCreated datePublished" datetime="2018-05-25T15:33:29+01:00">2018-05-25</time>
+      <time title="Created: 2018-05-25 15:33:29" itemprop="dateCreated datePublished" datetime="2018-05-25T15:33:29+01:00">2018-05-25</time>
     </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2020-09-16 17:56:43" itemprop="dateModified" datetime="2020-09-16T17:56:43+01:00">2020-09-16</time>
+      </span>
 
   
 </div>
@@ -1517,28 +1114,15 @@
 <ul>
 <li>生成模型 birth model </li>
 <li>杂物模型 clutter model （filter 的一个目的就去除 clutter，所以 model 肯定未知，典型的鸡蛋问题）</li>
-<li>检测概率 detection probability （这不能通过 detection method 得到，因为你不知道遮挡等问题是否存在，而且这个和场景相关性很大）<br>这些信息都是一致的，但是在实际中这些是时变，未知的。怎么解决呢？<h1 id="Birth-model"><a href="#Birth-model" class="headerlink" title="Birth model"></a>Birth model</h1>通常是从 measurement-driven 的模型中得到，这种模型被称为 diffuse target birth model，论文有：</li>
-<li>Improved SMC implementation of the PHD filter (2010)</li>
-<li>Adaptive target birth intensity in PHD and CPHD filter (2012)</li>
-<li>PHD filter with diffuse spatial prior on the birth process with applications to GM-PHD filter (2010)<br>另一种思路是，partially uniform birth (PUB,部分统一生成) model，论文有：</li>
-<li>Gaussian mixture PHD and CPHD filtering with partially uniform target birth (2012)</li>
-<li>A partially uniform target birth model for Gaussian mixture PHD/CPHD filtering (2013)</li>
-</ul>
-<h1 id="clutter-model"><a href="#clutter-model" class="headerlink" title="clutter model"></a>clutter model</h1><p>对于未知的 clutter model，通常采用clutter generator（杂物生成器），可以参考的论文有</p>
-<ul>
-<li>*CPHD filtering with unknown clutter rate and detection profile (2011) <a target="_blank" rel="noopener" href="http://ba-tuong.vo-au.com/codes.html">code</a> </li>
-<li>Integrated clutter estimation and target tracking using Poisson point processes (2012)</li>
-<li>An improved CPHD filter for unknown clutter backgrounds (2014)</li>
-<li>CPHD filters for unknown clutter and target-birth processes (2014)<br>这些都假设 clutter 的 PHD 是由 clutter 生成器产生的，通过跟踪这个生成器我们就能准确的估算出来 clutter 的 PHD。</li>
-</ul>
-<p>在总结的过程中发现了一个有趣的文章：(Ronald Mahler 是谁？)[<a target="_blank" rel="noopener" href="http://blog.sciencenet.cn/blog-388372-568338.html],%E8%AE%B2%E7%9A%84%E6%98%AF%E7%AC%AC1%EF%BC%8C3%EF%BC%8C4%E7%AF%87%E7%9A%84%E4%B8%80%E4%BD%9C%EF%BC%8CRonald">http://blog.sciencenet.cn/blog-388372-568338.html],讲的是第1，3，4篇的一作，Ronald</a> Mahler 他做的如何，不是我一个小小 PHD 能说的，大家可以看一看，也算八卦了。这个不在高校，所以一般也不会公布 code。</p>
-<h1 id="detection-probability"><a href="#detection-probability" class="headerlink" title="detection probability"></a>detection probability</h1><ul>
-<li>Multisensor adaptive Bayesian tracking under time-varying target detection probability (2016)<br>这个一个基于贝叶斯网络的自适应滤波器，但是这个滤波器是为了单目标设计的。</li>
-<li>Scalable adaptive multitarget tracking using multiple sensors<br>这个一个基于置信度传播的多目标跟踪。</li>
-<li>Robust multi-Bernoulli filtering<br>采用 (Beta 分步)[<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/%CE%92%E5%88%86%E5%B8%83]%E6%9D%A5%E6%9E%84%E5%BB%BA%E7%9B%91%E6%B5%8B%E6%A6%82%E7%8E%87%EF%BC%8C%E4%BD%86%E6%98%AF%E8%BF%99%E4%B8%AA%E9%9C%80%E8%A6%81%E7%9B%91%E6%B5%8B%E6%A6%82%E7%8E%87%E8%BE%83%E9%AB%98%E3%80%82">https://zh.wikipedia.org/wiki/Β分布]来构建监测概率，但是这个需要监测概率较高。</a><br>实际上</li>
-<li>*CPHD filtering with unknown clutter rate and detection profile (2011) <a target="_blank" rel="noopener" href="http://ba-tuong.vo-au.com/codes.html">code</a><br>也做了不少工作，通过 Beta-Gaussian 来构建检测模型。但是这对历史信息要求较高。</li>
-</ul>
-
+<li>检测概率 detection probability （这不能通过 detection method 得到，因为你不知道遮挡等问题是否存在，而且这个和场景相关性很大）<br>这些信息都是一致的，但是在实际中这些是时变，未知的。怎么解决呢？
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2018/05/25/Problem_PHD/#more" rel="contents">
+                Read more &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
