@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.14.0/css/all.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css">
+
+<script class="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yangliuav.github.io","root":"/","scheme":"Muse","version":"8.0.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":false,"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}};
+  </script>
+
+  <meta name="description" content="这里拓展目标的含义是指目标在传感器中的大小大于分辨率，它占多个像素点。 测量模型基于点状测量模型，我们得到$\mathbf{W} &#x3D; \cup^R_{r&#x3D;1} \mathbf{W}_r$，这被称为 multi-Bernoulli RFS。但是这个模型过于复杂。所以我们简化RFS $\mathbf{W}$ 为二项式 RFS。这样，我们就不再跟踪单个的离散点，而是跟踪物体质心及其形状&#x2F;大小。所以">
+<meta property="og:type" content="article">
+<meta property="og:title" content="伯努利滤波器（五）——拓展目标的测量模型">
+<meta property="og:url" content="http://yangliuav.github.io/2018/05/13/Bernoulli5/index.html">
+<meta property="og:site_name" content="桑龙的博客">
+<meta property="og:description" content="这里拓展目标的含义是指目标在传感器中的大小大于分辨率，它占多个像素点。 测量模型基于点状测量模型，我们得到$\mathbf{W} &#x3D; \cup^R_{r&#x3D;1} \mathbf{W}_r$，这被称为 multi-Bernoulli RFS。但是这个模型过于复杂。所以我们简化RFS $\mathbf{W}$ 为二项式 RFS。这样，我们就不再跟踪单个的离散点，而是跟踪物体质心及其形状&#x2F;大小。所以">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2018-05-13T22:43:18.000Z">
+<meta property="article:modified_time" content="2018-05-15T08:47:02.000Z">
+<meta property="article:author" content="桑龙(Yang Liu）">
+<meta property="article:tag" content="伯努利">
+<meta property="article:tag" content="滤波器">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://yangliuav.github.io/2018/05/13/Bernoulli5/">
+
+
+<script class="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+
+  <title>伯努利滤波器（五）——拓展目标的测量模型 | 桑龙的博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  body { margin-top: 2rem; }
+
+  .use-motion .menu-item,
+  .use-motion .sidebar,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header {
+    visibility: visible;
+  }
+
+  .use-motion .header,
+  .use-motion .site-brand-container .toggle,
+  .use-motion .footer { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle,
+  .use-motion .custom-logo-image {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line {
+    transform: scaleX(1);
+  }
+
+  .search-pop-overlay, .sidebar-nav { display: none; }
+  .sidebar-panel { display: block; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
+<!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">桑龙的博客</h1>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <section class="post-toc-wrap sidebar-panel">
+          <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B5%8B%E9%87%8F%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.</span> <span class="nav-text">测量模型</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%96%B9%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">更新方程</span></a></li></ol></div>
+      </section>
+      <!--/noindex-->
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">桑龙(Yang Liu）</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives">
+          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </section>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+      
+
+      
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/05/13/Bernoulli5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="桑龙(Yang Liu）">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="桑龙的博客">
+    </span>
+
+    
+    
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          伯努利滤波器（五）——拓展目标的测量模型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-05-13 23:43:18" itemprop="dateCreated datePublished" datetime="2018-05-13T23:43:18+01:00">2018-05-13</time>
+    </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2018-05-15 09:47:02" itemprop="dateModified" datetime="2018-05-15T09:47:02+01:00">2018-05-15</time>
+      </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>这里拓展目标的含义是指目标在传感器中的大小大于分辨率，它占多个像素点。</p>
+<h1 id="测量模型"><a href="#测量模型" class="headerlink" title="测量模型"></a>测量模型</h1><p>基于点状测量模型，我们得到$\mathbf{W} = \cup^R_{r=1} \mathbf{W}_r$，这被称为 multi-Bernoulli RFS。但是这个模型过于复杂。所以我们简化RFS $\mathbf{W}$ 为二项式 RFS。这样，我们就不再跟踪单个的离散点，而是跟踪物体质心及其形状/大小。所以我们得到RFS的FISST PDF是：</p>
+<p>$$<br>\eta(\mathbf{W}|{\mathbf{m}}) = \frac{L!}{(L-|\mathbf{W}|)!} p_d^{|\mathbf{W}|}[1-p_d]^{L -|\mathbf{W}|} \prod_{\mathbf{w}\in\mathbf{W}} h(\mathbf{w}|\mathbf{m}) =     \left { \begin{matrix}  (1-p_d)^L &amp; if \mathbf{W}=\emptyset   \ Lp_d(1-p_d)^{L-1}h(\mathbf{w}|\mathbf{m}) &amp; if\mathbf{W}={\mathbf{w}} \  … &amp;  \ L!p_d^Lh(\mathbf{w}_1|\mathbf{m})…h(\mathbf{w}_R|\mathbf{m})  &amp;  \end{matrix} \right .<br>$$</p>
+<p>通常来说$p_d$是依据$\mathbf{m}$而不变，这里我们忽略了，简化为常数。在现实中，我们不仅仅考虑物体的坐标，还会考虑物体速度和形状，我们假设存在一个映射$l(\mathbf{m})$，它从状态空间映射到测量空间。因为$\mathbf{m}$是RCS（random closed set），那么$h(\mathbf{m})$也是RCS。我们定义广义似然函数（generalized likelihood function,GLF） $\tilde{ g }(\mathbf{w}|\mathbf{m})= P{\mathbf{w}\in l(\mathbf{m})}$。</p>
+<p>下一步我们就是计算检测拓展目标的观测模型，同样先考虑$\mathbf{M} = \emptyset$, 我们$h_k(\mathbf{Z}|\emptyset) = \kappa(\mathbf{Z})$， 这导致了</p>
+<p>$$<br>h(\mathbf{Z}|{\mathbf{m}}) = \eta(\emptyset|{\mathbf{m}})\kappa(\mathbf{Z})+\sum_{\Omega \in P_{1:L}(\mathbf{Z})}\eta(\Omega|{\mathbf{m}})\kappa(\mathbf{Z \backslash\Omega })<br>$$<br>其中$P_{1:L}(\mathbf{Z})$ 是 $\mathbf{Z}$全子集。如果$L \ge |\mathbf{Z}|$ 是 $\mathbf{Z}$ 的幂集减去空集。所以我们可以简化得到：</p>
+<p>$$<br>h(\mathbf{Z}|{\mathbf{m}}) =\kappa(\mathbf{Z}){(1-p_d)^L+\sum_{\Omega \in P_{1:L}(\mathbf{Z})}\frac{L!}{(L-|\mathbf{\Omega}|)!}p_d^{|\Omega|}(1-p_d)^{L-|\Omega|}\prod_{\mathbf{z}\in \mathbf{\Omega}} { \frac{h(\mathbf{z}|\mathbf{m})}{\lambda c(\mathbf{z}) } } }<br>$$</p>
+<h1 id="更新方程"><a href="#更新方程" class="headerlink" title="更新方程"></a>更新方程</h1><p>我们得到</p>
+<p>$$<br>f(\mathbf{Z}<em>k|\mathbf{Z}</em>{1:k-1}) = \kappa(\mathbf{Z}){1-q_{k|k-1}+q_{k|k-1}(1-p_d)^{L_k}+\sum_{\Omega \in P_{1:L_k}(\mathbf{Z})}\phi_k\frac{\int \prod_{\mathbf{z}\in \mathbf{\Omega}}h_k(\mathbf{z}|\mathbf{m})s_{k|k-1}(\mathbf{m})d\mathbf{m}}{\prod_{\mathbf{z}\in \mathbf{\Omega}}\lambda c(\mathbf{z})} }<br>$$<br>其中</p>
+<p>$$<br>\phi = \frac{L_k!}{(L_k - |\Omega|)!}\frac{p_d^{|\Omega|}}{(1-p_d)^{|\mathbf{\Omega}|-L_k}}<br>$$</p>
+<p>当我们考虑$\mathbf{M} = \emptyset$，我们能得到</p>
+<p>$$<br>q_k = \frac{1-\triangle <em>k }{1-q</em>{k|k-1}\triangle <em>k}q</em>{k|k-1}<br>$$</p>
+<p>$$<br>\triangle <em>k =1-(1-p_d)^{L_k}-\sum</em>{\Omega \in P_{1:L_k}(\mathbf{Z})}\phi_k\frac{\int \prod_{\mathbf{z}\in \mathbf{\Omega}}h_k(\mathbf{z}|\mathbf{m})s_{k|k-1}(\mathbf{m})d\mathbf{m}}{\prod_{\mathbf{z}\in \mathbf{\Omega}}\lambda c(\mathbf{z})}<br>$$<br>当$\mathbf{M}= {\mathbf{m}}$</p>
+<p>$$<br>s_{k}(\mathbf{m}) = \frac{ (1-p_d)^{L_k}+\sum_{\Omega \in P_{1:L_k}(\mathbf{Z})}\phi_k\prod_{\mathbf{z}\in \mathbf{\Omega}} { \frac{h(\mathbf{z}|\mathbf{m})}{\lambda c(\mathbf{z}) } }}{1-\triangle_k}s_{k|k-1}(\mathbf{m})<br>$$<br>当$L_k = 1$时，方程就和标准的检测模型一样。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" rel="tag"># 伯努利</a>
+              <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" rel="tag"># 滤波器</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/05/11/hexomath/" rel="prev" title="喜大普奔解决 hexo 数学公式下划线问题">
+                  <i class="fa fa-chevron-left"></i> 喜大普奔解决 hexo 数学公式下划线问题
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/05/14/differentRNNandYOLO/" rel="next" title="R-CNN 家族和 YOLO的比较">
+                  R-CNN 家族和 YOLO的比较 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+  
+  
+  
+
+
+
+      
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      const activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      const commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      
+
+      
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">桑龙(Yang Liu）</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="//cdn.jsdelivr.net/npm/animejs@3.2.0/lib/anime.min.js"></script>
+<script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

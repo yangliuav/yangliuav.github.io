@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.14.0/css/all.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css">
+
+<script class="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yangliuav.github.io","root":"/","scheme":"Muse","version":"8.0.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":false,"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}};
+  </script>
+
+  <meta name="description" content="监测测量（点状目标）测量模型假设测量RFS为 $\mathbf{Z}&#x3D; {\mathbf{z}_1, \mathbf{z}_2,..,\mathbf{z}_r}$, $r &#x3D; |\mathbf{Z}|$。$\mathbf{Z} &#x3D; \mathbf{C}\cup \mathbf{W}$，$\mathbf{C}$ 是失败监测（clutter）的 RFS。$\mathbf{W}$ 是目标的RFS。我们">
+<meta property="og:type" content="article">
+<meta property="og:title" content="伯努利滤波器（四）—— 点状测量信息模型">
+<meta property="og:url" content="http://yangliuav.github.io/2018/05/11/Bernoulli4/index.html">
+<meta property="og:site_name" content="桑龙的博客">
+<meta property="og:description" content="监测测量（点状目标）测量模型假设测量RFS为 $\mathbf{Z}&#x3D; {\mathbf{z}_1, \mathbf{z}_2,..,\mathbf{z}_r}$, $r &#x3D; |\mathbf{Z}|$。$\mathbf{Z} &#x3D; \mathbf{C}\cup \mathbf{W}$，$\mathbf{C}$ 是失败监测（clutter）的 RFS。$\mathbf{W}$ 是目标的RFS。我们">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2018-05-11T14:05:42.000Z">
+<meta property="article:modified_time" content="2018-05-13T23:05:01.000Z">
+<meta property="article:author" content="桑龙(Yang Liu）">
+<meta property="article:tag" content="伯努利">
+<meta property="article:tag" content="滤波器">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://yangliuav.github.io/2018/05/11/Bernoulli4/">
+
+
+<script class="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+
+  <title>伯努利滤波器（四）—— 点状测量信息模型 | 桑龙的博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  body { margin-top: 2rem; }
+
+  .use-motion .menu-item,
+  .use-motion .sidebar,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header {
+    visibility: visible;
+  }
+
+  .use-motion .header,
+  .use-motion .site-brand-container .toggle,
+  .use-motion .footer { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle,
+  .use-motion .custom-logo-image {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line {
+    transform: scaleX(1);
+  }
+
+  .search-pop-overlay, .sidebar-nav { display: none; }
+  .sidebar-panel { display: block; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
+<!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">桑龙的博客</h1>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <section class="post-toc-wrap sidebar-panel">
+          <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%91%E6%B5%8B%E6%B5%8B%E9%87%8F%EF%BC%88%E7%82%B9%E7%8A%B6%E7%9B%AE%E6%A0%87%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">监测测量（点状目标）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%8B%E9%87%8F%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.1.</span> <span class="nav-text">测量模型</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%96%B9%E7%A8%8B"><span class="nav-number"></span> <span class="nav-text">更新方程</span></a></div>
+      </section>
+      <!--/noindex-->
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">桑龙(Yang Liu）</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives">
+          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </section>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+      
+
+      
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/05/11/Bernoulli4/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="桑龙(Yang Liu）">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="桑龙的博客">
+    </span>
+
+    
+    
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          伯努利滤波器（四）—— 点状测量信息模型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-05-11 15:05:42" itemprop="dateCreated datePublished" datetime="2018-05-11T15:05:42+01:00">2018-05-11</time>
+    </span>
+      <span class="post-meta-item">
+        <span class="post-meta-item-icon">
+          <i class="far fa-calendar-check"></i>
+        </span>
+        <span class="post-meta-item-text">Edited on</span>
+        <time title="Modified: 2018-05-14 00:05:01" itemprop="dateModified" datetime="2018-05-14T00:05:01+01:00">2018-05-14</time>
+      </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <h2 id="监测测量（点状目标）"><a href="#监测测量（点状目标）" class="headerlink" title="监测测量（点状目标）"></a>监测测量（点状目标）</h2><h3 id="测量模型"><a href="#测量模型" class="headerlink" title="测量模型"></a>测量模型</h3><p>假设测量RFS为 $\mathbf{Z}= {\mathbf{z}_1, \mathbf{z}_2,..,\mathbf{z}_r}$, $r = |\mathbf{Z}|$。$\mathbf{Z} = \mathbf{C}\cup \mathbf{W}$，$\mathbf{C}$ 是失败监测（clutter）的 RFS。$\mathbf{W}$ 是目标的RFS。我们假设观测的 RFS 为$\mathbf{Z}={\mathbf{z}_1,\mathbf{z}_2,..,\mathbf{z}_r}$。同时，这些观测是无序的。</p>
+<p>$\mathbf{Z}$可以看成由两部分 RFS 组成：<br>$$<br>\mathbf{Z} = \mathbf{C} \cup \mathbf{W}<br>$$</p>
+<p>$C$是检测失败的 RFS (比如 clutter)，$W$ 是监测目标的 RFS。我们假设这些都是点目标，设监测失败的目标数目$\lambda$服从泊松分步：<br>$$<br>P{|C|=s}=\frac{e^{-\lambda} \lambda^r}{r!}, r=0,1,2,…<br>$$<br>clutter 的 FISST PDF 是：<br>$$<br>h(\mathbf{Z}|\emptyset)=\kappa (\mathbf{Z})= e^{-\lambda}\prod_{\mathbf{z}\in\mathbf{Z}\lambda}\lambda c(\mathbf{z})<br>$$</p>
+<p>为了计算$h(\mathbf{Z}|{\mathbf{m}})$，我们需要先去计算$\mathbf{W}|{\mathbf{m}}$的 FISST PDF $\eta (\mathbf{W}|{\mathbf{m}})$,<br>$$<br>\eta (\mathbf{W}|{\mathbf{m}})= \left {  \begin{matrix} p_d(\mathbf{m})h(\mathbf{z}|\mathbf{m}) &amp; if \quad \mathbf{W} = {\mathbf{z}} \ 1- p_d(\mathbf{m}) &amp; if \quad \mathbf{W}= \emptyset  \end{matrix}\right .<br>$$<br>基于卷积定理，我们可以知道<br>$$<br>h(\mathbf{Z}|{\mathbf{m}})= \sum_{\mathbf{W}\subseteq \mathbf{Z}}\eta(\mathbf{W}|{\mathbf{m}})\kappa(\mathbf{Z}\backslash \mathbf{W})<br>$$<br>\是自差分。因为 RFS $W$ 或者是空，或者是一个目标，简化上式，我们可以得到。</p>
+<p>$$<br>h(\mathbf{Z}|{\mathbf{m}})= \eta (\emptyset|{\mathbf{m}})\kappa(\mathbf{Z})+\sum_{\mathbf{z}\subseteq \mathbf{Z}}\eta({\mathbf{z}}|{\mathbf{m}})\kappa(\mathbf{Z}/ {\mathbf{z}}) = \kappa(\mathbf{Z})[1-p_d(\mathbf{m})+ p_d(\mathbf{m}) \sum_{\mathbf{z}\in\mathbf{Z}}h(\mathbf{z}|\mathbf{m})\frac{\kappa(\mathbf{Z}/ {\mathbf{z}})}{\kappa(\mathbf{Z})}]<br>$$</p>
+<h1 id="更新方程"><a href="#更新方程" class="headerlink" title="更新方程"></a>更新方程</h1><p>这里 更新的FISST PDF变成了：<br>$f_{k|k} = \frac{h_k(\mathbf{Z}<em>k|\mathbf{M}<em>k)f</em>{k|k-1}(\mathbf{M}<em>k|\mathbf{M}</em>{1:k-1})}{f_k(\mathbf{Z}_k|\mathbf{Z}</em>{1:k-1})}$<br>其中<br>$$f_{k}(\mathbf{Z}<em>k|\mathbf{Z}</em>{1:k-1})= (1-q_{k|k-1})h_k(\mathbf{Z}<em>k|\emptyset)+q</em>{k|k-1}\int h_k(\mathbf{Z}<em>k|{\mathbf{m}})s</em>{k|k-1}(\mathbf{m})d_{\mathbf{m}}$$</p>
+<p>$$f_{k}(\mathbf{Z}<em>k|\mathbf{Z}</em>{1:k-1})= \kappa {1-q_{k|k-1}\int p_d(\mathbf{\mathbf{m}})s_{k|k-1(\mathbf{m})d_{\mathbf{m}}}+ q_{k|k-1}\sum_{\mathbf{z}\in\mathbf{Z}<em>k}\frac{\kappa(\mathbf{Z}<em>k\backslash {\mathbf{z}})}{\kappa{(\mathbf{Z}_k)}}\int p_d(\mathbf{m})h_k(\mathbf{Z}_k|{\mathbf{m}})s</em>{k|k-1}(\mathbf{m})d</em>{\mathbf{m}} }<br>$$</p>
+<p>所以我们得到<br>$$<br>\int f_{k}(\mathbf{M}|\mathbf{Z}_{1:k})\delta{\mathbf{M}} = 1<br>$$</p>
+<p>我们考虑$\mathbf{M}<em>k = \emptyset$情况下的$f_k(\mathbf{M}_k|\mathbf{Z}</em>{1:k})$，我们能得到：<br>$$<br>\frac{\kappa(\mathbf{Z}<em>k\backslash {\mathbf{z}})}{\kappa{(\mathbf{Z}<em>k)}} = \frac{1}{\lambda c(\mathbf{z})}<br>$$<br>同时还能得到<br>$$<br>f_k(\mathbf{M}_k|\mathbf{Z}</em>{1:k}) = 1 - q_k<br>$$<br>于是通过上面的式子，我们可知<br>$$<br>q_k = \frac{1 - \Delta_k}{1 - q_{k|k-1}\Delta_k}q_{k|k-1}<br>$$<br>其中<br>$$<br>\Delta _k = \int p_d(\mathbf{m})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}-\sum_{\mathbf{z}\in \mathbf{Z}<em>k }\frac{\int p_d(\mathbf{m})h_k(\mathbf{z}|\mathbf{m})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}}{\lambda c(\mathbf{z})}<br>$$<br>如果$p_d$是个常数，于是我们可以得到<br>$$<br>\Delta <em>k = p_d(1-\sum_{\mathbf{z}\in \mathbf{Z}_k}\frac{\int h_k(\mathbf{z}|\mathbf{m})s</em>{k|k-1}(\mathbf{m}d\mathbf{m})}{\lambda c(\mathbf{m})})<br>$$<br>因为$s_{k|k-1}$是常规 PDF，趋近于1.</p>
+<p>然后我们考虑$\mathbf{M}<em>k = {\mathbf{m}}$情况下的$f_k(\mathbf{M}_k|\mathbf{Z}</em>{1:k})$，同时我们知道$f_k(\mathbf{M}<em>k|\mathbf{Z}</em>{1:k}) = q_k s_k(\mathbf{m})$<br>我们能得到<br>$$<br>s_k(\mathbf{m}) =\frac{1-p_d(\mathbf{m}+p_d(\mathbf{m})\sum_{\mathbf{z}\in\mathbf{Z}<em>k})\frac{g_k(\mathbf{z}|\mathbf{x})}{\lambda c (\mathbf{z})}}{1- \Delta _k} s</em>{k|k-1}(\mathbf{m})<br>$$<br>如果$q_{k|k-1} =1$, $p_d =1$ 和 $q_k = 1$, 并没有失败的监测，一个物体一个监测，<br>$$<br>s_{k}(\mathbf{m}) = \frac{h_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})}{\int h_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m}) d \mathbf{m}}<br>$$</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" rel="tag"># 伯努利</a>
+              <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" rel="tag"># 滤波器</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/05/11/Bernoulli3/" rel="prev" title="伯努利滤波器（三）—— 强度测量信模型息">
+                  <i class="fa fa-chevron-left"></i> 伯努利滤波器（三）—— 强度测量信模型息
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/05/11/hexomath/" rel="next" title="喜大普奔解决 hexo 数学公式下划线问题">
+                  喜大普奔解决 hexo 数学公式下划线问题 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+  
+  
+  
+
+
+
+      
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      const activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      const commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      
+
+      
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">桑龙(Yang Liu）</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="//cdn.jsdelivr.net/npm/animejs@3.2.0/lib/anime.min.js"></script>
+<script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.14.0/css/all.min.css">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css">
+
+<script class="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yangliuav.github.io","root":"/","scheme":"Muse","version":"8.0.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":false,"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}};
+  </script>
+
+  <meta name="description" content="强度观测模型这个模型的应用在：图像的像素点，在距离-多普勒-方位地图上的一个点，传感器网络上的一个节点。我们能将$n$个测量值存储在一个测量向量中，$\mathbf{z}_k &#x3D; [z^1_k,z^2_k,…,z^n_k]^T$, $$z^r_k &#x3D; \left {  \begin{matrix} c^r_k(\mathbf{m}_k)+ w^r_k &amp; if \quad\mathbf{M">
+<meta property="og:type" content="article">
+<meta property="og:title" content="伯努利滤波器（三）—— 强度测量信模型息">
+<meta property="og:url" content="http://yangliuav.github.io/2018/05/11/Bernoulli3/index.html">
+<meta property="og:site_name" content="桑龙的博客">
+<meta property="og:description" content="强度观测模型这个模型的应用在：图像的像素点，在距离-多普勒-方位地图上的一个点，传感器网络上的一个节点。我们能将$n$个测量值存储在一个测量向量中，$\mathbf{z}_k &#x3D; [z^1_k,z^2_k,…,z^n_k]^T$, $$z^r_k &#x3D; \left {  \begin{matrix} c^r_k(\mathbf{m}_k)+ w^r_k &amp; if \quad\mathbf{M">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2018-05-11T13:54:43.000Z">
+<meta property="article:modified_time" content="2018-05-11T15:36:39.000Z">
+<meta property="article:author" content="桑龙(Yang Liu）">
+<meta property="article:tag" content="伯努利">
+<meta property="article:tag" content="滤波器">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://yangliuav.github.io/2018/05/11/Bernoulli3/">
+
+
+<script class="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+
+  <title>伯努利滤波器（三）—— 强度测量信模型息 | 桑龙的博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  body { margin-top: 2rem; }
+
+  .use-motion .menu-item,
+  .use-motion .sidebar,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header {
+    visibility: visible;
+  }
+
+  .use-motion .header,
+  .use-motion .site-brand-container .toggle,
+  .use-motion .footer { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle,
+  .use-motion .custom-logo-image {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line {
+    transform: scaleX(1);
+  }
+
+  .search-pop-overlay, .sidebar-nav { display: none; }
+  .sidebar-panel { display: block; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.5.1/katex.min.css">
+<!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">桑龙的博客</h1>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+</div>
+        
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <section class="post-toc-wrap sidebar-panel">
+          <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%BA%E5%BA%A6%E8%A7%82%E6%B5%8B%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.</span> <span class="nav-text">强度观测模型</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%96%B9%E7%A8%8B%EF%BC%88update-equations%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">更新方程（update equations）</span></a></li></ol></div>
+      </section>
+      <!--/noindex-->
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">桑龙(Yang Liu）</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives">
+          <span class="site-state-item-count">29</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </section>
+    </div>
+  </aside>
+  <div class="sidebar-dimmer"></div>
+
+
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+    <div class="main-inner post posts-expand">
+      
+
+      
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/05/11/Bernoulli3/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="桑龙(Yang Liu）">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="桑龙的博客">
+    </span>
+
+    
+    
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          伯努利滤波器（三）—— 强度测量信模型息
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2018-05-11 14:54:43 / Modified: 16:36:39" itemprop="dateCreated datePublished" datetime="2018-05-11T14:54:43+01:00">2018-05-11</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <h1 id="强度观测模型"><a href="#强度观测模型" class="headerlink" title="强度观测模型"></a>强度观测模型</h1><p>这个模型的应用在：图像的像素点，在距离-多普勒-方位地图上的一个点，传感器网络上的一个节点。我们能将$n$个测量值存储在一个测量向量中，$\mathbf{z}_k = [z^1_k,z^2_k,…,z^n_k]^T$,</p>
+<p>$$<br>z^r_k = \left {  \begin{matrix} c^r_k(\mathbf{m}_k)+ w^r_k &amp; if \quad\mathbf{M}_k= {\mathbf{m}_k} \ w^r_k &amp; if \quad \mathbf{M}_k = \emptyset  \end{matrix}\right .<br>$$</p>
+<p>$c^r_k(\mathbf{m}_k)$ 是 $\mathbf{m}_k$ 的体现，$w^r_k$ 是 r-th 观测的噪声，噪声的同分布是根据 PDF $g^{(r)}_0$。 $h^r_k$ 可以采用模型有：Gaussian point spread function, the inverse distance squared law, 和 an ambiguity function。$\mathbf{g}^r_1$ 是$\mathbf{m}_k$ 的观测为 $r-th$ 观测。所以我们能定义似然函数为：</p>
+<p>$$<br>h_k(\mathbf{z}|\mathbf{X}<em>k) = \left {  \begin{matrix} \Pi^n</em>{s=1} g^r_1(z^r_k | \mathbf{m}) &amp; if \quad\mathbf{M}_k= {\mathbf{m}<em>k} \ \Pi^n</em>{s=1} g^r_0(z^r_k)  &amp; if \quad \mathbf{M}_k = \emptyset  \end{matrix}\right .<br>$$ </p>
+<h1 id="更新方程（update-equations）"><a href="#更新方程（update-equations）" class="headerlink" title="更新方程（update equations）"></a>更新方程（update equations）</h1><p>因为非 FISST 的数学模型及其复杂，对于强度观测模型的更新方程是基于 FISST。更新的 FISST PDF 遵循 Bayes 定律:<br>$$<br>f_{k}(\mathbf{M}<em>k|\mathbf{z}</em>{1:k}) = \frac{h_k(z_k|\mathbf{M}<em>k)f</em>{k|k-1}(\mathbf{M}<em>k|\mathbf{z}</em>{1:k-1})}{p_k(z_k|z_{1:k-1})}<br>$$<br>其中<br>$$<br>p_k(z_k|z_{1:k-1}) = \int{h_k(\mathbf{z}<em>k|\mathbf{M})f</em>{k|k-1}(\mathbf{M}|z_{1:k-1})}\delta\mathbf{M}=(1-q_{k|k-1})h_k(\mathbf{z}<em>k|\emptyset) + q</em>{k|k-1}\int h_k(\mathbf{z}<em>k|{\mathbf{M}})s</em>{k|k-1}(\mathbf{m})d_{\mathbf{m}}<br>$$<br>同时因为<br>$$<br>f_{k}(\mathbf{M}|\mathbf{z}<em>{1:k})=0 \quad if \quad |\mathbf{M}|\ge2<br>$$<br>所以我们可以得到<br>$$<br>\int f</em>{k}(\mathbf{M}|\mathbf{z}<em>{1:k})\delta \mathbf{M} = 1<br>$$<br>$f</em>{k}(\mathbf{M}<em>k|\mathbf{z}</em>{1:k})$是伯努利 RFS 的 FISST 概率密度。</p>
+<p>当$\mathbf{M}<em>k = \emptyset$时<br>$$<br>f_k(\emptyset|\mathbf{z}_{1:k}) = \frac{h_k(\mathbf{z}_k|\emptyset)f</em>{k|k-1}(\emptyset|\mathbf{z}<em>{1:k-1})}{(1-q</em>{k|k-1})h_k(\mathbf{z}<em>k|\emptyset)+q</em>{k|k-1}\int h_k(\mathbf{z}<em>k|{\mathbf{m}})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}}<br>$$<br>于是有<br>$$<br>1-q_k=\frac{1-q_{k|k-1}}{1-q_{k|k-1}+q_{k|k-1}\int l_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})d_{\mathbf{m}}}<br>$$<br>这里<br>$$<br>l_k(\mathbf{z}<em>k|\mathbf{m})= \frac{h_k(\mathbf{z}_k|{\mathbf{m}{}})}{h_k(\mathbf{z}_k|\emptyset)}=\Pi^n</em>{r=1} \frac{g^r_1(\mathbf{z}^r_k|\mathbf{m})}{g^r_0(\mathbf{z}^r_k)}<br>$$<br>这是量测似然度比（measurement likelihhod ratio）。<br>$$<br>q_{k}=\frac{q_{k|k-1}\int l_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}}{1-q_{k|k-1}+q_{k|k-1}\int l_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}}<br>$$<br>这一个有效的先验存在概率的贝叶斯更新。</p>
+<p><em>因为</em> $f_k({\mathbf{m}}|\mathbf{z}<em>{1:k}) = q</em>{k}s_{k}(\mathbf{m})$<br>首先，我们可以得到<br>$$<br>q_k s_k(\mathbf{m}) = \frac{q_{k|k-1}l_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})}{1-q_{k|k-1}+q_{k|k-1}\int l_k(\mathbf{z}<em>k|\mathbf{m})s</em>{k|k-1}(\mathbf{m})d\mathbf{m}}<br>$$<br>于是我们可知<br>$$<br>s_k(\mathbf{m}) = \frac{h_k(\mathbf{z}<em>k|{\mathbf{m}})s</em>{k|k-1}(\mathbf{m})}{\int{h_k(\mathbf{z}<em>k|{\mathbf{m}})s</em>{k|k-1}(\mathbf{m})}d\mathbf{m}}<br>$$</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BC%AF%E5%8A%AA%E5%88%A9/" rel="tag"># 伯努利</a>
+              <a href="/tags/%E6%BB%A4%E6%B3%A2%E5%99%A8/" rel="tag"># 滤波器</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/05/10/Bernoulli2/" rel="prev" title="伯努利滤波器（二）——随机动态方程和更新函数">
+                  <i class="fa fa-chevron-left"></i> 伯努利滤波器（二）——随机动态方程和更新函数
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/05/11/Bernoulli4/" rel="next" title="伯努利滤波器（四）—— 点状测量信息模型">
+                  伯努利滤波器（四）—— 点状测量信息模型 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+  
+  
+  
+
+
+
+      
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      const activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      const commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      
+
+      
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">桑龙(Yang Liu）</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <script src="//cdn.jsdelivr.net/npm/animejs@3.2.0/lib/anime.min.js"></script>
+<script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
