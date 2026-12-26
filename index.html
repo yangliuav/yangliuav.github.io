@@ -1,1231 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.1.1">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.14.0/css/all.min.css">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css">
-
-<script class="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"yangliuav.github.io","root":"/","scheme":"Mist","version":"8.0.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":false,"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}};
-  </script>
-
-  <meta property="og:type" content="website">
-<meta property="og:title" content="桑龙的博客">
-<meta property="og:url" content="http://yangliuav.github.io/index.html">
-<meta property="og:site_name" content="桑龙的博客">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="桑龙(Yang Liu）">
-<meta name="twitter:card" content="summary">
-
-
-<link rel="canonical" href="http://yangliuav.github.io/">
-
-
-<script class="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'en'
-  };
-</script>
-
-  <title>桑龙的博客</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  body { margin-top: 2rem; }
-
-  .use-motion .menu-item,
-  .use-motion .sidebar,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header {
-    visibility: visible;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yang Liu — Speech &amp; Audio AI</title>
+<meta name="description" content="Yang Liu is a Staff AI Research Scientist at Meta Reality Labs working on on-device speech and audio AI for smart glasses.">
+<style>
+  :root{
+    --bg:#fbfbf9; --card:#ffffff; --text:#1c1e21; --muted:#5b6068;
+    --accent:#0b4f8a; --accent-soft:#e8f0f7; --border:#e4e4df;
   }
-
-  .use-motion .header,
-  .use-motion .site-brand-container .toggle,
-  .use-motion .footer { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle,
-  .use-motion .custom-logo-image {
-    opacity: initial;
-    top: initial;
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14161a; --card:#1c1f24; --text:#eceef1; --muted:#a7adb6;
+           --accent:#7db8e8; --accent-soft:#22303d; --border:#2c3038; }
   }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 22px 72px}
+  header{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  header img{width:118px;height:118px;border-radius:50%;border:1px solid var(--border)}
+  h1{font-size:2.15rem;margin:0 0 4px;letter-spacing:-.02em}
+  .role{font-size:1.08rem;color:var(--muted);margin:0}
+  .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .links a{border:1px solid var(--border);background:var(--card);
+           padding:5px 13px;border-radius:999px;font-size:.92rem}
+  .links a:hover{background:var(--accent-soft);text-decoration:none}
+  section{margin-top:38px}
+  h2{font-size:1.28rem;margin:0 0 14px;padding-bottom:7px;border-bottom:2px solid var(--accent-soft)}
+  h3{font-size:1.02rem;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
+  .tags li{background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-size:.88rem}
+  .job{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+  .job b{font-size:1.02rem}
+  .job .when{color:var(--muted);white-space:nowrap}
+  .job .title{color:var(--muted);font-style:italic;width:100%}
+  ul{margin:8px 0 0;padding-left:1.25em}
+  li{margin:4px 0}
+  ol.pubs{margin:8px 0 0;padding-left:1.6em}
+  ol.pubs li{margin:9px 0}
+  .venue{font-style:italic;color:var(--muted)}
+  .me{font-weight:700}
+  .note{color:var(--muted);font-size:.92rem}
+  footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--border);
+         color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
 
-  .use-motion .logo-line {
-    transform: scaleX(1);
-  }
-
-  .search-pop-overlay, .sidebar-nav { display: none; }
-  .sidebar-panel { display: block; }
-  </style>
-</noscript>
-
-<style>mjx-container[jax="SVG"] {
-  direction: ltr;
-}
-
-mjx-container[jax="SVG"] > svg {
-  overflow: visible;
-}
-
-mjx-container[jax="SVG"] > svg a {
-  fill: blue;
-  stroke: blue;
-}
-
-mjx-container[jax="SVG"][display="true"] {
-  display: block;
-  text-align: center;
-  margin: 1em 0;
-}
-
-mjx-container[jax="SVG"][justify="left"] {
-  text-align: left;
-}
-
-mjx-container[jax="SVG"][justify="right"] {
-  text-align: right;
-}
-
-g[data-mml-node="merror"] > g {
-  fill: red;
-  stroke: red;
-}
-
-g[data-mml-node="merror"] > rect[data-background] {
-  fill: yellow;
-  stroke: none;
-}
-
-g[data-mml-node="mtable"] > line[data-line] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > rect[data-frame] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > .mjx-dashed {
-  stroke-dasharray: 140;
-}
-
-g[data-mml-node="mtable"] > .mjx-dotted {
-  stroke-linecap: round;
-  stroke-dasharray: 0,140;
-}
-
-g[data-mml-node="mtable"] > svg {
-  overflow: visible;
-}
-
-[jax="SVG"] mjx-tool {
-  display: inline-block;
-  position: relative;
-  width: 0;
-  height: 0;
-}
-
-[jax="SVG"] mjx-tool > mjx-tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-mjx-tool > mjx-tip {
-  display: inline-block;
-  padding: .2em;
-  border: 1px solid #888;
-  font-size: 70%;
-  background-color: #F8F8F8;
-  color: black;
-  box-shadow: 2px 2px 5px #AAAAAA;
-}
-
-g[data-mml-node="maction"][data-toggle] {
-  cursor: pointer;
-}
-
-mjx-status {
-  display: block;
-  position: fixed;
-  left: 1em;
-  bottom: 1em;
-  min-width: 25%;
-  padding: .2em .4em;
-  border: 1px solid #888;
-  font-size: 90%;
-  background-color: #F8F8F8;
-  color: black;
-}
-
-foreignObject[data-mjx-xml] {
-  font-family: initial;
-  line-height: normal;
-  overflow: visible;
-}
-
-.MathJax path {
-  stroke-width: 3;
-}
-
-mjx-container[display="true"] {
-  overflow: auto hidden;
-}
-
-mjx-container[display="true"] + br {
-  display: none;
-}
-</style></head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
+<header>
+  <img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&amp;user=oC54ovYAAAAJ&amp;citpid=5" alt="Yang Liu">
+  <div>
+    <h1>Yang Liu</h1>
+    <p class="role">Staff AI Research Scientist, Meta Reality Labs — Wearables Voice AI<br>Seattle, WA</p>
+    <div class="links">
+      <a href="mailto:yangliuvoiceai@gmail.com">Email</a>
+      <a href="https://scholar.google.com/citations?user=oC54ovYAAAAJ">Google Scholar</a>
+      <a href="https://github.com/yangliuav">GitHub</a>
+      <a href="https://orcid.org/0000-0001-7928-9473">ORCID</a>
     </div>
   </div>
+</header>
 
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <h1 class="site-title">桑龙的博客</h1>
-      <i class="logo-line"></i>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/" rel="section"><i class="home fa-fw"></i>Home</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="tags fa-fw"></i>Tags</a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="archive fa-fw"></i>Archives</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="user fa-fw"></i>About</a>
-
-  </li>
+<section>
+  <h2>About</h2>
+  <p>I work on on-device speech and audio AI for smart-glasses voice assistants.
+     At Meta I lead the technical direction for bystander and side-speech rejection —
+     making sure the assistant listens to its wearer, and only its wearer — spanning
+     multi-microphone self-speech detection, speaker-verification-based rejection,
+     speaker diarization, and LLM-as-judge evaluation. Earlier I built neural acoustic
+     echo cancellation for real-time calling, and before Meta I shipped edge audio AI
+     at Zoom and Microsoft.</p>
+  <p>I hold a PhD in audio-visual signal processing from the University of Surrey.
+     I have published 22 peer-reviewed papers (15 first-author) plus 2 first-author
+     preprints, with 480+ citations, and hold 6 granted US patents.
+     I serve as an Area Chair for ICASSP 2025 and 2026.</p>
+  <ul class="tags">
+    <li>Speech &amp; audio AI</li><li>Speaker verification</li><li>Bystander rejection</li>
+    <li>Diarization</li><li>Echo cancellation</li><li>Multi-microphone processing</li>
+    <li>Audio LLMs</li><li>Multi-speaker tracking</li>
   </ul>
-</nav>
+</section>
 
+<section>
+  <h2>Experience</h2>
 
+  <div class="job"><b>Meta, Reality Labs — Wearables Voice AI</b><span class="when">2022 — Present</span>
+    <span class="title">Staff AI Research Scientist, Seattle</span></div>
+  <ul>
+    <li>Lead the bystander-rejection workstream for smart-glasses voice assistants across multiple teams.</li>
+    <li>Shipped multi-microphone self-speech detection to general availability across Meta glasses products.</li>
+    <li>Took speaker-verification-based rejection from research to production, scaled across languages and surfaces including conversational AI and AI phone calls.</li>
+    <li>Led the first production speaker-diarization pipeline for conversation transcription.</li>
+    <li>Own the LLM-as-judge evaluation workstream for voice-assistant arbitration.</li>
+    <li>Built and shipped an in-house streaming neural AEC + noise-suppression model for real-time calling.</li>
+  </ul>
 
+  <div class="job"><b>Zoom</b><span class="when">2020 — 2022</span>
+    <span class="title">Senior Audio Algorithm Engineer, UK &amp; Singapore</span></div>
+  <ul>
+    <li>Built and led the Singapore audio AI team.</li>
+    <li>Shipped Zoom's first AI-based causal acoustic echo canceller for edge devices.</li>
+  </ul>
+
+  <div class="job"><b>Microsoft, Applied Sciences Group</b><span class="when">2019 — 2020</span>
+    <span class="title">Researcher, Reading, UK</span></div>
+  <ul>
+    <li>Cross-modal audio-visual learning for acoustic scene classification and single-image relighting, deployed in products.</li>
+  </ul>
+
+  <div class="job"><b>University of Surrey (with BBC R&amp;D)</b><span class="when">2015 — 2019</span>
+    <span class="title">PhD Researcher &amp; Teaching Assistant</span></div>
+  <ul>
+    <li>Audio-visual multi-speaker tracking with particle-flow SMC-PHD filtering.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <p class="note"><span class="me">Y. Liu</span> in bold; * first author.</p>
+
+  <h3>Preprints</h3>
+  <ol class="pubs">
+    <li>*<span class="me">Y. Liu</span>, F. Pinel, L. Wan, M. Sun, A. Bansal, S. Appini, Y. Huang, Y. Xu, Y. Shi, S. Adya, F. Metze, A. Aly.
+        Interpretable Speaker Verification via a Structured Speaker World Model.
+        <span class="venue"><a href="https://arxiv.org/abs/2612.39660">arXiv:2612.39660</a>, 2026.</span></li>
+    <li>*<span class="me">Y. Liu</span>, Y. Fan, L. Wan, Y. Huang, F. Pinel, Y. Xu, J. Guo, S. Appini, A. Bansal, Y. Shi, S. Adya, M. Sun, F. Metze, A. Aly.
+        AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills.
+        <span class="venue"><a href="https://arxiv.org/abs/2612.38166">arXiv:2612.38166</a>, 2026.</span></li>
+  </ol>
+
+  <h3>Journal Articles</h3>
+  <ol class="pubs" start="3">
+    <li>*<span class="me">Y. Liu</span>, Y. Xu, P. Wu, W. Wang.
+        Labelled Non-Zero Diffusion Particle Flow SMC-PHD Filtering for Multi-Speaker Tracking.
+        <span class="venue">IEEE Transactions on Multimedia, 2023.</span></li>
+    <li>*<span class="me">Y. Liu</span>, V. Kiliç, J. Guan, W. Wang.
+        Audio-Visual Particle Flow SMC-PHD Filtering for Multi-Speaker Tracking.
+        <span class="venue">IEEE Transactions on Multimedia, 2019.</span></li>
+  </ol>
+
+  <h3>Conference Papers</h3>
+  <ol class="pubs" start="5">
+    <li>*<span class="me">Y. Liu</span> et al. TMS: Text-Prompted Multi-Channel Speech Separation on Smart Glasses. <span class="venue">ICASSP 2026 (oral).</span></li>
+    <li>Y. Yang, Y. Huang, Y. Xu, L. Wan, S. Shon, <span class="me">Y. Liu</span> et al. Multi-Channel Differential ASR for Robust Wearer Speech Recognition on Smart Glasses. <span class="venue">ICASSP 2026.</span></li>
+    <li>X. Mei, G. Le Lan, H. Liu, Z. Ni, V. Nagaraja, <span class="me">Y. Liu</span> et al. SLAP: Scalable Language-Audio Pretraining with Variable-Duration Audio and Multi-Objective Training. <span class="venue">ICASSP 2026.</span></li>
+    <li>Y.-K. Wu, <span class="me">Y. Liu</span> et al. SLM-TTA: A Framework for Test-Time Adaptation of Generative Spoken Language Models. <span class="venue">ICASSP 2026.</span></li>
+    <li>*<span class="me">Y. Liu</span> et al. MMW: Side Talk Rejection Multi-Microphone Whisper on Smart Glasses. <span class="venue">IEEE ASRU 2025.</span></li>
+    <li>*<span class="me">Y. Liu</span> et al. MASV: Speaker Verification with Global and Local Context Mamba. <span class="venue">Interspeech 2025.</span></li>
+    <li>P. Wu, J. Zhao, Ö. Çaylı, W. Wang, <span class="me">Y. Liu</span>. Distributed Fusion Using Attention Based Deep Distributed Learning with Multimodal Conformer. <span class="venue">IEEE SSP 2025.</span></li>
+    <li>*<span class="me">Y. Liu</span> et al. FSD: Acoustic Echo Cancellation with Fewer Step Diffusion. <span class="venue">NeurIPS 2024 Workshop on Audio Imagination.</span></li>
+    <li>*<span class="me">Y. Liu</span> et al. FADI-AEC: Fast Score-Based Diffusion Model Guided by Far-End Signal for Acoustic Echo Cancellation. <span class="venue">CecNet 2024 (oral).</span></li>
+    <li>Y. Shi et al., <span class="me">Y. Liu</span>, V. Chandra. Enhance Audio Generation Controllability through Representation Similarity Regularization. <span class="venue">ICASSP 2024.</span></li>
+    <li>*<span class="me">Y. Liu</span>, Y. Shi, Y. Li, K. Kalgaonkar, S. Srinivasan, X. Lei. SCA: Streaming Cross-Attention Alignment for Echo Cancellation. <span class="venue">ICASSP 2023.</span></li>
+    <li>R. Sharma, W. He, J. Lin, E. Lakomkin, <span class="me">Y. Liu</span>, K. Kalgaonkar. Egocentric Audio-Visual Noise Suppression. <span class="venue">ICASSP 2023.</span></li>
+    <li>P. Wu et al., <span class="me">Y. Liu</span> et al. PLDISET: Probabilistic Localization and Detection of Independent Sound Events with Transformers. <span class="venue">DCASE Workshop 2023.</span></li>
+    <li>*<span class="me">Y. Liu</span>, A. Neophytou, S. Sengupta, E. Sommerlade. Cross-Modal Spectrum Transformation Network for Acoustic Scene Classification. <span class="venue">ICASSP 2021.</span></li>
+    <li>*<span class="me">Y. Liu</span>, A. Neophytou, S. Sengupta, E. Sommerlade. Relighting Images in the Wild with a Self-Supervised Siamese Auto-Encoder. <span class="venue">WACV 2021.</span></li>
+    <li>*<span class="me">Y. Liu</span>, Q. Hu, Y. Zou, W. Wang. Labelled Non-Zero Particle Flow for SMC-PHD Filtering. <span class="venue">ICASSP 2019 (Best Student Paper nominee).</span></li>
+    <li>*<span class="me">Y. Liu</span>, A. Hilton, J. Chambers, Y. Zhao, W. Wang. Non-Zero Diffusion Particle Flow SMC-PHD Filter for Audio-Visual Multi-Speaker Tracking. <span class="venue">ICASSP 2018.</span></li>
+    <li>*<span class="me">Y. Liu</span>, W. Wang, V. Kiliç. Intensity Particle Flow SMC-PHD Filter for Audio Speaker Tracking. <span class="venue">LOCATA Challenge Workshop (IWAENC 2018).</span></li>
+    <li>*<span class="me">Y. Liu</span>, W. Wang, Y. Zhao. Particle Flow for Sequential Monte Carlo Implementation of Probability Hypothesis Density. <span class="venue">ICASSP 2017.</span></li>
+    <li>*<span class="me">Y. Liu</span>, W. Wang, J. Chambers, V. Kiliç, A. Hilton. Particle Flow SMC-PHD Filter for Audio-Visual Multi-Speaker Tracking. <span class="venue">LVA/ICA 2017.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Patents</h2>
+  <ol class="pubs">
+    <li>Classifying Audio Scene Using Synthetic Image Features. <span class="venue">US 11,164,042 B2, Microsoft.</span></li>
+    <li>Relighting System for Single Images. <span class="venue">US 11,615,512 B2, Microsoft.</span></li>
+    <li>Enhanced User Experience through Bi-directional Audio and Visual Signal Generation. <span class="venue">US 11,836,952 B2, Microsoft.</span></li>
+    <li>One-Shot Acoustic Echo Generation Network. <span class="venue">US 11,847,999 B2, Zoom.</span></li>
+    <li>Real-time Low-complexity Echo Cancellation. <span class="venue">US 12,406,682 B2, Zoom.</span></li>
+    <li>Context Similarity Detector for Artificial Intelligence. <span class="venue">US 12,468,957 B2, Zoom.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Professional Service &amp; Awards</h2>
+  <ul>
+    <li><b>Area Chair</b>, ICASSP 2025 and 2026 (Machine Learning for Signal Processing track); ICASSP Organizing Committee 2025–2026; Session Chair, ICASSP 2022–2024.</li>
+    <li>Reviewer for ICASSP, Interspeech, NeurIPS, SLT, and WACV.</li>
+    <li>IEEE Senior Member.</li>
+    <li>Best Student Paper nominee, ICASSP 2019.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="job"><b>University of Surrey</b><span class="when">2015 — 2019</span>
+    <span class="title">PhD, Electronic Engineering</span></div>
+  <div class="job"><b>Harbin Engineering University</b><span class="when">2008 — 2015</span>
+    <span class="title">M.Eng. (2015) and B.Eng. (2012), Electrical Engineering</span></div>
+</section>
+
+<footer>© Yang Liu · Seattle, WA</footer>
 
 </div>
-        
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-
-  <aside class="sidebar">
-
-    <div class="sidebar-inner sidebar-overview-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <section class="post-toc-wrap sidebar-panel">
-      </section>
-      <!--/noindex-->
-
-      <section class="site-overview-wrap sidebar-panel">
-        <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">桑龙(Yang Liu）</p>
-  <div class="site-description" itemprop="description"></div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">28</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author animated">
-      <span class="links-of-author-item">
-        <a href="https://github.com/yangliuav/" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;yangliuav&#x2F;" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="mailto:yourname@gmail.com" title="E-Mail → mailto:yourname@gmail.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://www.zhihu.com/people/liu-yang-60-72-90" title="Zhihu → https:&#x2F;&#x2F;www.zhihu.com&#x2F;people&#x2F;liu-yang-60-72-90" rel="noopener" target="_blank"><i class="fab fa-zhihu fa-fw"></i>Zhihu</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://www.linkedin.com/in/yang-liu-098a0411b/" title="LinkedIn → https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;yang-liu-098a0411b&#x2F;" rel="noopener" target="_blank"><i class="fab fa-linkedin-in fa-fw"></i>LinkedIn</a>
-      </span>
-      <span class="links-of-author-item">
-        <a href="https://www.researchgate.net/" title="ResaerchGate → https:&#x2F;&#x2F;www.researchgate.net" rel="noopener" target="_blank"><i class="fab fa-researchgate fa-fw"></i>ResaerchGate</a>
-      </span>
-  </div>
-  <div class="cc-license animated" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
-  </div>
-
-
-
-      </section>
-    </div>
-  </aside>
-  <div class="sidebar-dimmer"></div>
-
-
-    </header>
-
-    
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
-
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
-    <div class="main-inner index posts-expand">
-      
-
-      
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/03/25/GAN%20in%20one%20post/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2020/03/25/GAN%20in%20one%20post/" class="post-title-link" itemprop="url">一文搞懂GAN</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2020-03-25 15:33:29" itemprop="dateCreated datePublished" datetime="2020-03-25T15:33:29+00:00">2020-03-25</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:41:50" itemprop="dateModified" datetime="2020-09-16T17:41:50+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>GAN作为一个机器学习界得过气网红，已经开始大面积应用于现实生活，所以写一篇关于GAN的从入门到放弃是必要的。我希望任何一个人能通过这篇文章，弄清楚所有关于GAN的知识，然后放弃。。。（逃。。）</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2020/03/25/GAN%20in%20one%20post/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/02/07/interview_question/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2020/02/07/interview_question/" class="post-title-link" itemprop="url">Top Interview Question</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2020-02-07 11:58:28" itemprop="dateCreated datePublished" datetime="2020-02-07T11:58:28+00:00">2020-02-07</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:42:35" itemprop="dateModified" datetime="2020-09-16T17:42:35+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Background-Information"><a href="#Background-Information" class="headerlink" title="Background Information"></a>Background Information</h1><h2 id="What-is-the-difference-between-supervised-and-unsupervised-learning"><a href="#What-is-the-difference-between-supervised-and-unsupervised-learning" class="headerlink" title="What is the difference between supervised and unsupervised learning?"></a>What is the difference between supervised and unsupervised learning?</h2><p>Simply say, the input of supervised learning is labelled while that of unsupervised learning is unlabelled. Therefore, we can use supervised learning to do prediction while we use unsupervised learning to do analysis.  </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2020/02/07/interview_question/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/01/16/GAN/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2020/01/16/GAN/" class="post-title-link" itemprop="url">Telling GAN</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2020-01-16 11:58:28" itemprop="dateCreated datePublished" datetime="2020-01-16T11:58:28+00:00">2020-01-16</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:44:33" itemprop="dateModified" datetime="2020-09-16T17:44:33+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>Generative adversarial network (GAN) has got a lot of great results in many generative tasks to create the real-world objects which is unseen before. Inspired by  </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2020/01/16/GAN/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2020/01/07/job_question/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2020/01/07/job_question/" class="post-title-link" itemprop="url">面试常见问题</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2020-01-07 11:33:29" itemprop="dateCreated datePublished" datetime="2020-01-07T11:33:29+00:00">2020-01-07</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:57:30" itemprop="dateModified" datetime="2020-09-16T17:57:30+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="SVM"><a href="#SVM" class="headerlink" title="SVM"></a>SVM</h1><ol>
-<li><p>简单介绍SVM（详细原理）：从分类平面，到求两类间的最大间隔，到转化为求间隔分之一，等优化问题，然后就是优化问题的解决办法，首先是用拉格拉日乘子把约束优化转化为无约束优化，对各个变量求导令其为零，得到的式子带入拉格朗日式子从而转化为对偶问题，最后再利用SMO（序列最小优化）来解决这个对偶问题。  svm里面的c有啥用 </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2020/01/07/job_question/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2019/12/27/leetcode_list/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2019/12/27/leetcode_list/" class="post-title-link" itemprop="url">Leetcode question list</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2019-12-27 18:06:28" itemprop="dateCreated datePublished" datetime="2019-12-27T18:06:28+00:00">2019-12-27</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 18:00:10" itemprop="dateModified" datetime="2020-09-16T18:00:10+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>amazon: </p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2019/12/27/leetcode_list/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2019/09/12/Part-2-Neural-Networks-in-PyTorch/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2019/09/12/Part-2-Neural-Networks-in-PyTorch/" class="post-title-link" itemprop="url">【从入门到放弃】PyTorch入门（2）</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2019-09-12 13:29:21" itemprop="dateCreated datePublished" datetime="2019-09-12T13:29:21+01:00">2019-09-12</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:57:05" itemprop="dateModified" datetime="2020-09-16T17:57:05+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Neural-networks-with-PyTorch-使用Pytorch实现神经网络"><a href="#Neural-networks-with-PyTorch-使用Pytorch实现神经网络" class="headerlink" title="Neural networks with PyTorch 使用Pytorch实现神经网络"></a>Neural networks with PyTorch 使用Pytorch实现神经网络</h1><p>深度学习网络就是有成百上千的神经层构成了，因为有很多很多层，所以才称之为&lt;深度&gt;。你能够像上文一样，只用一个权重矩阵就能够实现构建网络，但是在现实中，这么做非常的困难。在Pytorch中，<code>nn</code>模块提供了一个高效构建网络的接口。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2019/09/12/Part-2-Neural-Networks-in-PyTorch/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2019/09/12/Part-1-Tensors-in-PyTorch/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2019/09/12/Part-1-Tensors-in-PyTorch/" class="post-title-link" itemprop="url">【从入门到放弃】PyTorch入门（1）</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2019-09-12 13:23:36" itemprop="dateCreated datePublished" datetime="2019-09-12T13:23:36+01:00">2019-09-12</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:57:09" itemprop="dateModified" datetime="2020-09-16T17:57:09+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="基于Pytorch深度学习"><a href="#基于Pytorch深度学习" class="headerlink" title="基于Pytorch深度学习"></a>基于Pytorch深度学习</h1><p>在本文中，我将介绍一下<a target="_blank" rel="noopener" href="http://pytorch.org/">PyTorch</a>，PyTorch<br>是一个训练神经网络的有利助手。同时，Pytorch基本可以无缝衔接Numpy，对于熟悉Numpy的你，应该很容易就能转型到PyTorch。同时PyTorch能够调用GPU的API实现硬件加速，并提供诸如自动计算梯度和模型定制化等诸多方便功能。另一方面，PyTorch相较于<br>Tensorflow 有更好的兼容性。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2019/09/12/Part-1-Tensors-in-PyTorch/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/08/21/Joint_Detection_Localization_of_Multiple_Audio_Sources/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2018/08/21/Joint_Detection_Localization_of_Multiple_Audio_Sources/" class="post-title-link" itemprop="url">Joint Detction Localization of Multiple Audio Sources</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2018-08-21 19:16:17" itemprop="dateCreated datePublished" datetime="2018-08-21T19:16:17+01:00">2018-08-21</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:56:26" itemprop="dateModified" datetime="2020-09-16T17:56:26+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>我们的研究是基于短时语音信号的静态分析，测试采用AV16.3的数据。我们的试验中主要采用Steered Response Power(SRP) 方法来寻去一个在3D空间下的最大beemformed pwer值。</p>
-<p>我们并没有采用MUSIC等信号子空间方法，因为他对模型很敏感，对于回响大的空间。当然，如果你对model的参数十分有把握，比如LOCATA数据库，我们就采用了MUSIC算法。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2018/08/21/Joint_Detection_Localization_of_Multiple_Audio_Sources/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/06/06/ProbabilityDistribution/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2018/06/06/ProbabilityDistribution/" class="post-title-link" itemprop="url">一枚硬币和一部电话解释常见的概率分布——似然函数总结</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2018-06-06 11:13:25" itemprop="dateCreated datePublished" datetime="2018-06-06T11:13:25+01:00">2018-06-06</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 18:20:17" itemprop="dateModified" datetime="2020-09-16T18:20:17+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="概率分布和似然函数"><a href="#概率分布和似然函数" class="headerlink" title="概率分布和似然函数"></a>概率分布和似然函数</h1><p>似然函数作为连接观测和概率分布的连接桥梁被广泛用于贝叶斯，机器学习甚至工程问题中。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2018/06/06/ProbabilityDistribution/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
-    <link itemprop="mainEntityOfPage" href="http://yangliuav.github.io/2018/05/25/Problem_PHD/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="桑龙(Yang Liu）">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="桑龙的博客">
-    </span>
-
-    
-    
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2018/05/25/Problem_PHD/" class="post-title-link" itemprop="url">PHD 滤波器的先验信息和解决办法</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2018-05-25 15:33:29" itemprop="dateCreated datePublished" datetime="2018-05-25T15:33:29+01:00">2018-05-25</time>
-    </span>
-      <span class="post-meta-item">
-        <span class="post-meta-item-icon">
-          <i class="far fa-calendar-check"></i>
-        </span>
-        <span class="post-meta-item-text">Edited on</span>
-        <time title="Modified: 2020-09-16 17:56:43" itemprop="dateModified" datetime="2020-09-16T17:56:43+01:00">2020-09-16</time>
-      </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>PHD filter 及其变种都需要三个先决的条件：</p>
-<ul>
-<li>生成模型 birth model </li>
-<li>杂物模型 clutter model （filter 的一个目的就去除 clutter，所以 model 肯定未知，典型的鸡蛋问题）</li>
-<li>检测概率 detection probability （这不能通过 detection method 得到，因为你不知道遮挡等问题是否存在，而且这个和场景相关性很大）<br>这些信息都是一致的，但是在实际中这些是时变，未知的。怎么解决呢？
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2018/05/25/Problem_PHD/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-  
-  
-  
-
-
-  
-  <nav class="pagination">
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/"><i class="fa fa-angle-right" aria-label="Next page"></i></a>
-  </nav>
-
-
-
-      
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      const activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      const commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      
-
-      
-
-<div class="copyright">
-  
-  &copy; 
-  <span itemprop="copyrightYear">2021</span>
-  <span class="with-love">
-    <i class="Yang Liu"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">桑龙(Yang Liu）</span>
-</div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" class="theme-link" rel="noopener" target="_blank">NexT.Mist</a>
-  </div>
-
-    </div>
-  </footer>
-
-  
-  <script src="//cdn.jsdelivr.net/npm/animejs@3.2.0/lib/anime.min.js"></script>
-<script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-  
-
-  
-
 </body>
 </html>
