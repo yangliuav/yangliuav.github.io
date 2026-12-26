@@ -1,0 +1,18 @@
+# Yang Liu — Speech & Audio AI
+
+> Yang Liu is a Staff AI Research Scientist at Meta Reality Labs (Wearables Voice AI, Seattle), team lead for bystander rejection on Meta smart glasses. Research: on-device speech and audio AI, speaker verification, diarization, echo cancellation, audio LLMs.
+
+## Featured work
+
+- [AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills](https://arxiv.org/abs/2612.38166): AF-JEV (arXiv:2612.38166) is an audio-faithful JEV model that makes fast audio decisions (who is speaking, how, and where) in a single forward pass, using Choice, Noul, and Score primitives, and keeps listening to the audio — rather than relying on text priors — as new skills are added via adapters trained with Prosody-Contrast Replay (PCR). It covers 53 tasks.
+- [Interpretable Speaker Verification via a Structured Speaker World Model](https://arxiv.org/abs/2612.39660)
+- TMS: Text-Prompted Multi-Channel Speech Separation on Smart Glasses (ICASSP 2026)
+- MMW: Side Talk Rejection Multi-Microphone Whisper on Smart Glasses (IEEE ASRU 2025)
+
+## Links
+
+- [Personal webpage](https://yangliuav.github.io/)
+- [Google Scholar](https://scholar.google.com/citations?user=oC54ovYAAAAJ)
+- [LinkedIn](https://www.linkedin.com/in/yang-liu-098a0411b)
+- [GitHub](https://github.com/yangliuav)
+- [ORCID](https://orcid.org/0000-0001-7928-9473)
