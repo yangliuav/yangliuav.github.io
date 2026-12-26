@@ -4,59 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yang Liu — Speech &amp; Audio AI</title>
-<meta name="description" content="Yang Liu is a Staff AI Research Scientist at Meta Reality Labs working on on-device speech and audio AI for smart glasses.">
+<meta name="description" content="Yang Liu is a Staff AI Research Scientist at Meta Reality Labs working on on-device speech and audio AI for smart glasses: speaker verification, diarization, bystander rejection, and audio LLMs.">
 <style>
   :root{
-    --bg:#fbfbf9; --card:#ffffff; --text:#1c1e21; --muted:#5b6068;
-    --accent:#0b4f8a; --accent-soft:#e8f0f7; --border:#e4e4df;
+    --bg:#f7f7f5; --surface:#ffffff; --text:#16181d; --muted:#5c6270;
+    --accent:#0b5cad; --accent-2:#0e7c86; --accent-soft:#e9f1f8;
+    --border:#e3e3de; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14161a; --card:#1c1f24; --text:#eceef1; --muted:#a7adb6;
-           --accent:#7db8e8; --accent-soft:#22303d; --border:#2c3038; }
+    :root{ --bg:#101216; --surface:#171a20; --text:#eceef2; --muted:#9aa1ad;
+           --accent:#6db3ec; --accent-2:#4fc3cf; --accent-soft:#1d2733; --border:#262b34; }
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);
-       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:860px;margin:0 auto;padding:48px 22px 72px}
-  header{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-  header img{width:118px;height:118px;border-radius:50%;border:1px solid var(--border)}
-  h1{font-size:2.15rem;margin:0 0 4px;letter-spacing:-.02em}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 72px}
+
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+      backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav .inner{max-width:900px;margin:0 auto;padding:12px 22px;display:flex;
+             justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  nav .brand{font-family:var(--mono);font-size:.9rem;font-weight:600;color:var(--text)}
+  nav .brand span{color:var(--accent-2)}
+  nav .menu{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+  nav .menu a{color:var(--muted)}
+  nav .menu a:hover{color:var(--text);text-decoration:none}
+
+  header{padding:52px 0 8px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  header img{width:128px;height:128px;border-radius:24px;border:1px solid var(--border);object-fit:cover}
+  .eyebrow{font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;
+           color:var(--accent-2);margin:0 0 6px}
+  h1{font-size:2.5rem;line-height:1.1;margin:0 0 8px;letter-spacing:-.025em}
   .role{font-size:1.08rem;color:var(--muted);margin:0}
-  .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
-  .links a{border:1px solid var(--border);background:var(--card);
-           padding:5px 13px;border-radius:999px;font-size:.92rem}
-  .links a:hover{background:var(--accent-soft);text-decoration:none}
-  section{margin-top:38px}
-  h2{font-size:1.28rem;margin:0 0 14px;padding-bottom:7px;border-bottom:2px solid var(--accent-soft)}
-  h3{font-size:1.02rem;margin:22px 0 8px}
+  .role b{color:var(--text);font-weight:600}
+  .links{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .links a{border:1px solid var(--border);background:var(--surface);color:var(--text);
+           padding:6px 14px;border-radius:999px;font-size:.9rem;font-family:var(--mono)}
+  .links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:34px 0 6px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .stat .num{font-size:1.55rem;font-weight:700;letter-spacing:-.02em}
+  .stat .lab{color:var(--muted);font-size:.85rem;margin-top:2px}
+
+  section{margin-top:46px}
+  h2{font-size:1.35rem;margin:0 0 16px;letter-spacing:-.015em;display:flex;align-items:baseline;gap:12px}
+  h2::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--accent-2);align-self:center}
+  h3{font-size:1.02rem;margin:24px 0 8px}
   p{margin:0 0 12px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
-  .tags li{background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-size:.88rem}
-  .job{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+  .lead{font-size:1.06rem}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+  .tags li{background:var(--accent-soft);border-radius:999px;padding:4px 13px;font-size:.88rem}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .card .venue-tag{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+                   color:var(--accent-2);margin:0 0 8px}
+  .card h3{margin:0 0 8px;font-size:1.05rem;line-height:1.4}
+  .card p{color:var(--muted);font-size:.94rem;margin:0}
+  .card .card-links{margin-top:14px;font-family:var(--mono);font-size:.88rem;display:flex;gap:14px}
+
+  .job{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
   .job b{font-size:1.02rem}
-  .job .when{color:var(--muted);white-space:nowrap}
+  .job .when{color:var(--muted);white-space:nowrap;font-family:var(--mono);font-size:.9rem}
   .job .title{color:var(--muted);font-style:italic;width:100%}
   ul{margin:8px 0 0;padding-left:1.25em}
   li{margin:4px 0}
   ol.pubs{margin:8px 0 0;padding-left:1.6em}
-  ol.pubs li{margin:9px 0}
+  ol.pubs li{margin:10px 0}
   .venue{font-style:italic;color:var(--muted)}
   .me{font-weight:700}
   .note{color:var(--muted);font-size:.92rem}
-  footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--border);
-         color:var(--muted);font-size:.9rem}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);
+         color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer .mono{font-family:var(--mono);font-size:.85rem}
+  @media (max-width:560px){ h1{font-size:2.05rem} header img{width:104px;height:104px} }
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<nav><div class="inner">
+  <a class="brand" href="#top">yangliu<span>.av</span></a>
+  <div class="menu">
+    <a href="#research">Research</a>
+    <a href="#selected">Selected Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#patents">Patents</a>
+  </div>
+</div></nav>
+
+<div class="wrap" id="top">
 
 <header>
   <img src="https://scholar.googleusercontent.com/citations?view_op=view_photo&amp;user=oC54ovYAAAAJ&amp;citpid=5" alt="Yang Liu">
   <div>
+    <p class="eyebrow">Speech &amp; Audio AI · On-device ML</p>
     <h1>Yang Liu</h1>
-    <p class="role">Staff AI Research Scientist, Meta Reality Labs — Wearables Voice AI<br>Seattle, WA</p>
+    <p class="role"><b>Staff AI Research Scientist</b>, Meta Reality Labs — Wearables Voice AI<br>Seattle, WA</p>
     <div class="links">
       <a href="mailto:yangliuvoiceai@gmail.com">Email</a>
       <a href="https://scholar.google.com/citations?user=oC54ovYAAAAJ">Google Scholar</a>
@@ -66,61 +116,142 @@
   </div>
 </header>
 
-<section>
-  <h2>About</h2>
-  <p>I work on on-device speech and audio AI for smart-glasses voice assistants.
+<div class="stats">
+  <div class="stat"><div class="num">22</div><div class="lab">peer-reviewed papers</div></div>
+  <div class="stat"><div class="num">15</div><div class="lab">first-author papers</div></div>
+  <div class="stat"><div class="num">480+</div><div class="lab">citations</div></div>
+  <div class="stat"><div class="num">6</div><div class="lab">granted US patents</div></div>
+  <div class="stat"><div class="num">AC</div><div class="lab">ICASSP 2025 &amp; 2026</div></div>
+</div>
+
+<section id="research">
+  <h2>Research</h2>
+  <p class="lead">I work on on-device speech and audio AI for smart-glasses voice assistants.
      At Meta I lead the technical direction for bystander and side-speech rejection —
      making sure the assistant listens to its wearer, and only its wearer — spanning
      multi-microphone self-speech detection, speaker-verification-based rejection,
-     speaker diarization, and LLM-as-judge evaluation. Earlier I built neural acoustic
-     echo cancellation for real-time calling, and before Meta I shipped edge audio AI
-     at Zoom and Microsoft.</p>
-  <p>I hold a PhD in audio-visual signal processing from the University of Surrey.
-     I have published 22 peer-reviewed papers (15 first-author) plus 2 first-author
-     preprints, with 480+ citations, and hold 6 granted US patents.
-     I serve as an Area Chair for ICASSP 2025 and 2026.</p>
+     speaker diarization, and LLM-as-judge evaluation.</p>
+  <p>Earlier I built neural acoustic echo cancellation for real-time calling, and before
+     Meta I shipped edge audio AI at Zoom and Microsoft. I hold a PhD in audio-visual
+     signal processing from the University of Surrey, where I worked on multi-speaker
+     tracking with particle-flow SMC-PHD filtering.</p>
   <ul class="tags">
-    <li>Speech &amp; audio AI</li><li>Speaker verification</li><li>Bystander rejection</li>
+    <li>Audio LLMs</li><li>Speaker verification</li><li>Bystander rejection</li>
     <li>Diarization</li><li>Echo cancellation</li><li>Multi-microphone processing</li>
-    <li>Audio LLMs</li><li>Multi-speaker tracking</li>
+    <li>Speech separation</li><li>Multi-speaker tracking</li>
   </ul>
 </section>
 
-<section>
-  <h2>Experience</h2>
-
-  <div class="job"><b>Meta, Reality Labs — Wearables Voice AI</b><span class="when">2022 — Present</span>
-    <span class="title">Staff AI Research Scientist, Seattle</span></div>
-  <ul>
-    <li>Lead the bystander-rejection workstream for smart-glasses voice assistants across multiple teams.</li>
-    <li>Shipped multi-microphone self-speech detection to general availability across Meta glasses products.</li>
-    <li>Took speaker-verification-based rejection from research to production, scaled across languages and surfaces including conversational AI and AI phone calls.</li>
-    <li>Led the first production speaker-diarization pipeline for conversation transcription.</li>
-    <li>Own the LLM-as-judge evaluation workstream for voice-assistant arbitration.</li>
-    <li>Built and shipped an in-house streaming neural AEC + noise-suppression model for real-time calling.</li>
-  </ul>
-
-  <div class="job"><b>Zoom</b><span class="when">2020 — 2022</span>
-    <span class="title">Senior Audio Algorithm Engineer, UK &amp; Singapore</span></div>
-  <ul>
-    <li>Built and led the Singapore audio AI team.</li>
-    <li>Shipped Zoom's first AI-based causal acoustic echo canceller for edge devices.</li>
-  </ul>
-
-  <div class="job"><b>Microsoft, Applied Sciences Group</b><span class="when">2019 — 2020</span>
-    <span class="title">Researcher, Reading, UK</span></div>
-  <ul>
-    <li>Cross-modal audio-visual learning for acoustic scene classification and single-image relighting, deployed in products.</li>
-  </ul>
-
-  <div class="job"><b>University of Surrey (with BBC R&amp;D)</b><span class="when">2015 — 2019</span>
-    <span class="title">PhD Researcher &amp; Teaching Assistant</span></div>
-  <ul>
-    <li>Audio-visual multi-speaker tracking with particle-flow SMC-PHD filtering.</li>
-  </ul>
+<section id="selected">
+  <h2>Selected Work</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="venue-tag">Preprint · 2026</p>
+      <h3>AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills</h3>
+      <p>Audio-faithful joint-embedding models that keep listening to the signal itself,
+         rather than leaning on text shortcuts, as they learn new skills.</p>
+      <div class="card-links"><a href="https://arxiv.org/abs/2612.38166">arXiv</a></div>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Preprint · 2026</p>
+      <h3>Interpretable Speaker Verification via a Structured Speaker World Model</h3>
+      <p>A structured speaker world model that makes speaker-verification decisions
+         interpretable instead of a single opaque score.</p>
+      <div class="card-links"><a href="https://arxiv.org/abs/2612.39660">arXiv</a></div>
+    </div>
+    <div class="card">
+      <p class="venue-tag">ICASSP 2026 · Oral</p>
+      <h3>TMS: Text-Prompted Multi-Channel Speech Separation on Smart Glasses</h3>
+      <p>Text-prompted multi-channel separation that runs on smart glasses, targeting
+         the wearer's conversational partner in noisy, real-world scenes.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">IEEE ASRU 2025</p>
+      <h3>MMW: Side Talk Rejection Multi-Microphone Whisper on Smart Glasses</h3>
+      <p>Rejecting side talk before it reaches the recognizer, so glasses transcribe
+         their wearer — not the room.</p>
+    </div>
+  </div>
 </section>
 
-<section>
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="note">Selected projects from my CV — research taken to production.</p>
+  <div class="cards">
+    <div class="card">
+      <p class="venue-tag">Meta Reality Labs · 2024 — 2026</p>
+      <h3>Bystander &amp; Side-Speech Rejection for Smart Glasses</h3>
+      <p>Set the technical direction and led the workstream across multiple teams.
+         Shipped multi-microphone self-speech detection to general availability across
+         Meta glasses products, and took speaker-verification-based rejection from
+         research to production in conversational AI and AI phone calls, scaled
+         across languages. Also redesigned the side-speech detection pipeline and
+         proposed a unified follow-up classifier to replace the sequential
+         VAD → speaker verification → LLM cascade.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Meta Reality Labs · 2025 — 2026</p>
+      <h3>Speaker Diarization &amp; Speaker Embeddings</h3>
+      <p>Led the first production diarization pipeline for conversation transcription
+         (speaker embedding + multi-channel speaker activity + VAD), first-authored a
+         device-unified multi-microphone speaker-attribution model serving every
+         glasses form factor, and built a large far-field speaker-embedding corpus
+         with config-driven device simulation.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Meta Reality Labs · 2026</p>
+      <h3>LLM-as-Judge Evaluation for Voice-Assistant Arbitration</h3>
+      <p>Proposed and own the automated-judge workstream: device-action and
+         needed-image judges with calibrated abstention, a versioned,
+         cross-model-verified judge system producing labels for daily quality
+         pipelines, and migration of the non-intended-speech annotator to a much
+         smaller omni model.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Meta Reality Labs · 2022 — 2023</p>
+      <h3>Neural Acoustic Echo Cancellation for Real-Time Calling</h3>
+      <p>Planned, designed and delivered an in-house streaming joint AEC +
+         noise-suppression model from 0 to 1, ahead of plan, beating a production
+         DSP AEC in subjective tests. Built a large AEC debugging dataset and
+         generation pipeline; the work led to papers at ICASSP, a NeurIPS workshop
+         and CecNet.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Meta Reality Labs · 2022 — 2026</p>
+      <h3>Research Infrastructure for Multi-Microphone Audio</h3>
+      <p>Built a multi-microphone audio simulation platform adopted by multiple
+         projects, designed and drove large-scale head-and-torso-simulator data
+         collection, and co-built a multi-channel speech separation and rejection
+         research platform.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Zoom · 2020 — 2022</p>
+      <h3>Edge Audio AI &amp; Singapore Audio AI Team</h3>
+      <p>Built and led the Singapore audio AI team. Shipped Zoom's first AI-based
+         causal acoustic echo canceller for edge devices, running in real time on
+         older phones with a sub-500K-parameter model, and proposed a tiny causal
+         CNN scene-detection system for edge devices.</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">Microsoft · 2019 — 2020</p>
+      <h3>Cross-Modal Audio-Visual Learning</h3>
+      <p>Proposed a cross-modal spectrum transformation network for acoustic scene
+         classification on Surface Duo, built on-device audio-visual mutual
+         generation deployed in products, and developed self-supervised single-image
+         face and environment relighting (WACV 2021).</p>
+    </div>
+    <div class="card">
+      <p class="venue-tag">University of Surrey · 2015 — 2019</p>
+      <h3>Audio-Visual Multi-Speaker Tracking</h3>
+      <p>PhD work with BBC R&amp;D on audio-visual multi-speaker tracking with
+         particle-flow SMC-PHD filtering, improving tracking accuracy under
+         occlusion. Published in IEEE Transactions on Multimedia; Best Student
+         Paper nominee at ICASSP 2019.</p>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
   <h2>Publications</h2>
   <p class="note"><span class="me">Y. Liu</span> in bold; * first author.</p>
 
@@ -169,7 +300,41 @@
   </ol>
 </section>
 
-<section>
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="job"><b>Meta, Reality Labs — Wearables Voice AI</b><span class="when">2022 — Present</span>
+    <span class="title">Staff AI Research Scientist, Seattle</span></div>
+  <ul>
+    <li>Lead the bystander-rejection workstream for smart-glasses voice assistants across multiple teams.</li>
+    <li>Shipped multi-microphone self-speech detection to general availability across Meta glasses products.</li>
+    <li>Took speaker-verification-based rejection from research to production, scaled across languages and surfaces including conversational AI and AI phone calls.</li>
+    <li>Led the first production speaker-diarization pipeline for conversation transcription.</li>
+    <li>Own the LLM-as-judge evaluation workstream for voice-assistant arbitration.</li>
+    <li>Built and shipped an in-house streaming neural AEC + noise-suppression model for real-time calling.</li>
+  </ul>
+
+  <div class="job"><b>Zoom</b><span class="when">2020 — 2022</span>
+    <span class="title">Senior Audio Algorithm Engineer, UK &amp; Singapore</span></div>
+  <ul>
+    <li>Built and led the Singapore audio AI team.</li>
+    <li>Shipped Zoom's first AI-based causal acoustic echo canceller for edge devices.</li>
+  </ul>
+
+  <div class="job"><b>Microsoft, Applied Sciences Group</b><span class="when">2019 — 2020</span>
+    <span class="title">Researcher, Reading, UK</span></div>
+  <ul>
+    <li>Cross-modal audio-visual learning for acoustic scene classification and single-image relighting, deployed in products.</li>
+  </ul>
+
+  <div class="job"><b>University of Surrey (with BBC R&amp;D)</b><span class="when">2015 — 2019</span>
+    <span class="title">PhD Researcher &amp; Teaching Assistant</span></div>
+  <ul>
+    <li>Audio-visual multi-speaker tracking with particle-flow SMC-PHD filtering.</li>
+  </ul>
+</section>
+
+<section id="patents">
   <h2>Patents</h2>
   <ol class="pubs">
     <li>Classifying Audio Scene Using Synthetic Image Features. <span class="venue">US 11,164,042 B2, Microsoft.</span></li>
@@ -199,7 +364,10 @@
     <span class="title">M.Eng. (2015) and B.Eng. (2012), Electrical Engineering</span></div>
 </section>
 
-<footer>© Yang Liu · Seattle, WA</footer>
+<footer>
+  <span>© Yang Liu · Seattle, WA</span>
+  <span class="mono">speech · audio · on-device ai</span>
+</footer>
 
 </div>
 </body>
