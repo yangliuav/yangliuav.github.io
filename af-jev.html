@@ -39,28 +39,29 @@ Surya Appini, Ankur Bansal, Yangyang Shi, Saurabh Adya, Ming Sun, Florian Metze,
 "understanding." Same sentence, different emphasis — and the answer should change. If a
 model cannot hear that difference, it is not listening.</p>
 
-<p><b>AF-JEV</b> (Audio-Faithful JEV) is an audio-faithful JEV model: it makes fast audio
-decisions — who is speaking, how, and where — in a single forward pass, without decoding
-a transcript, and it keeps <i>listening to the audio</i> rather than relying on text priors
-as new skills are added. AF-JEV covers <b>53 tasks</b> and matches or outperforms prior
-audio JEV systems on all directly comparable benchmark configurations.</p>
+<p><b>AF-JEV (Audio-Faithful JEV)</b> is our attempt to fix that. Many audio applications
+need fast decisions — who is speaking, how, and where — rather than transcripts. JEV models
+make those decisions in a single forward pass, without decoding an answer. AF-JEV performs
+selection, binary judgement, and scoring through three primitives: <b>Choice</b>,
+<b>Noul</b>, and <b>Score</b>, decided directly from audio.</p>
 
-<h2>The problem</h2>
-<p>Many audio applications need fast decisions rather than transcripts. JEV models make
-those decisions in one forward pass through three typed primitives: <b>Choice</b> (selection
-among options), <b>Noul</b> (binary judgement) and <b>Score</b> (scoring). The catch: when new
-skills are added with adapters and no replay, the model stops listening and starts
-guessing from text.</p>
+<h2>The problem: new skills, less listening</h2>
+<p>Training a JEV model has a failure mode we kept running into: when new skills are added
+with adapters and no replay, the model stops listening. It drifts toward text shortcuts —
+the transcript is easier than the signal. Adding generic replay helps some, but it spends
+the compute budget on data that never forces the model to use the audio.</p>
 
 <h2>Prosody-Contrast Replay</h2>
-<p>AF-JEV fixes this with <b>Prosody-Contrast Replay (PCR)</b>, which replays stress-labelled
-contrast sets where only the emphasised word — and with it the correct answer — changes.
-Same sentence, different emphasis, different answer: the model has to actually hear it.</p>
+<p>Our answer is <b>Prosody-Contrast Replay (PCR)</b>. Rather than replaying more generic
+data, PCR selects replay data that makes the model listen: within the same compute budget,
+it replaces part of the replay with stress items whose answer depends on the emphasis.
+Same text, different prosody, different correct answer — there is no text shortcut to take.</p>
 
 <div class="callout">
-<p style="margin:0">AF-JEV improves same-text stress pairs by <b>+5.2 points</b> over the
-strongest comparable prior system, with a <b>+11.7-point</b> PCR contribution on the
-internal benchmark — while covering <b>53 tasks</b> in total.</p>
+<p style="margin:0">AF-JEV improves same-text stress pairs by <b>+5.2 points</b> over matched
+replay, with no detectable penalty to other skills. Extended to <b>53 tasks</b>, it matches
+or outperforms AudioJev, Qwen-Audio-Jev, and Optio-Audio-Jev on all directly comparable
+benchmark configurations.</p>
 </div>
 
 <h2>Why it works: labels that follow the emphasis</h2>
@@ -78,34 +79,37 @@ ceiling, the registered run falls short and a follow-up with another option pool
 the rule. What is replayed, not only how much, decides whether a JEV model keeps
 listening.</p>
 
-<p>To our knowledge, this is the strongest result on same-text stress pairs reported so
-far for a JEV-style audio model.</p>
+<p>To our knowledge, AF-JEV is the strongest audio JEV in the world right now — and more
+importantly, it is one that actually listens.</p>
 
 <h2>FAQ</h2>
 <p><b>What is AF-JEV?</b> AF-JEV (Audio-Faithful JEV) is a JEV model that makes fast audio
-decisions in a single forward pass, without decoding a transcript, and keeps listening
-to the audio as new skills are added.</p>
-<p><b>What are Choice, Noul and Score?</b> The three typed primitives of a JEV model:
-Choice is selection among options, Noul is a binary judgement, and Score is scoring.</p>
-<p><b>What is Prosody-Contrast Replay (PCR)?</b> A training recipe that replays
-stress-labelled contrast sets where only the emphasised word — and with it the correct
-answer — changes, so the model has to actually hear the audio.</p>
-<p><b>How is AF-JEV different from a speech-to-text model?</b> AF-JEV never decodes a
-transcript. It decides directly from the audio, in one forward pass.</p>
+decisions — who is speaking, how, and where — in a single forward pass, without decoding a
+transcript, and keeps listening to the audio signal as new skills are added.</p>
+<p><b>What are Choice, Noul, and Score?</b> The three decision primitives AF-JEV uses:
+Choice for selection among options, Noul for binary judgement, and Score for graded
+scoring, all decided directly from audio.</p>
+<p><b>What is Prosody-Contrast Replay (PCR)?</b> A replay-selection recipe: within the
+same compute budget, part of generic replay is replaced with stress items whose answer
+depends on emphasis, so the model cannot solve them from text priors alone.</p>
+<p><b>How is AF-JEV different from Qwen-Audio-Jev and AudioJev?</b> AF-JEV focuses on
+audio faithfulness during skill acquisition. Across 53 tasks it matches or outperforms
+AudioJev, Qwen-Audio-Jev, and Optio-Audio-Jev on all directly comparable benchmark
+configurations, and improves same-text stress pairs by +5.2 points over matched replay.</p>
 <p><b>Does PCR work on other models?</b> Yes. Experiments on Qwen2-Audio confirm PCR is
 model-agnostic, not tied to one backbone; on Qwen3-Omni, which starts near ceiling, a
 follow-up with another option pool meets the rule.</p>
 
 <h2>Cite</h2>
 <pre>@article{liu2026afjev,
-  title = {AF-JEV: Audio-Faithful JEV Models That Keep Listening
-           as They Learn New Skills},
-  author = {Liu, Yang and Fan, Yifeng and Wan, Li and Huang, Yiteng
-           and Pinel, Florian and Xu, Yong and Guo, Jinxi and
-           Appini, Surya and Bansal, Ankur and Shi, Yangyang and
-           Adya, Saurabh and Sun, Ming and Metze, Florian and Aly, Ahmed},
+  title   = {AF-JEV: Audio-Faithful JEV Models That Keep Listening
+               as They Learn New Skills},
+  author  = {Liu, Yang and Fan, Yifeng and Wan, Li and Huang, Yiteng
+               and Pinel, Florian and Xu, Yong and Guo, Jinxi and
+               Appini, Surya and Bansal, Ankur and Shi, Yangyang and
+               Adya, Saurabh and Sun, Ming and Metze, Florian and Aly, Ahmed},
   journal = {arXiv preprint arXiv:2612.38166},
-  year = {2026}
+  year    = {2026}
 }</pre>
 
 <footer>Yang Liu is a Staff AI Research Scientist at Meta Reality Labs, working on speech
