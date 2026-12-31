@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AF-JEV: Audio-Faithful JEV Models That Keep Listening — Yang Liu</title>
-<meta name="description" content="AF-JEV is an audio-faithful JEV model that makes fast audio decisions in a single forward pass and keeps listening as new skills are added, via Prosody-Contrast Replay (PCR). PCR also works on Qwen2-Audio: it is model-agnostic.">
+<meta name="description" content="AF-JEV is an audio-faithful JEV model that makes fast audio decisions in a single forward pass and keeps listening to the audio as new skills are added, via Prosody-Contrast Replay (PCR). By Yang Liu et al.">
 <meta name="keywords" content="AF-JEV, Audio-Faithful JEV, audio JEV, Prosody-Contrast Replay, PCR, Qwen2-Audio, Choice Noul Score, Yang Liu">
 <link rel="canonical" href="https://yangliuav.github.io/af-jev.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills","author":{"@type":"Person","name":"Yang Liu","url":"https://yangliuav.github.io/"},"datePublished":"2026-12-25","about":["audio JEV","audio-faithful models","prosody","speech understanding"],"citation":"https://arxiv.org/abs/2612.38166"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills","author":[{"@type":"Person","name":"Yang Liu","url":"https://yangliuav.github.io/"},{"@type":"Person","name":"Yifeng Fan"},{"@type":"Person","name":"Li Wan"},{"@type":"Person","name":"Yiteng Huang"},{"@type":"Person","name":"Florian Pinel"},{"@type":"Person","name":"Yong Xu"},{"@type":"Person","name":"Jinxi Guo"},{"@type":"Person","name":"Surya Appini"},{"@type":"Person","name":"Ankur Bansal"},{"@type":"Person","name":"Yangyang Shi"},{"@type":"Person","name":"Saurabh Adya"},{"@type":"Person","name":"Ming Sun"},{"@type":"Person","name":"Florian Metze"},{"@type":"Person","name":"Ahmed Aly"}],"datePublished":"2026-12","url":"https://yangliuav.github.io/af-jev.html","sameAs":"https://arxiv.org/abs/2612.38166"}
 </script>
 <style>
-  :root{--bg:#f7f7f5;--surface:#ffffff;--text:#16181d;--muted:#5c6270;--accent:#0b5cad;--accent-2:#0e7c86;--border:#e3e3de;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
-  @media (prefers-color-scheme: dark){:root{--bg:#101216;--surface:#171a20;--text:#eceef2;--muted:#9aa1ad;--accent:#6db3ec;--accent-2:#4fc3cf;--border:#262b34}}
+  :root{--bg:#f7f7f5;--surface:#ffffff;--text:#16181d;--muted:#5c6270;--accent:#0b5cad;--accent-2:#0e7c86;--border:#e3e3de;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme: dark){:root{--bg:#101216;--surface:#171a20;--text:#eceef2;--muted:#9aa1ad;--accent:#6db3ec;--accent-2:#4cc3cf;--border:#262a33}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   .wrap{max-width:760px;margin:0 auto;padding:48px 22px 72px}
   .eyebrow{font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin:0 0 10px}
@@ -22,7 +22,7 @@
   h2{font-size:1.3rem;margin:36px 0 10px;letter-spacing:-.01em}
   .meta{color:var(--muted);margin:0 0 28px}
   .callout{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:24px 0}
-  pre{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.85rem;line-height:1.55}
+  pre{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.86rem;line-height:1.55}
   footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
 </style>
 </head>
@@ -36,75 +36,79 @@ Surya Appini, Ankur Bansal, Yangyang Shi, Saurabh Adya, Ming Sun, Florian Metze,
 <a href="https://github.com/yangliuav/AF-JEV">GitHub</a></p>
 
 <p>Most speech models cheat. They read the words, guess from text priors, and call it
-"understanding." Same sentence, different emphasis — and the answer should change. If a
-model cannot hear that difference, it is not listening.</p>
+“understanding.” Same sentence, different emphasis — and the answer should change. If a
+model cannot hear that, it is not listening.</p>
 
-<p><b>AF-JEV (Audio-Faithful JEV)</b> is our attempt to fix that. Many audio applications
-need fast decisions — who is speaking, how, and where — rather than transcripts. JEV models
-make those decisions in a single forward pass, without decoding an answer. AF-JEV performs
-selection, binary judgement, and scoring through three primitives: <b>Choice</b>,
-<b>Noul</b>, and <b>Score</b>, decided directly from audio.</p>
+<p><b>AF-JEV</b> is an audio-faithful JEV model: it makes fast audio decisions — who is
+speaking, how, and where — in a single forward pass, without decoding a transcript, and
+it keeps <i>listening to the audio</i> rather than relying on text priors as new skills are
+added.</p>
 
-<h2>The problem: new skills, less listening</h2>
-<p>Training a JEV model has a failure mode we kept running into: when new skills are added
-with adapters and no replay, the model stops listening. It drifts toward text shortcuts —
-the transcript is easier than the signal. Adding generic replay helps some, but it spends
-the compute budget on data that never forces the model to use the audio.</p>
+<h2>The problem</h2>
+<p>Many audio applications need fast decisions rather than transcripts. JEV models make
+those decisions in one forward pass through three typed primitives: <b>Choice</b> (selection
+among options), <b>Noul</b> (binary judgement) and <b>Score</b> (scoring). The catch: when new
+skills are added with adapters and no replay, the model stops listening and starts
+guessing from text.</p>
 
 <h2>Prosody-Contrast Replay</h2>
-<p>Our answer is <b>Prosody-Contrast Replay (PCR)</b>. Rather than replaying more generic
-data, PCR selects replay data that makes the model listen: within the same compute budget,
-it replaces part of the replay with stress items whose answer depends on the emphasis.
-Same text, different prosody, different correct answer — there is no text shortcut to take.</p>
+<p>AF-JEV fixes this with <b>Prosody-Contrast Replay (PCR)</b>, which replays stress-labelled
+contrast sets where only the emphasised word — and with it the correct answer — changes.
+Same sentence, different emphasis, different answer: the model has to actually hear it.</p>
 
-<div class="callout">
-<p style="margin:0">AF-JEV improves same-text stress pairs by <b>+5.2 points</b> over matched
-replay, with no detectable penalty to other skills. Extended to <b>53 tasks</b>, it matches
-or outperforms AudioJev, Qwen-Audio-Jev, and Optio-Audio-Jev on all directly comparable
-benchmark configurations.</p>
-</div>
+<div class="callout"><b>AF-JEV improves same-text stress pairs from 42.8% to 54.4% (+11.7
+points)</b> while covering <b>53 tasks</b> and matching or outperforming prior audio JEV
+systems on all directly comparable benchmark configurations.</div>
+
+<h2>Why it works: labels that follow the emphasis</h2>
+<p>A label control (A7) replays the same contrast audio with one gold answer for all
+versions of a sentence. It is not distinguished from matched replay (A7 &minus; A0
+&minus;1.1 points) and falls below AF-JEV (A1 &minus; A7 <b>+6.2 points</b>, 3 of 3 seeds):
+the improvement comes from labels that follow the emphasis, not from hearing several
+versions.</p>
 
 <h2>Not tied to one backbone</h2>
 <p>PCR is a training recipe, not an architecture trick. Experiments on
 <b>Qwen2-Audio</b> confirm that it is <b>model-agnostic</b>: the same replay selection
-keeps a different backbone listening, too. What is replayed, not only how much, decides
-whether a JEV model keeps listening.</p>
+keeps a different backbone listening, too. On <b>Qwen3-Omni</b>, which starts near
+ceiling, the registered run falls short and a follow-up with another option pool meets
+the rule. What is replayed, not only how much, decides whether a JEV model keeps
+listening.</p>
 
-<p>To our knowledge, AF-JEV is the strongest audio JEV in the world right now — and more
-importantly, it is one that actually listens.</p>
+<p>To our knowledge, AF-JEV is the first JEV model that is <b>audio-faithful by
+construction</b>: it keeps listening as it learns new skills.</p>
 
 <h2>FAQ</h2>
-<p><b>What is AF-JEV?</b> AF-JEV (Audio-Faithful JEV) is a JEV model that makes fast audio
-decisions — who is speaking, how, and where — in a single forward pass, without decoding a
-transcript, and keeps listening to the audio signal as new skills are added.</p>
-<p><b>What are Choice, Noul, and Score?</b> The three decision primitives AF-JEV uses:
-Choice for selection among options, Noul for binary judgement, and Score for graded
-scoring, all decided directly from audio.</p>
-<p><b>What is Prosody-Contrast Replay (PCR)?</b> A replay-selection recipe: within the
-same compute budget, part of generic replay is replaced with stress items whose answer
-depends on emphasis, so the model cannot solve them from text priors alone.</p>
-<p><b>How is AF-JEV different from Qwen-Audio-Jev and AudioJev?</b> AF-JEV focuses on
-audio faithfulness during skill acquisition. Across 53 tasks it matches or outperforms
-AudioJev, Qwen-Audio-Jev, and Optio-Audio-Jev on all directly comparable benchmark
-configurations, and improves same-text stress pairs by +5.2 points over matched replay.</p>
+<p><b>What is a JEV model?</b> A JEV model makes fast audio decisions — who is speaking,
+how, and where — in a single forward pass, without decoding a transcript, through three
+typed primitives: Choice, Noul and Score.</p>
+<p><b>What does AF-JEV stand for?</b> Audio-Faithful JEV. AF-JEV keeps listening to the
+audio rather than relying on text priors as new skills are added.</p>
+<p><b>What is Prosody-Contrast Replay (PCR)?</b> A training recipe that replays
+stress-labelled contrast sets where only the emphasised word — and with it the correct
+answer — changes, so the model has to actually hear the audio.</p>
 <p><b>Does PCR work on other models?</b> Yes. Experiments on Qwen2-Audio confirm PCR is
-model-agnostic, not tied to one backbone.</p>
+model-agnostic, not tied to one backbone; on Qwen3-Omni, which starts near ceiling, a
+follow-up with another option pool meets the rule.</p>
 
-<h2>Cite</h2>
+<h2>Citation</h2>
 <pre>@article{liu2026afjev,
   title   = {AF-JEV: Audio-Faithful JEV Models That Keep Listening
-             as They Learn New Skills},
-  author  = {Liu, Yang and Fan, Yifeng and Wan, Li and Huang, Yiteng
-             and Pinel, Florian and Xu, Yong and Guo, Jinxi and
-             Appini, Surya and Bansal, Ankur and Shi, Yangyang and
-             Adya, Saurabh and Sun, Ming and Metze, Florian and Aly, Ahmed},
+               as They Learn New Skills},
+  author  = {Liu, Yang and Fan, Yifeng and Wan, Li and Huang, Yiteng and
+               Pinel, Florian and Xu, Yong and Guo, Jinxi and Appini, Surya and
+               Bansal, Ankur and Shi, Yangyang and Adya, Saurabh and Sun, Ming and
+               Metze, Florian and Aly, Ahmed},
   journal = {arXiv preprint arXiv:2612.38166},
   year    = {2026}
 }</pre>
 
-<footer>Yang Liu is a Staff AI Research Scientist at Meta Reality Labs, working on speech
-and audio AI for smart glasses. <a href="https://yangliuav.github.io/">yangliuav.github.io</a></footer>
+<footer>
+<p><a href="https://arxiv.org/abs/2612.38166">arXiv</a> ·
+<a href="https://github.com/yangliuav/AF-JEV">GitHub</a> ·
+<a href="https://yangliuav.github.io/">Yang Liu — personal webpage</a> ·
+<a href="https://scholar.google.com/citations?user=oC54ovYAAAAJ">Google Scholar</a></p>
+</footer>
 </div>
-<script data-goatcounter="https://yangliuav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
